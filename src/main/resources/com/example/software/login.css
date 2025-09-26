@@ -1,0 +1,80 @@
+.loginPage {
+    -fx-background-color: linear-gradient(
+            from 0% 0% to 100% 0%,
+            rgba(2, 0, 36, 1) 0%,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(249, 254, 255, 1) 0%,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(191, 165, 143, 1) 100%
+    );
+}
+.subPane {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 5);
+}
+
+.loginBtn {
+    -fx-background-color:#a78d78 ;/* linear-gradient(to right, #a78d78, #beb5a9) */
+    -fx-text-fill: white;
+    -fx-font-size: 12px;             /* حجم الخط */
+    -fx-background-radius: 15;       /* حواف مستديرة */
+    -fx-border-radius: 15;           /* حواف البوردر متناسقة */
+    -fx-cursor: hand;                /* المؤشر يتحول ليد */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0.5, 0, 4); /* ظل خفيف */
+}
+
+.loginBtn:hover {
+    -fx-background-color: linear-gradient(
+            from 0% 0% to 100% 0%,
+            rgba(2, 0, 36, 1) 0%,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(249, 254, 255, 1) 0%,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(191, 165, 143, 1) 100%
+    );
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.signUpBtn {
+    -fx-background-color:white;
+    -fx-font-size: 12px;                     /* حجم الخط */
+    -fx-font-weight: bold;                   /* سماكة الخط */
+    -fx-font-family: "Arial";                /* نوع الخط */
+    -fx-text-fill: #a78d78;
+    -fx-border-width: 0;                     /* إزالة أي حدود افتراضية */
+    -fx-cursor: hand;                        /* المؤشر يتحول ليد */
+    -fx-underline: true;                      /* خط تحت النص */
+}
+
+/* تأثير عند مرور الماوس (hover) */
+.signUpBtn:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* تأثير عند الضغط (pressed) */
+.signUpBtn:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+.noAccountLabel {
+    -fx-font-size: 12px;                     /* حجم الخط صغير */
+    -fx-font-weight: normal;                 /* سماكة عادية */
+    -fx-font-family: "Segoe UI", sans-serif; /* خط عصري */
+    -fx-text-fill: #291coe;
+    -fx-alignment: center;                   /* توسيط النص */
+}
+.noAccountLabel:hover {
+    -fx-text-fill: #a78d78;
+    -fx-underline: true;    /* خط تحت النص عند hover */
+    -fx-cursor: hand;       /* المؤشر يتحول ليد */
+}
+
+.noAccountLabel {
+    -fx-text-fill: #291coe;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}

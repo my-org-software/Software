@@ -1,0 +1,67 @@
+.loginBtn {
+    -fx-background-color: linear-gradient(to right, #21478A, #3561B0); /* تدرج أزرق غامق → أزرق فاتح */
+    -fx-text-fill: white;            /* نص أبيض واضح */
+    -fx-font-size: 12px;             /* حجم الخط */
+    -fx-background-radius: 15;       /* حواف مستديرة */
+    -fx-border-radius: 15;           /* حواف البوردر متناسقة */
+    -fx-cursor: hand;                /* المؤشر يتحول ليد */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0.5, 0, 4); /* ظل خفيف */
+}
+
+/* تأثير عند مرور الماوس (hover) */
+.loginBtn:hover {
+    -fx-background-color: linear-gradient(to right, #3561B0, #4176D3); /* أزرق فاتح عند hover */
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* تأثير عند الضغط على الزر (pressed) */
+.loginBtn:pressed {
+    -fx-background-color: linear-gradient(to right, #1B356E, #21478A); /* أزرق داكن عند الضغط */
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+.signUpBtn {
+    -fx-background-color: white;             /* خلفية بيضاء */
+    -fx-font-size: 12px;                     /* حجم الخط */
+    -fx-font-weight: bold;                   /* سماكة الخط */
+    -fx-font-family: "Arial";                /* نوع الخط */
+    -fx-text-fill: linear-gradient(to right, #21478A, #3561B0); /* نص متدرج أزرق */
+    -fx-border-width: 0;                     /* إزالة أي حدود افتراضية */
+    -fx-cursor: hand;                        /* المؤشر يتحول ليد */
+    -fx-underline: true;                      /* خط تحت النص */
+}
+
+/* تأثير عند مرور الماوس (hover) */
+.signUpBtn:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* تأثير عند الضغط (pressed) */
+.signUpBtn:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+.noAccountLabel {
+    -fx-font-size: 12px;                     /* حجم الخط صغير */
+    -fx-font-weight: normal;                 /* سماكة عادية */
+    -fx-font-family: "Segoe UI", sans-serif; /* خط عصري */
+    -fx-text-fill: #21478A;                  /* أزرق غامق متناسق مع الأزرار */
+    -fx-alignment: center;                   /* توسيط النص */
+}
+.noAccountLabel:hover {
+    -fx-text-fill: #3561B0; /* أزرق فاتح عند مرور الماوس */
+    -fx-underline: true;    /* خط تحت النص عند hover */
+    -fx-cursor: hand;       /* المؤشر يتحول ليد */
+}
+
+.noAccountLabel {
+    -fx-text-fill: #21478A;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+

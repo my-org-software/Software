@@ -1,0 +1,47 @@
+.loginBtn {
+    -fx-background-color: #1B5E20;
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 8px 16px;
+}
+
+.userName{
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+
+
+.logunLabel{
+    -fx-background-color: #FFFFFF;
+}
+
+.loginPage {
+    -fx-background-color: linear-gradient(
+            from 0% 0% to 100% 0%,
+            #020024 0%,
+            #ffffff 0%,
+            #f9feff 2%,
+            #99c2ff 100%
+    );
+}
+
+.myPane {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 5);
+}
+
+.welcomeLabel {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-text-fill: linear-gradient(
+            from 0% 0% to 100% 0%,
+            #ffffff 0%,
+            #99c2ff 100%
+    );
+}
+
