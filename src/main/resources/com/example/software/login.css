@@ -78,3 +78,8 @@
     -fx-underline: true;
     -fx-cursor: hand;
 }
+
+.errorlabel {
+    -fx-text-fill: red;
+    -fx-font-size: 12px;
+}

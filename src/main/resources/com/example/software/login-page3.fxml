@@ -9,28 +9,28 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane layoutX="5.0" prefHeight="650.0" prefWidth="1200.0" styleClass="loginPage" stylesheets="@login.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.HelloController">
+<AnchorPane layoutX="5.0" prefHeight="650.0" prefWidth="1200.0" styleClass="loginPage" stylesheets="@login.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.LoginApplication">
    <children>
       <Pane layoutX="210.0" layoutY="135.0" prefHeight="400.0" prefWidth="800.0" styleClass="subPane">
          <children>
-            <TextField layoutX="75.0" layoutY="175.0" prefHeight="30.0" prefWidth="200.0" styleClass="userName" />
-            <PasswordField layoutX="75.0" layoutY="240.0" prefHeight="30.0" prefWidth="200.0" styleClass="userName" />
-            <Button layoutX="75.0" layoutY="285.0" mnemonicParsing="false" prefHeight="20.0" prefWidth="200.0" styleClass="loginBtn" text="Sign in" />
+            <TextField fx:id="userName" layoutX="75.0" layoutY="175.0" prefHeight="30.0" prefWidth="200.0" styleClass="userName" />
+            <PasswordField fx:id="passward" layoutX="75.0" layoutY="240.0" prefHeight="30.0" prefWidth="200.0" styleClass="userName" />
+            <Button fx:id="login" layoutX="75.0" layoutY="295.0" mnemonicParsing="false" onMouseClicked="#onClickLogin" prefHeight="20.0" prefWidth="200.0" styleClass="loginBtn" text="Log In" />
             <Label layoutX="75.0" layoutY="110.0" prefHeight="30.0" prefWidth="140.0" text="Pleas enter your details" />
             <Label layoutX="94.0" layoutY="151.0" prefHeight="20.0" prefWidth="70.0" text="User Name" />
             <Label layoutX="94.0" layoutY="216.0" text="Password" />
             <ImageView fitHeight="15.0" fitWidth="19.0" layoutX="74.0" layoutY="153.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../../../../../Downloads/user-interface.png" />
+                  <Image url="@../../../img/user-interface.png" />
                </image>
             </ImageView>
             <ImageView fitHeight="22.0" fitWidth="18.0" layoutX="73.0" layoutY="215.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../../../../../Downloads/padlock.png" />
+                  <Image url="@../../../img/padlock.png" />
                </image>
             </ImageView>
-            <Label layoutX="75.0" layoutY="330.0" prefHeight="30.0" prefWidth="136.0" styleClass="noAccountLabel" text="Don't have an account ?" />
-            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="210.0" layoutY="330.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="66.0" styleClass="signUpBtn" stylesheets="@login.css" text="Sign Up" />
+            <Label layoutX="75.0" layoutY="335.0" prefHeight="30.0" prefWidth="136.0" styleClass="noAccountLabel" text="Don't have an account ?" />
+            <Button fx:id="signUp" alignment="CENTER" contentDisplay="CENTER" layoutX="210.0" layoutY="335.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="66.0" styleClass="signUpBtn" stylesheets="@login.css" text="Sign Up" />
             <Pane layoutX="400.0" prefHeight="400.0" prefWidth="400.0">
                <children>
                   <ImageView fitHeight="400.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
@@ -45,6 +45,7 @@
                   <Image url="@../../../img/2025-09-26_14h35_10.png" />
                </image>
             </ImageView>
+            <Label fx:id="errorLabel" layoutX="75.0" layoutY="273.0" prefHeight="16.0" prefWidth="200.0" styleClass="errorlabel" stylesheets="@login.css" />
          </children>
       </Pane>
    </children>
