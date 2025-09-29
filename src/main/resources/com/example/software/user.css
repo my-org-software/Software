@@ -1,0 +1,77 @@
+.myPane {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 5);
+
+}
+
+.custom-button {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C5C5C5;  /* اللون العادي */
+    -fx-background-color: transparent; /* بدون خلفية */
+    -fx-border-color: transparent;
+    -fx-border-width: 2 0 2 0; /* خط سفلي شفاف بالبداية */
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+
+.custom-button:focused {
+    -fx-text-fill: #2E2E2E;  /* اللون عند التفعيل */
+    -fx-border-color: transparent transparent #2E2E2E transparent; /* خط سفلي */
+}
+
+.custom-combobox {
+    -fx-background-color: transparent;     /* إخفاء الخلفية */
+    -fx-border-color: #A78D78 ;            /* البوردر أسود */
+    -fx-border-width: 1px;                /* سماكة البوردر */
+    -fx-border-radius: 4;                 /* زوايا ناعمة */
+    -fx-padding: 4 8;
+}
+
+.custom-combobox .arrow-button {
+    -fx-background-color: transparent;    /* إخفاء خلفية سهم الاختيار */
+    -fx-border-color: transparent;
+}
+
+.custom-combobox .list-cell {
+    -fx-text-fill: #000000;               /* لون النص أسود */
+    -fx-background-color: transparent;    /* الخلفية شفافة */
+}
+
+.category-btn {
+    -fx-background-color: #FFFFFF;   /* خلفية بيضا */
+    -fx-text-fill: #C5C5C5;          /* النص رمادي فاتح */
+    -fx-font-weight: bold;           /* النص عريض */
+    -fx-cursor: hand;
+    -fx-border-color: #A78D78;      /* لون الحدود */
+    -fx-border-width: 1px;        /* سمك الحدود */
+    -fx-background-radius: 15px;  /* نصف قطر الزوايا للخلفية */
+    -fx-border-radius: 15px;      /* نصف قطر الزوايا للحدود */
+}
+
+/* عند الضغط */
+.category-btn:focused {
+    -fx-background-color: #A78D78;   /* الخلفية تتغير */
+    -fx-text-fill: #FFFFFF;          /* النص أبيض */
+    -fx-border-color: #A78D78;       /* البوردر نفس اللون */
+}
+
+.pane-btn {
+    -fx-border-color: #A78D78;      /* لون الحدود */
+    -fx-border-width: 1px;        /* سمك الحدود */
+    -fx-background-radius: 15px;  /* نصف قطر الزوايا للخلفية */
+    -fx-border-radius: 15px;      /* نصف قطر الزوايا للحدود */
+}
+
+.headder-panel {
+    -fx-background-color: #A78D78;
+
+}
+
+.category-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #C5C5C5 transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 10;
+}

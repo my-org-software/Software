@@ -1,22 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
 
-
-
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.AdminController">
    <children>
-      <Pane layoutX="210.0" layoutY="5.0" prefHeight="45.0" prefWidth="985.0" style="-fx-background-color: #006400;" />
-      <Pane layoutX="5.0" layoutY="5.0" prefHeight="45.0" prefWidth="200.0" style="-fx-background-color: #006400;" />
-      <Pane layoutX="5.0" layoutY="55.0" prefHeight="590.0" prefWidth="200.0" style="-fx-background-color: #228B22;" />
-      <Pane layoutX="210.0" layoutY="210.0" prefHeight="435.0" prefWidth="985.0" style="-fx-background-color: #FAF900;" />
-      <Pane layoutX="210.0" layoutY="55.0" prefHeight="145.0" prefWidth="985.0" style="-fx-background-color: #aaa9F6;">
+      <Pane layoutX="210.0" layoutY="5.0" prefHeight="45.0" prefWidth="985.0" styleClass="myPane">
          <children>
-            <Pane layoutX="392.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" style="-fx-background-color: #FA0cF6;" />
-            <Pane layoutX="688.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" style="-fx-background-color: #1189F6;" />
-            <Pane layoutX="96.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" style="-fx-background-color: #FAF9F6;" />
+            <Label alignment="CENTER" layoutX="804.0" layoutY="6.0" prefHeight="34.0" prefWidth="80.0" styleClass="username-label" stylesheets="@login.css" text="Khatib" />
+            <Button fx:id="logOutAdmin" layoutX="895.0" layoutY="5.0" mnemonicParsing="false" onMouseClicked="#logOut" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn" stylesheets="@login.css" text="LogOut" />
+            <Label alignment="CENTER" layoutX="5.0" layoutY="2.0" prefHeight="41.0" prefWidth="195.0" styleClass="username-label" stylesheets="@login.css" text="Welcom To Dashboard" />
+         </children></Pane>
+      <Pane layoutX="5.0" layoutY="5.0" prefHeight="45.0" prefWidth="200.0" styleClass="myPane">
+         <children>
+            <ImageView fitHeight="38.0" fitWidth="161.0" layoutX="20.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../img/2025-09-26_14h35_10.png" />
+               </image>
+            </ImageView>
+         </children></Pane>
+      <Pane layoutX="5.0" layoutY="55.0" prefHeight="590.0" prefWidth="200.0" styleClass="myPane">
+         <children>
+            <Button layoutY="55.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="TOTALE BOOK\CD" />
+            <Button layoutY="100.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Totale Members" />
+            <Button layoutY="145.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Add Book\CD" />
+            <Button layoutY="235.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Delete Book\CD" />
+            <Button layoutY="190.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Edit Book\CD" />
+            <Button layoutY="10.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="DASHBOARD" />
+            <Button layoutY="280.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Search Book\CD" />
+            <Button layoutY="325.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Search Book\CD" />
+         </children></Pane>
+      <Pane layoutX="210.0" layoutY="210.0" prefHeight="435.0" prefWidth="985.0" styleClass="myPane" />
+      <Pane layoutX="210.0" layoutY="55.0" prefHeight="145.0" prefWidth="985.0" styleClass="myPane">
+         <children>
+            <Pane layoutX="392.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" styleClass="myPane">
+               <children>
+                  <ImageView fitHeight="79.0" fitWidth="78.0" layoutX="10.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true" x="5.0">
+                     <image>
+                        <Image url="@../../../img/open-book.png" />
+                     </image>
+                  </ImageView>
+                  <Label alignment="CENTER" layoutX="105.0" layoutY="32.0" prefHeight="34.0" prefWidth="94.0" styleClass="label-number" stylesheets="@style.css" text="Total Books" />
+                  <Label alignment="CENTER" layoutX="162.0" layoutY="57.0" prefHeight="34.0" prefWidth="22.0" styleClass="stat-number" stylesheets="@style.css" text="5">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+               </children></Pane>
+            <Pane layoutX="688.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" styleClass="myPane">
+               <children>
+                  <ImageView fitHeight="66.0" fitWidth="59.0" layoutX="11.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../img/icons8-borrow-book-80.png" />
+                     </image>
+                  </ImageView>
+                  <Label alignment="CENTER" layoutX="88.0" layoutY="32.0" prefHeight="38.0" prefWidth="111.0" styleClass="label-number" stylesheets="@style.css" text="# of Borrow Books" />
+                  <Label alignment="CENTER" layoutX="162.0" layoutY="57.0" prefHeight="34.0" prefWidth="22.0" styleClass="stat-number" stylesheets="@style.css" text="5">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+               </children></Pane>
+            <Pane layoutX="96.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" styleClass="myPane">
+               <children>
+                  <ImageView fitHeight="75.0" fitWidth="66.0" layoutX="13.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true" styleClass="myPane">
+                     <image>
+                        <Image url="@../../../img/man.png" />
+                     </image>
+                  </ImageView>
+                  <Label layoutX="106.0" layoutY="32.0" prefHeight="34.0" prefWidth="94.0" styleClass="label-number" stylesheets="@style.css" text="Number of User" />
+                  <Label alignment="CENTER" layoutX="162.0" layoutY="57.0" prefHeight="34.0" prefWidth="22.0" styleClass="stat-number" stylesheets="@style.css" text="5">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+               </children></Pane>
          </children>
       </Pane>
+      <ScrollPane fx:id="totaleBookCd" layoutX="215.0" layoutY="215.0" prefHeight="425.0" prefWidth="975.0" style="-fx-background-color: #fff123;" visible="false" />
    </children>
 </AnchorPane>

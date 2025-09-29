@@ -50,10 +50,15 @@ public class LoginApplication  {
         else if (users.containsKey(username) && users.get(username).equals(password)){
             SessionManager.setCurrentUser(user);
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("display-books.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("admin-page.fxml"));
                 Parent root = loader.load();
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 Scene scene = new Scene(root);
+                String css=this.getClass().getResource("application.css").toExternalForm();
+                String css1 = this.getClass().getResource("login.css").toExternalForm();
+                String css2 = this.getClass().getResource("style.css").toExternalForm();
+                scene.getStylesheets().addAll(css,css1,css2);
+                stage.setResizable(false);
                 stage.setScene(scene);
                 stage.show();
             }catch (IOException e) {

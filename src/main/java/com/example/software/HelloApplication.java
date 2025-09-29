@@ -19,6 +19,7 @@ public class HelloApplication extends Application {
         String css=this.getClass().getResource("application.css").toExternalForm();
         scene.getStylesheets().add(css);
         stage.setTitle("Login Page");
+        stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
     }

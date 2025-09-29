@@ -64,4 +64,34 @@
     -fx-cursor: hand;
 }
 
+.label-number {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #666666CC;
+    -fx-background-radius: 8;
+}
+
+
+.stat-number {
+    -fx-font-size: 35px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFF;
+}
+
+.logout-button {
+    -fx-background-color:#6e4734;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.25) , 6,0,2,2 );
+}
+
+.logout-button:hover {
+    -fx-background-color: linear-gradient(to right, #C62828, #FF5252);
+}
+
 
