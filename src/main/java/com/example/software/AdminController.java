@@ -33,6 +33,7 @@ public class AdminController {
             stage.show();
         }catch(IOException e){
             System.out.println("*****************************************************");
+            /*fknpajg jwreg -jg w-r9 g-w9g j-9rg*/
             e.printStackTrace();
         }
     }
