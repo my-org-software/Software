@@ -34,7 +34,6 @@ public class AdminController {
         SessionManager.clear();
         try {
 
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("login-page3.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
