@@ -7,6 +7,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
@@ -14,7 +15,21 @@ import java.io.IOException;
 
 public class AdminController {
     @FXML
+    private Label labelName;
+    @FXML
     private Button logOutAdmin;
+
+    private Admin admin;
+
+    public void setCurrentAdmin(Admin admin){
+
+        this.admin = admin;
+    }
+
+    public void initialize(){
+        labelName.setText(admin.getFullName());
+    }
+
     public void logOut(MouseEvent event) throws IOException {
         SessionManager.clear();
         try {
@@ -37,4 +52,6 @@ public class AdminController {
             e.printStackTrace();
         }
     }
+
+
 }

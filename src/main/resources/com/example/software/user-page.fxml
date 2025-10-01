@@ -8,8 +8,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.AdminController">
    <children>
       <Pane layoutX="5.0" layoutY="5.0" prefHeight="60.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
          <children>
@@ -19,6 +18,7 @@
                   <Image url="@../../../img/2025-09-26_14h35_10.png" />
                </image>
             </ImageView>
+            <Button fx:id="log" layoutX="922.0" layoutY="18.0" mnemonicParsing="false" onMouseClicked="#logOut" text="Button" />
          </children>
       </Pane>
       <Pane layoutX="5.0" layoutY="70.0" prefHeight="570.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
