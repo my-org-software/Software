@@ -24,11 +24,11 @@ public class AdminController {
     public void setCurrentAdmin(Admin admin){
 
         this.admin = admin;
+        if (labelName != null && admin != null) {
+            labelName.setText("Welcome, " + admin.getFullName());
+        }
     }
 
-    public void initialize(){
-        labelName.setText(admin.getFullName());
-    }
 
     public void logOut(MouseEvent event) throws IOException {
         SessionManager.clear();

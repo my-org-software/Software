@@ -37,7 +37,13 @@ public class LoginApplication  {
     private Admin findAdmin;
     public void initialize(){
         Admin admin1 = new Admin("admin","admin","123");
+        Admin mo = new Admin("Khatib","mo","123");
+        Admin malek = new Admin("Malek Sos","malek","123");
+        Admin yazeed = new Admin("YZ Omar","yazeed","123");
         admin.add(admin1);
+        admin.add(mo);
+        admin.add(malek);
+        admin.add(yazeed);
     }
     static {
         users.put("mo", "1234");
@@ -64,6 +70,7 @@ public class LoginApplication  {
 
                 controller.setCurrentAdmin(findAdmin);
 
+
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 Scene scene = new Scene(root);
                 String css=this.getClass().getResource("application.css").toExternalForm();
@@ -85,19 +92,15 @@ public class LoginApplication  {
     }
 
     boolean checkAdmin() {
-        String username = userName.getText();
+        String username = userName.getText().trim();
+        String password = passward.getText();
 
-        for (Admin admin : admin) {
-            if (admin.getUserName().equals(username)) {
-                if (admin.getPassword().equals(passward.getText())) {
-                    findAdmin = admin;
-                    return true;
-                } else {
-                    return false;
-                }
-            } else
-                return false;
+        for (Admin a : admin) {
+            if (a.getUserName().equals(username) && a.getPassword().equals(password)) {
+                findAdmin = a;
+                return true;
+            }
         }
-            return false;
+        return false;
     }
 }

@@ -43,6 +43,7 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+    <!--اذا مشروعي بدو مكتبات خارجية منتسخدم dependencies -->
 
     <build>
         <plugins>
