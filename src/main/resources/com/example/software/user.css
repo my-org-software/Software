@@ -75,3 +75,33 @@
     -fx-border-width: 0 0 2 0;
     -fx-padding: 10;
 }
+
+.combo-box {
+    -fx-border-color: transparent;   /* يخفي لون الحدود */
+    -fx-border-width: 0;             /* سماكة 0 */
+    -fx-background-radius: 10;       /* تقدر تخلي حواف ناعمة */
+    -fx-background-color: #F5F5F5;   /* خلفية بس بدون حدود */
+}
+
+.combo-box:hover {
+    -fx-background-color: #E0E0E0; /* عند تمرير الماوس */
+}
+
+.combo-box:focused {
+    -fx-border-color: #4CAF50;     /* لون الحدود عند التركيز */
+    -fx-border-width: 2px;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #A78D78; /* لون السهم */
+}
+
+.combo-box .list-cell {
+    -fx-background-color: white;   /* خلفية العناصر */
+    -fx-text-fill: black;          /* لون النص */
+}
+
+.combo-box .list-cell:hover {
+    -fx-background-color: #A78D78; /* خلفية عند تمرير الماوس */
+    -fx-text-fill: white;          /* لون النص عند التمرير */
+}

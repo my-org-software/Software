@@ -33,6 +33,7 @@ public class LoginApplication  {
     private Label errorLabel;
 
     private static final HashMap<String, String> users = new HashMap<>();
+    private ArrayList<User> usersList = new ArrayList<>(10);
     private  ArrayList<Admin> admin = new ArrayList<Admin>(10);
     private Admin findAdmin;
     public void initialize(){
@@ -44,6 +45,9 @@ public class LoginApplication  {
         admin.add(mo);
         admin.add(malek);
         admin.add(yazeed);
+
+        User user1=new User("user","123");
+        usersList.add(user1);
     }
     static {
         users.put("mo", "1234");
@@ -85,8 +89,22 @@ public class LoginApplication  {
                 e.printStackTrace();
             }
 
-        }
-        else {
+        } else if (username.equals("user")&&password.equals("123")) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
+            Parent root = loader.load();
+            UserController controller = loader.getController();
+            controller.setCurrentUser(user);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root);
+            String css=this.getClass().getResource("application.css").toExternalForm();
+            String css1 = this.getClass().getResource("login.css").toExternalForm();
+            String css2 = this.getClass().getResource("style.css").toExternalForm();
+            scene.getStylesheets().addAll(css,css1,css2);
+            stage.setResizable(false);
+            stage.setScene(scene);
+            stage.show();
+
+        } else {
             errorLabel.setText("Username or password is incorrect");
         }
     }

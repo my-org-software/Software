@@ -8,17 +8,16 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.AdminController">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.UserController">
    <children>
       <Pane layoutX="5.0" layoutY="5.0" prefHeight="60.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
          <children>
-            <ComboBox layoutX="1002.0" layoutY="10.0" prefHeight="39.0" prefWidth="185.0" promptText="Welcom Back Khatib" styleClass="custom-combobox" />
+            <ComboBox fx:id="comboBox" layoutX="998.0" layoutY="8.0" prefHeight="42.0" prefWidth="179.0" promptText="Welcom, Khatib" styleClass="combo-box" stylesheets="@user.css" />
             <ImageView fitHeight="38.0" fitWidth="147.0" layoutX="14.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../../img/2025-09-26_14h35_10.png" />
                </image>
             </ImageView>
-            <Button fx:id="log" layoutX="922.0" layoutY="18.0" mnemonicParsing="false" onMouseClicked="#logOut" text="Button" />
          </children>
       </Pane>
       <Pane layoutX="5.0" layoutY="70.0" prefHeight="570.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
