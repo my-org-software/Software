@@ -32,25 +32,23 @@ public class LoginApplication  {
     @FXML
     private Label errorLabel;
 
-    private static final HashMap<String, String> users = new HashMap<>();
-    private  ArrayList<Admin> admin = new ArrayList<Admin>(10);
+    private  ArrayList<Admin> admins = new ArrayList<Admin>(10);
+    private  ArrayList<User> Users = new ArrayList<User>(10);
+
     private Admin findAdmin;
     public void initialize(){
         Admin admin1 = new Admin("admin","admin","123");
         Admin mo = new Admin("Khatib","mo","123");
         Admin malek = new Admin("Malek Sos","malek","123");
         Admin yazeed = new Admin("YZ Omar","yazeed","123");
-        admin.add(admin1);
-        admin.add(mo);
-        admin.add(malek);
-        admin.add(yazeed);
+        User ahmad = new User("ahmad", "123");
+        admins.add(admin1);
+        admins.add(mo);
+        admins.add(malek);
+        admins.add(yazeed);
+        Users.add(ahmad);
     }
-    static {
-        users.put("mo", "1234");
-        users.put("ahmad", "1111");
-        users.put("han", "2222");
-        users.put("jamal", "3333");
-    }
+
 
 
 
@@ -95,7 +93,7 @@ public class LoginApplication  {
         String username = userName.getText().trim();
         String password = passward.getText();
 
-        for (Admin a : admin) {
+        for (Admin a : admins) {
             if (a.getUserName().equals(username) && a.getPassword().equals(password)) {
                 findAdmin = a;
                 return true;

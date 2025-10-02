@@ -1,12 +1,12 @@
 package com.example.software;
 
 import java.io.IOException;
-
 enum Type{
 
     admin,
-        user,
-        }
+    user,
+}
+
 public class Admin {
     private String fullName;
     private String userName;
