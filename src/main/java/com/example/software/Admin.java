@@ -1,23 +1,33 @@
 package com.example.software;
 
+import java.io.IOException;
 
-public class Admin extends Person{
+enum Type{
+
+    admin,
+        user,
+        }
+public class Admin {
+    private String fullName;
+    private String userName;
+    private String password;
+    private Type type;
     public Admin(String fullName, String userName, String password) {
-        super(fullName, userName, password, Type.admin);
-    }
-    public void addBook() {
-        // logic: save book to database / repository
-    }
-
-    public void removeUser(User user) {
-        // logic: remove from repository
+        this.fullName = fullName;
+        this.userName = userName;
+        this.password = password;
+        this.type = Type.admin;
     }
 
-    public void unregisterUser(User user) {
-        // only if user has no active loans or unpaid fines
+    public String getFullName() {
+        return fullName;
     }
 
-    public void sendReminder(User user) {
-        // call ReminderService
+    public String getUserName() {
+        return userName;
+    }
+
+    public String getPassword() {
+        return password;
     }
 }
