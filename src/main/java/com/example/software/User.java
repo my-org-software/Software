@@ -1,23 +1,7 @@
 package com.example.software;
 
-public class User {
-    private String username;
-    private String password;
-
-    public User(String username, String password) {
-        this.username = username;
-        this.password = password;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void f(){
-        System.out.println("Hello World");
+public class User extends Person {
+    public User(String fullName, String userName, String password) {
+        super(fullName,userName,password,Type.user);
     }
 }

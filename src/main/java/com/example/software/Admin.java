@@ -1,26 +1,23 @@
 package com.example.software;
 
-import java.io.IOException;
 
-public class Admin {
-    private String fullName;
-    private String userName;
-    private String password;
+public class Admin extends Person{
     public Admin(String fullName, String userName, String password) {
-        this.fullName = fullName;
-        this.userName = userName;
-        this.password = password;
+        super(fullName, userName, password, Type.admin);
+    }
+    public void addBook() {
+        // logic: save book to database / repository
     }
 
-    public String getFullName() {
-        return fullName;
+    public void removeUser(User user) {
+        // logic: remove from repository
     }
 
-    public String getUserName() {
-        return userName;
+    public void unregisterUser(User user) {
+        // only if user has no active loans or unpaid fines
     }
 
-    public String getPassword() {
-        return password;
+    public void sendReminder(User user) {
+        // call ReminderService
     }
 }

@@ -1,0 +1,45 @@
+package com.example.software;
+
+import java.time.LocalDate;
+
+enum Status{
+    Not_borrowed,
+    borrowed
+}
+public abstract class Item {
+    protected String title;
+    protected Status status;
+    protected LocalDate dueDate;
+
+    public Item(String title) {
+        this.title = title;
+        this.status=Status.Not_borrowed;
+    }
+
+    public abstract int getBorrowDuration();
+
+    public void borrow() {
+        this.status = Status.borrowed;
+        this.dueDate = LocalDate.now().plusDays(getBorrowDuration());
+    }
+
+    public void setBorrowed(boolean borrowed) { this.status = Status.borrowed; }
+
+    public void returnItem() {
+        this.status = Status.Not_borrowed;
+        this.dueDate = null;
+    }
+    public String getTitle() {
+        return title;
+    }
+    public void setTitle(String title) {
+        this.title = title;
+    }
+    public boolean isBorrowed() { return Status.Not_borrowed == this.status; }
+    public LocalDate getDueDate() { return dueDate; }
+
+    public abstract double claculateFine(int overDueDays);
+
+    public abstract int getDueDays();
+
+}

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -12,12 +14,13 @@
    <children>
       <Pane layoutX="5.0" layoutY="5.0" prefHeight="60.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
          <children>
-            <ComboBox fx:id="comboBox" layoutX="998.0" layoutY="8.0" prefHeight="42.0" prefWidth="179.0" promptText="Welcom, Khatib" styleClass="combo-box" stylesheets="@user.css" />
             <ImageView fitHeight="38.0" fitWidth="147.0" layoutX="14.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../../img/2025-09-26_14h35_10.png" />
                </image>
             </ImageView>
+            <Button fx:id="logOutAdmin" layoutX="1099.0" layoutY="9.0" mnemonicParsing="false" onMouseClicked="#logOut" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn" stylesheets="@login.css" text="LogOut" />
+            <Label fx:id="labelName" alignment="CENTER" layoutX="920.0" layoutY="12.0" prefHeight="34.0" prefWidth="159.0" styleClass="username-label" stylesheets="@login.css" />
          </children>
       </Pane>
       <Pane layoutX="5.0" layoutY="70.0" prefHeight="570.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
@@ -36,11 +39,19 @@
                   <Button layoutX="210.0" layoutY="2.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="My Fines" />
                </children>
             </Pane>
-            <Pane layoutX="73.0" layoutY="120.0" prefHeight="200.0" prefWidth="150.0" styleClass="myPane" />
-            <Pane layoutX="296.0" layoutY="120.0" prefHeight="200.0" prefWidth="150.0" styleClass="myPane" />
-            <Pane layoutX="519.0" layoutY="120.0" prefHeight="200.0" prefWidth="150.0" styleClass="myPane" />
-            <Pane layoutX="742.0" layoutY="120.0" prefHeight="200.0" prefWidth="151.0" styleClass="myPane" />
-            <Pane layoutX="965.0" layoutY="120.0" prefHeight="200.0" prefWidth="151.0" styleClass="myPane" />
+            <Pane layoutY="103.0" prefHeight="460.0" prefWidth="1190.0">
+               <children>
+                  <TableView fx:id="tableViewBooks" layoutX="121.0" layoutY="55.0" prefHeight="400.0" prefWidth="950.0">
+                    <columns>
+                      <TableColumn fx:id="colISB" prefWidth="190.0" resizable="false" text="ISB" />
+                      <TableColumn fx:id="colTitile" prefWidth="190.0" resizable="false" text="Titile" />
+                        <TableColumn fx:id="colAuother" prefWidth="190.0" resizable="false" text="Author" />
+                        <TableColumn fx:id="colStatus" prefWidth="190.0" resizable="false" text="Status" />
+                        <TableColumn fx:id="colDueDate" prefWidth="185.0" resizable="false" text="Due Date" />
+                    </columns>
+                  </TableView>
+               </children>
+            </Pane>
          </children>
       </Pane>
    </children>

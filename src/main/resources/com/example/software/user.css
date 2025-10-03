@@ -79,7 +79,7 @@
 .combo-box {
     -fx-border-color: transparent;   /* يخفي لون الحدود */
     -fx-border-width: 0;             /* سماكة 0 */
-    -fx-background-radius: 10;       /* تقدر تخلي حواف ناعمة */
+    /*-fx-background-radius: 10;       /* تقدر تخلي حواف ناعمة */
     -fx-background-color: #F5F5F5;   /* خلفية بس بدون حدود */
 }
 
@@ -104,4 +104,23 @@
 .combo-box .list-cell:hover {
     -fx-background-color: #A78D78; /* خلفية عند تمرير الماوس */
     -fx-text-fill: white;          /* لون النص عند التمرير */
+}
+
+/* حذف الحدود الخارجية */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* تلوين الخطوط بين الصفوف */
+.table-row-cell {
+    -fx-border-color: black;   /* لون الحد بين الصفوف */
+    -fx-border-width: 0 0 1 0; /* خط سفلي فقط */
+}
+
+/* تلوين الخطوط بين الأعمدة */
+.table-cell {
+    -fx-alignment: CENTER;
+    -fx-border-color: black;   /* لون الحد بين الأعمدة */
+    -fx-border-width: 0 1 0 0; /* خط يمين فقط */
 }

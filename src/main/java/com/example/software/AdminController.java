@@ -24,16 +24,15 @@ public class AdminController {
     public void setCurrentAdmin(Admin admin){
 
         this.admin = admin;
-        if (labelName != null && admin != null) {
+        if (admin != null) {
             labelName.setText("Welcome, " + admin.getFullName());
         }
     }
 
 
     public void logOut(MouseEvent event) throws IOException {
-        SessionManager.clear();
+        setCurrentAdmin(null);
         try {
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("login-page3.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -46,8 +45,6 @@ public class AdminController {
             stage.setScene(scene);
             stage.show();
         }catch(IOException e){
-            System.out.println("*****************************************************");
-            /*fknpajg jwreg -jg w-r9 g-w9g j-9rg*/
             e.printStackTrace();
         }
     }

@@ -9,6 +9,13 @@ abstract class Person {
     private String password;
     private Type type;
 
+    public Person(String fullName, String userName, String password, Type type) {
+        this.fullName = fullName;
+        this.userName = userName;
+        this.password = password;
+        this.type = type;
+    }
+
     public String getFullName() {
         return fullName;
     }
@@ -19,5 +26,8 @@ abstract class Person {
 
     public String getPassword() {
         return password;
+    }
+    public Type getType() {
+        return type;
     }
 }
