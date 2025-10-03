@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class LoginApplication  {
     @FXML
@@ -32,25 +33,36 @@ public class LoginApplication  {
     @FXML
     private Label errorLabel;
 
-    private static final HashMap<String, String> users = new HashMap<>();
-    private  ArrayList<Admin> admin = new ArrayList<Admin>(10);
-    private Admin findAdmin;
+    private List<Person> PersonList = new ArrayList<Person>();
+    private  List<Book> bookList = new  ArrayList<Book>();
+    private Admin LoggedAdmin = null;
+    private User Loggeduser = null;
     public void initialize(){
-        Admin admin1 = new Admin("admin","admin","123");
-        Admin mo = new Admin("Khatib","mo","123");
-        Admin malek = new Admin("Malek Sos","malek","123");
-        Admin yazeed = new Admin("YZ Omar","yazeed","123");
-        admin.add(admin1);
-        admin.add(mo);
-        admin.add(malek);
-        admin.add(yazeed);
+        Admin admin1 = new Admin("admin","admin","123", Type.admin);
+        Admin mo = new Admin("Khatib","mo","123", Type.admin);
+        Admin malek = new Admin("Malek Sous","malek","123",  Type.admin);
+        Admin yazeed = new Admin("YZ Omar","yazeed","123",  Type.admin);
+        PersonList.add(admin1);
+        PersonList.add(mo);
+        PersonList.add(malek);
+        PersonList.add(yazeed);
+        User user1 = new User("user1", "user1", "123", Type.user);
+        User user2 = new User("user2", "user2", "123", Type.user);
+        User user3 = new User("user3", "user3", "123", Type.user);
+        PersonList.add(user1);
+        PersonList.add(user2);
+        PersonList.add(user3);
+        Book book1 = new Book("Book1","a1","0000");
+        Book book2 = new Book("Book2","a2","0001");
+        Book book3 = new Book("Book3","a3","0002");
+        Book book4 = new Book("Book4","a4","0003");
+        bookList.add(book1);
+        bookList.add(book2);
+        bookList.add(book3);
+        bookList.add(book4);
+
     }
-    static {
-        users.put("mo", "1234");
-        users.put("ahmad", "1111");
-        users.put("han", "2222");
-        users.put("jamal", "3333");
-    }
+
 
 
 
@@ -60,15 +72,25 @@ public class LoginApplication  {
         String password = passward.getText();
         if(userName.getText().equals("") || passward.getText().equals("")) {
             errorLabel.setText("Please fill all the fields");
-        }else if (checkAdmin()){
+        }else if (checkPerson() != null) {
             //SessionManager.setCurrentUser(user);
+            FXMLLoader loader;
+            Parent root;
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("admin-page.fxml"));
-                Parent root = loader.load();
-                AdminController controller = loader.getController();
-
-                controller.setCurrentAdmin(findAdmin);
-
+                if(checkPerson().getType().equals(Type.admin)) {
+                     loader = new FXMLLoader(getClass().getResource("admin-page.fxml"));
+                     root = loader.load();
+                    AdminController controller = loader.getController();
+                    LoggedAdmin = (Admin) checkPerson();
+                    controller.setCurrentAdmin(LoggedAdmin);
+                } else{
+                    loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
+                     root = loader.load();
+                    UserController controller = loader.getController();
+                    Loggeduser = (User) checkPerson();
+                    controller.setCurrentUser(Loggeduser);
+                    controller.setBookList(bookList);
+                }
 
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 Scene scene = new Scene(root);
@@ -90,16 +112,17 @@ public class LoginApplication  {
         }
     }
 
-    boolean checkAdmin() {
-        String username = userName.getText().trim();
-        String password = passward.getText();
+    Person checkPerson() {
+        //check person
+        for (Person person : PersonList) {
+            if(person.getUserName().equals(userName.getText())){
+                if(person.getPassword().equals(passward.getText())){
 
-        for (Admin a : admin) {
-            if (a.getUserName().equals(username) && a.getPassword().equals(password)) {
-                findAdmin = a;
-                return true;
+                    return person; //found and returned the type
+                }
+
             }
         }
-        return false;
+        return null;
     }
 }

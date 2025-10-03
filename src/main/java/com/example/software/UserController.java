@@ -15,6 +15,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.util.List;
+
 import javafx.scene.control.TableColumn;
 
     public class UserController {
@@ -40,7 +42,6 @@ import javafx.scene.control.TableColumn;
         @FXML
         private TableColumn<Book,String>colTitile;
 
-        private ObservableList<Book> bookList;
 
 
     public void initialize(){
@@ -49,18 +50,16 @@ import javafx.scene.control.TableColumn;
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
         colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
-        bookList = FXCollections.observableArrayList();
         /*bookList.add(new Book("C++","mo","123"));
         bookList.add(new Book("Clean Code", "Robert Martin","11144"));
         bookList.add(new Book("Effective Java", "Joshua Bloch","13255"));
         tableViewBooks.setItems(bookList);*/
     }
-    public void setBookList(ObservableList<Book> bookList){
-        ObservableList<Book> safeCopy = FXCollections.observableArrayList(bookList);
-        this.bookList = safeCopy;
-        tableViewBooks.setItems(this.bookList);
-
-    }
+        public void setBookList(List<Book> bookList) {
+            // Convert normal List to ObservableList for TableView
+            ObservableList<Book> observableBooks = FXCollections.observableArrayList(bookList);
+            tableViewBooks.setItems(observableBooks);
+        }
 
     @FXML
     public void logOut(MouseEvent event) throws IOException {
