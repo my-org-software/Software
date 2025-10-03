@@ -3,7 +3,6 @@ package com.example.software;
 import java.io.IOException;
 
 enum Type{
-
     admin,
         user,
         }

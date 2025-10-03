@@ -58,7 +58,6 @@ public class LoginApplication  {
     private void onClickLogin(MouseEvent event) throws IOException {
         String username = userName.getText();
         String password = passward.getText();
-        User user=new User(username, password);
         if(userName.getText().equals("") || passward.getText().equals("")) {
             errorLabel.setText("Please fill all the fields");
         }else if (checkAdmin()){
