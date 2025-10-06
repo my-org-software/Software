@@ -1,5 +1,8 @@
 package com.example.software;
 
+import javax.print.DocFlavor;
+import java.util.ResourceBundle;
+
 enum Type{
     admin,user,
 }

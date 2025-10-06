@@ -7,11 +7,15 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class AdminController {
     @FXML
@@ -20,6 +24,30 @@ public class AdminController {
     private Button logOutAdmin;
 
     private Admin admin;
+
+
+    @FXML
+    private TextField author;
+
+    @FXML
+    private Button submitAddBook;
+
+    @FXML
+    private ComboBox<String> compoBookCd;
+
+    @FXML
+    private TextField isb;
+
+    @FXML
+    private TextField titile;
+
+    @FXML
+    private Pane formAddBook;
+
+    @FXML
+    private Button btnAddBook;
+
+    public static ArrayList<Book> bookList=new ArrayList<>(100);
 
     public void setCurrentAdmin(Admin admin){
 
@@ -48,6 +76,8 @@ public class AdminController {
             e.printStackTrace();
         }
     }
-
-
+    @FXML
+    public void displayFormAddItem(MouseEvent event) throws IOException {
+        formAddBook.setVisible(true);
+    }
 }

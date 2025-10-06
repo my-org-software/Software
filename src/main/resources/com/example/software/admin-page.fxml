@@ -3,13 +3,14 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.AdminController">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.Admin">
    <children>
       <Pane layoutX="210.0" layoutY="5.0" prefHeight="45.0" prefWidth="985.0" styleClass="myPane">
          <children>
@@ -29,14 +30,48 @@
          <children>
             <Button layoutY="55.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="TOTALE BOOK\CD" />
             <Button layoutY="100.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Totale Members" />
-            <Button layoutY="145.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Add Book\CD" />
+            <Button fx:id="btnAddBook" layoutY="145.0" mnemonicParsing="false" onMouseClicked="#displayFormAddItem" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Add Book\CD" />
             <Button layoutY="235.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Delete Book\CD" />
             <Button layoutY="190.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Edit Book\CD" />
             <Button layoutY="10.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="DASHBOARD" />
             <Button layoutY="280.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Search Book\CD" />
             <Button layoutY="325.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Search Book\CD" />
          </children></Pane>
-      <Pane layoutX="210.0" layoutY="210.0" prefHeight="435.0" prefWidth="985.0" styleClass="myPane" />
+      <Pane layoutX="210.0" layoutY="210.0" prefHeight="435.0" prefWidth="985.0" styleClass="myPane">
+         <children>
+            <Pane fx:id="formAddBook" layoutX="77.0" layoutY="43.0" prefHeight="360.0" prefWidth="850.0" visible="false">
+               <children>
+                  <Pane layoutX="312.0" layoutY="70.0" prefHeight="25.0" prefWidth="225.0" styleClass="pane-btn" stylesheets="@user.css">
+                     <children>
+                        <Button fx:id="bookBtn" mnemonicParsing="false" onMouseClicked="#bookBtnClick" prefHeight="24.0" prefWidth="120.0" styleClass="category-btn" text="Book" />
+                        <Button fx:id="cdBtn" layoutX="105.0" mnemonicParsing="false" onMouseClicked="#cdBtnClick" prefHeight="25.0" prefWidth="120.0" styleClass="category-btn" text="CD" />
+                     </children>
+                  </Pane>
+                  <Label alignment="CENTER" layoutX="338.0" prefHeight="44.0" prefWidth="174.0" text="Creat Book\CD">
+                     <font>
+                        <Font size="23.0" />
+                     </font>
+                  </Label>
+                  <Pane fx:id="paneBook" layoutX="300.0" layoutY="125.0" prefHeight="187.0" prefWidth="250.0">
+                     <children>
+                        <TextField fx:id="title" prefHeight="35.0" prefWidth="250.0" promptText="Name of Book" />
+                        <TextField fx:id="author" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Author" />
+                        <TextField fx:id="isbn" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISB" />
+                        <Button fx:id="submitAddBook" layoutY="150.0" mnemonicParsing="false" onMouseClicked="#addBook" prefHeight="35.0" prefWidth="250.0" text="Button" />
+                     </children>
+                  </Pane>
+                  <Pane fx:id="paneCd" layoutX="300.0" layoutY="125.0" prefHeight="236.0" prefWidth="250.0" visible="false">
+                     <children>
+                        <TextField fx:id="titile1" prefHeight="35.0" prefWidth="250.0" promptText="Name of Book" />
+                        <TextField fx:id="titile2" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Name of Book" />
+                        <TextField fx:id="isb1" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISB" />
+                        <TextField fx:id="artist" layoutY="150.0" prefHeight="35.0" prefWidth="250.0" promptText="Artist" />
+                        <Button fx:id="submitAddCd" layoutY="200.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="250.0" text="Button" />
+                     </children>
+                  </Pane>
+               </children>
+            </Pane>
+         </children></Pane>
       <Pane layoutX="210.0" layoutY="55.0" prefHeight="145.0" prefWidth="985.0" styleClass="myPane">
          <children>
             <Pane layoutX="392.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" styleClass="myPane">
@@ -47,7 +82,7 @@
                      </image>
                   </ImageView>
                   <Label alignment="CENTER" layoutX="105.0" layoutY="32.0" prefHeight="34.0" prefWidth="94.0" styleClass="label-number" stylesheets="@style.css" text="Total Books" />
-                  <Label alignment="CENTER" layoutX="162.0" layoutY="57.0" prefHeight="34.0" prefWidth="22.0" styleClass="stat-number" stylesheets="@style.css" text="5">
+                  <Label fx:id="labelTotaleBook" alignment="CENTER" layoutX="140.0" layoutY="57.0" prefHeight="51.0" prefWidth="44.0" styleClass="stat-number" stylesheets="@style.css">
                      <font>
                         <Font size="18.0" />
                      </font>

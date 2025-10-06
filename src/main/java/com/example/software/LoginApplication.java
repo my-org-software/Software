@@ -34,7 +34,7 @@ public class LoginApplication  {
     private Label errorLabel;
 
     private List<Person> PersonList = new ArrayList<Person>();
-    private  List<Book> bookList = new  ArrayList<Book>();
+    public static List<Book> bookList = new  ArrayList<Book>();
     private Admin LoggedAdmin = null;
     private User Loggeduser = null;
     public void initialize(){
@@ -60,12 +60,7 @@ public class LoginApplication  {
         bookList.add(book2);
         bookList.add(book3);
         bookList.add(book4);
-
     }
-
-
-
-
     @FXML
     private void onClickLogin(MouseEvent event) throws IOException {
         String username = userName.getText();
@@ -73,19 +68,19 @@ public class LoginApplication  {
         if(userName.getText().equals("") || passward.getText().equals("")) {
             errorLabel.setText("Please fill all the fields");
         }else if (checkPerson() != null) {
-            //SessionManager.setCurrentUser(user);
             FXMLLoader loader;
             Parent root;
             try {
                 if(checkPerson().getType().equals(Type.admin)) {
                      loader = new FXMLLoader(getClass().getResource("admin-page.fxml"));
                      root = loader.load();
-                    AdminController controller = loader.getController();
+                    Admin controller = loader.getController();
                     LoggedAdmin = (Admin) checkPerson();
                     controller.setCurrentAdmin(LoggedAdmin);
+                    controller.setBookList((ArrayList<Book>) bookList);
                 } else{
                     loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
-                     root = loader.load();
+                    root = loader.load();
                     UserController controller = loader.getController();
                     Loggeduser = (User) checkPerson();
                     controller.setCurrentUser(Loggeduser);
@@ -94,6 +89,7 @@ public class LoginApplication  {
 
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 Scene scene = new Scene(root);
+                stage.setResizable(false);
                 String css=this.getClass().getResource("application.css").toExternalForm();
                 String css1 = this.getClass().getResource("login.css").toExternalForm();
                 String css2 = this.getClass().getResource("style.css").toExternalForm();
@@ -117,10 +113,8 @@ public class LoginApplication  {
         for (Person person : PersonList) {
             if(person.getUserName().equals(userName.getText())){
                 if(person.getPassword().equals(passward.getText())){
-
-                    return person; //found and returned the type
+                    return person;
                 }
-
             }
         }
         return null;

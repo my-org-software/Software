@@ -124,3 +124,36 @@
     -fx-border-color: black;   /* لون الحد بين الأعمدة */
     -fx-border-width: 0 1 0 0; /* خط يمين فقط */
 }
+
+/* ✅ شكل عام لكل RadioButton */
+.radio-button {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+    -fx-text-fill: #333333;
+    -fx-padding: 5 10 5 10;
+}
+
+/* ✅ لما يكون المؤشر فوق الـ RadioButton */
+.radio-button:hover {
+    -fx-text-fill: #1E88E5; /* أزرق فاتح */
+}
+
+/* ✅ لما يكون محدد (مختار) */
+.radio-button:selected {
+    -fx-text-fill: #0D47A1; /* أزرق داكن */
+    -fx-font-weight: bold;
+}
+
+/* ✅ الدائرة نفسها */
+.radio-button .radio {
+    -fx-border-color: #1E88E5; /* حدود الدائرة */
+    -fx-border-width: 2px;
+    -fx-background-color: white;
+    -fx-background-radius: 50%;
+    -fx-padding: 4px;
+}
+
+/* ✅ لما تكون مختارة (النقطة الداخلية) */
+.radio-button:selected .dot {
+    -fx-background-color: #1E88E5;
+}
