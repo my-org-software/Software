@@ -52,14 +52,7 @@ public class LoginApplication  {
         PersonList.add(user1);
         PersonList.add(user2);
         PersonList.add(user3);
-        Book book1 = new Book("Book1","a1","0000");
-        Book book2 = new Book("Book2","a2","0001");
-        Book book3 = new Book("Book3","a3","0002");
-        Book book4 = new Book("Book4","a4","0003");
-        bookList.add(book1);
-        bookList.add(book2);
-        bookList.add(book3);
-        bookList.add(book4);
+
     }
     @FXML
     private void onClickLogin(MouseEvent event) throws IOException {

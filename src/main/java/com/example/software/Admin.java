@@ -96,10 +96,12 @@ public class Admin extends Person {
     }
     @FXML
     public void addBook(MouseEvent event) throws IOException {
+        System.out.println(bookList.size());
         String title =this.title.getText();
         String isbn = this.isbn.getText();
         String author = this.author.getText();
         bookList.add(new Book(title,isbn,author));
+        System.out.println(bookList.size());
     }
 
     @FXML

@@ -50,13 +50,8 @@ import javafx.scene.control.TableColumn;
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
         colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
-        /*bookList.add(new Book("C++","mo","123"));
-        bookList.add(new Book("Clean Code", "Robert Martin","11144"));
-        bookList.add(new Book("Effective Java", "Joshua Bloch","13255"));
-        tableViewBooks.setItems(bookList);*/
     }
         public void setBookList(List<Book> bookList) {
-            // Convert normal List to ObservableList for TableView
             ObservableList<Book> observableBooks = FXCollections.observableArrayList(bookList);
             tableViewBooks.setItems(observableBooks);
         }
