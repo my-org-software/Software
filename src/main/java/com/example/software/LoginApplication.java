@@ -74,10 +74,10 @@ public class LoginApplication  {
                 } else{
                     loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
                     root = loader.load();
-                    UserController controller = loader.getController();
+                    User controller = loader.getController();
                     Loggeduser = (User) checkPerson();
                     controller.setCurrentUser(Loggeduser);
-                    controller.setBookList(bookList);
+                    controller.setBookList((ArrayList<Book>) bookList);
                 }
 
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

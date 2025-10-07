@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.Admin">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.Admin">
    <children>
       <Pane layoutX="210.0" layoutY="5.0" prefHeight="45.0" prefWidth="985.0" styleClass="myPane">
          <children>
@@ -32,7 +32,7 @@
             <Button layoutY="100.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Totale Members" />
             <Button fx:id="btnAddBook" layoutY="145.0" mnemonicParsing="false" onMouseClicked="#displayFormAddItem" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Add Book\CD" />
             <Button layoutY="235.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Delete Book\CD" />
-            <Button layoutY="190.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Edit Book\CD" />
+            <Button fx:id="editBook" layoutY="190.0" mnemonicParsing="false" onMouseClicked="#editBook" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Edit Book\CD" />
             <Button layoutY="10.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="DASHBOARD" />
             <Button layoutY="280.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Search Book\CD" />
             <Button layoutY="325.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Search Book\CD" />
@@ -57,7 +57,7 @@
                         <TextField fx:id="title" prefHeight="35.0" prefWidth="250.0" promptText="Name of Book" />
                         <TextField fx:id="author" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Author" />
                         <TextField fx:id="isbn" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISB" />
-                        <Button fx:id="submitAddBook" layoutY="150.0" mnemonicParsing="false" onMouseClicked="#addBook" prefHeight="35.0" prefWidth="250.0" text="Button" />
+                        <Button fx:id="submitAddBook" layoutY="150.0" mnemonicParsing="false" onMouseClicked="#addBook" prefHeight="35.0" prefWidth="250.0" text="Add Book" />
                      </children>
                   </Pane>
                   <Pane fx:id="paneCd" layoutX="300.0" layoutY="125.0" prefHeight="236.0" prefWidth="250.0" visible="false">
@@ -69,6 +69,20 @@
                         <Button fx:id="submitAddCd" layoutY="200.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="250.0" text="Button" />
                      </children>
                   </Pane>
+               </children>
+            </Pane>
+            <Pane fx:id="paneEditBook" layoutX="301.0" layoutY="56.0" prefHeight="281.0" prefWidth="321.0" visible="false">
+               <children>
+                  <Pane fx:id="paneFormEdiitBook" layoutX="45.0" layoutY="78.0" prefHeight="187.0" prefWidth="250.0" visible="false">
+                     <children>
+                        <TextField fx:id="title1" prefHeight="35.0" prefWidth="250.0" promptText="Name of Book" />
+                        <TextField fx:id="author1" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Author" />
+                        <TextField fx:id="isbn1" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISB" />
+                        <Button fx:id="editBookbtn" layoutY="150.0" mnemonicParsing="false" onMouseClicked="#SubmitEditBook" prefHeight="35.0" prefWidth="250.0" text="Edit Book" />
+                     </children>
+                  </Pane>
+                  <TextField fx:id="searchTextField" layoutX="45.0" layoutY="27.0" promptText="Enter ISBN Book" />
+                  <Button fx:id="searchBookBtn" layoutX="223.0" layoutY="28.0" mnemonicParsing="false" onMouseClicked="#Search_EditBookbtnClick" text="Search" />
                </children>
             </Pane>
          </children></Pane>

@@ -5,10 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -22,48 +19,94 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Admin extends Person {
-
-    @FXML
-    private Label labelName;
-    @FXML
-    private Button logOutAdmin;
-
     private Admin admin;
 
-    @FXML
-    private Label labelTotaleBook;
 
+    @FXML
+    private TextField artist;
 
     @FXML
     private TextField author;
 
     @FXML
-    private Button submitAddBook;
+    private TextField author1;
 
     @FXML
-    private TextField isbn;
+    private Button bookBtn;
 
     @FXML
-    private TextField title;
+    private Button btnAddBook;
+
+    @FXML
+    private Button cdBtn;
+
+    @FXML
+    private Button editBook;
+
+    @FXML
+    private Button editBookbtn;
 
     @FXML
     private Pane formAddBook;
 
     @FXML
-    private Button btnAddBook;
-    @FXML
-    private Button cdBtn;
-    @FXML
-    private Button bookBtn;
+    private TextField isb1;
 
     @FXML
-    private TextField artist;
+    private TextField isbn;
+
+    @FXML
+    private TextField isbn1;
+
+    @FXML
+    private Label labelName;
+
+    @FXML
+    private Label labelTotaleBook;
+
+    @FXML
+    private Button logOutAdmin;
+
     @FXML
     private Pane paneBook;
+
     @FXML
     private Pane paneCd;
 
+    @FXML
+    private Pane paneEditBook;
+
+    @FXML
+    private Pane paneFormEdiitBook;
+
+    @FXML
+    private Button searchBookBtn;
+
+    @FXML
+    private Button submitAddBook;
+
+    @FXML
+    private Button submitAddCd;
+
+    @FXML
+    private TextField titile1;
+
+    @FXML
+    private TextField titile2;
+
+    @FXML
+    private TextField title;
+
+    @FXML
+    private TextField title1;
+
+    @FXML
+    private ScrollPane totaleBookCd;
+    @FXML
+    private TextField searchTextField;
     public static ArrayList<Book> bookList;
+
+    private Book LocatedBook = null;
 
     public void setCurrentAdmin(Admin admin){
         this.admin = admin;
@@ -93,6 +136,7 @@ public class Admin extends Person {
     @FXML
     public void displayFormAddItem(MouseEvent event) throws IOException {
         formAddBook.setVisible(true);
+        paneEditBook.setVisible(false);
     }
     @FXML
     public void addBook(MouseEvent event) throws IOException {
@@ -123,5 +167,43 @@ public class Admin extends Person {
 
     public void setBookList(ArrayList<Book> bookList) {
         Admin.bookList = bookList;
+    }
+
+    @FXML
+    public void editBook(MouseEvent event) throws IOException {
+        paneEditBook.setVisible(true);
+        formAddBook.setVisible(false);
+    }
+
+    @FXML
+    public void Search_EditBookbtnClick(MouseEvent event) throws IOException {
+        paneFormEdiitBook.setVisible(true);
+        String isbn = searchTextField.getText();
+        for(Book book:bookList){
+            if(book.getIsbn().equals(isbn)){
+                LocatedBook = book;
+            }
+        }
+
+        if (LocatedBook != null){
+            title1.setText(LocatedBook.getTitle());
+            author1.setText(LocatedBook.getAuthor());
+            isbn1.setText(LocatedBook.getIsbn());
+        }else {
+            //Not Found
+        }
+
+    }
+
+    @FXML
+    public void SubmitEditBook(MouseEvent event) throws IOException {
+        if(title1.getText().isEmpty() && author1.getText().isEmpty() && isbn1.getText().isEmpty()){
+            //Fill
+        }else {
+            //Edited
+            LocatedBook.setTitle(title1.getText());
+            LocatedBook.setAuthor(author1.getText());
+            LocatedBook.setIsbn(isbn1.getText());
+        }
     }
 }
