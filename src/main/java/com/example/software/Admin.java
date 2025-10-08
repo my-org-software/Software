@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javax.print.DocFlavor;
 import java.net.URL;
@@ -104,6 +105,10 @@ public class Admin extends Person {
     private ScrollPane totaleBookCd;
     @FXML
     private TextField searchTextField;
+    @FXML
+    private Label InfoTxt_Edit_Delete;
+    @FXML
+    private Label InfoTxt_Add;
     public static ArrayList<Book> bookList;
 
     private Book LocatedBook = null;
@@ -137,15 +142,30 @@ public class Admin extends Person {
     public void displayFormAddItem(MouseEvent event) throws IOException {
         formAddBook.setVisible(true);
         paneEditBook.setVisible(false);
+        this.title.clear();
+        this.isbn.clear();
+        this.author.clear();
     }
     @FXML
     public void addBook(MouseEvent event) throws IOException {
-        System.out.println(bookList.size());
-        String title =this.title.getText();
-        String isbn = this.isbn.getText();
-        String author = this.author.getText();
-        bookList.add(new Book(title,isbn,author));
-        System.out.println(bookList.size());
+
+            System.out.println(bookList.size());
+            String title = this.title.getText();
+            String isbn = this.isbn.getText();
+            String author = this.author.getText();
+            if (!BookInList(isbn)) { //Check If The Book Not Exist In The List If Not Add
+                bookList.add(new Book(title, isbn, author));
+                this.title.clear();
+                this.isbn.clear();
+                this.author.clear();
+                InfoTxt_Add.setTextFill(Color.GREEN);
+                InfoTxt_Add.setText("Book Added");
+            }else {
+                InfoTxt_Add.setTextFill(Color.RED);
+                InfoTxt_Add.setText("Book ISBN already exists");
+            }
+            System.out.println(bookList.size());
+
     }
 
     @FXML
@@ -178,6 +198,7 @@ public class Admin extends Person {
     @FXML
     public void Search_EditBookbtnClick(MouseEvent event) throws IOException {
         paneFormEdiitBook.setVisible(true);
+        LocatedBook = null;
         String isbn = searchTextField.getText();
         for(Book book:bookList){
             if(book.getIsbn().equals(isbn)){
@@ -191,6 +212,8 @@ public class Admin extends Person {
             isbn1.setText(LocatedBook.getIsbn());
         }else {
             //Not Found
+            InfoTxt_Edit_Delete.setTextFill(Color.RED);
+            InfoTxt_Edit_Delete.setText("No book found");
         }
 
     }
@@ -204,6 +227,31 @@ public class Admin extends Person {
             LocatedBook.setTitle(title1.getText());
             LocatedBook.setAuthor(author1.getText());
             LocatedBook.setIsbn(isbn1.getText());
+            InfoTxt_Edit_Delete.setTextFill(Color.GREEN);
+            InfoTxt_Edit_Delete.setText("Edited");
+            title1.clear();
+            author1.clear();
+            isbn1.clear();
         }
     }
+    /*
+    void deleteBook(MouseEvent event) throws IOException {
+        bookList.remove(LocatedBook);
+        title1.setText("");
+        author1.setText("");
+        isbn1.setText("");
+        searchTextField.setText("");
+    }
+    */
+
+    boolean BookInList(String isbn){
+        for(Book book:bookList){
+
+            if(book.getIsbn().equals(isbn)){
+                return true;//Book Exists
+            }
+        }
+        return false;//Book Does Not Exist
+    }
+
 }

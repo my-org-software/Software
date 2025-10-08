@@ -39,7 +39,7 @@
          </children></Pane>
       <Pane layoutX="210.0" layoutY="210.0" prefHeight="435.0" prefWidth="985.0" styleClass="myPane">
          <children>
-            <Pane fx:id="formAddBook" layoutX="77.0" layoutY="43.0" prefHeight="360.0" prefWidth="850.0" visible="false">
+            <Pane fx:id="formAddBook" layoutX="77.0" layoutY="43.0" prefHeight="360.0" prefWidth="850.0">
                <children>
                   <Pane layoutX="312.0" layoutY="70.0" prefHeight="25.0" prefWidth="225.0" styleClass="pane-btn" stylesheets="@user.css">
                      <children>
@@ -47,6 +47,7 @@
                         <Button fx:id="cdBtn" layoutX="105.0" mnemonicParsing="false" onMouseClicked="#cdBtnClick" prefHeight="25.0" prefWidth="120.0" styleClass="category-btn" text="CD" />
                      </children>
                   </Pane>
+                  <Label fx:id="InfoTxt_Add" alignment="CENTER" layoutX="303.0" layoutY="326.0" prefHeight="17.0" prefWidth="248.0" textAlignment="CENTER" />
                   <Label alignment="CENTER" layoutX="338.0" prefHeight="44.0" prefWidth="174.0" text="Creat Book\CD">
                      <font>
                         <Font size="23.0" />
@@ -73,7 +74,7 @@
             </Pane>
             <Pane fx:id="paneEditBook" layoutX="301.0" layoutY="56.0" prefHeight="281.0" prefWidth="321.0" visible="false">
                <children>
-                  <Pane fx:id="paneFormEdiitBook" layoutX="45.0" layoutY="78.0" prefHeight="187.0" prefWidth="250.0" visible="false">
+                  <Pane fx:id="paneFormEdiitBook" layoutX="45.0" layoutY="78.0" prefHeight="187.0" prefWidth="250.0">
                      <children>
                         <TextField fx:id="title1" prefHeight="35.0" prefWidth="250.0" promptText="Name of Book" />
                         <TextField fx:id="author1" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Author" />
@@ -85,6 +86,7 @@
                   <Button fx:id="searchBookBtn" layoutX="223.0" layoutY="28.0" mnemonicParsing="false" onMouseClicked="#Search_EditBookbtnClick" text="Search" />
                </children>
             </Pane>
+            <Label fx:id="InfoTxt_Edit_Delete" alignment="CENTER" layoutX="348.0" layoutY="338.0" prefHeight="17.0" prefWidth="249.0" textAlignment="CENTER" />
          </children></Pane>
       <Pane layoutX="210.0" layoutY="55.0" prefHeight="145.0" prefWidth="985.0" styleClass="myPane">
          <children>
