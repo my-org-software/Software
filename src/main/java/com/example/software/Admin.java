@@ -1,5 +1,6 @@
 package com.example.software;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -49,9 +50,6 @@ public class Admin extends Person {
 
     @FXML
     private Pane formAddBook;
-
-    @FXML
-    private TextField isb1;
 
     @FXML
     private TextField isbn;
@@ -109,6 +107,23 @@ public class Admin extends Person {
     private Label InfoTxt_Edit_Delete;
     @FXML
     private Label InfoTxt_Add;
+    @FXML
+    private Pane udePaneBook;
+
+    @FXML
+    private Pane udePaneCD;
+
+    @FXML
+    private Pane uedBtnsPane;
+
+    @FXML
+    private RadioButton itemRBBook;
+
+    @FXML
+    private RadioButton itemRBCd;
+
+    @FXML
+    private ToggleGroup itemGroup;
     public static ArrayList<Book> bookList;
 
     private Book LocatedBook = null;
@@ -195,8 +210,51 @@ public class Admin extends Person {
         formAddBook.setVisible(false);
     }
 
+/**problemssssssssssssssssssssssss*/
     @FXML
-    public void Search_EditBookbtnClick(MouseEvent event) throws IOException {
+    private void onItemBookSelected(ActionEvent event) throws IOException {
+        try {
+            udePaneBook.setVisible(true);
+            udePaneCD.setVisible(false);
+            uedBtnsPane.setVisible(true);
+
+            boolean found = false;
+            String searchIsbn = searchTextField.getText(); // TextField مخصص للبحث
+
+            for (Book b : bookList) {
+                if (b.getIsbn().equals(searchIsbn)) {
+                    title.setText(b.getTitle());
+                    isbn.setText(b.getIsbn());
+                    author.setText(b.getAuthor());
+                    System.out.println("Book found: " + b.getTitle());
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                System.out.println("Book not found");
+                InfoTxt_Add.setText("Book Not Found");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Error: " + e.getMessage());
+        }
+    }
+
+
+    @FXML
+    private void onItemCDSelected() {
+        udePaneCD.setVisible(true);
+        udePaneBook.setVisible(false);
+        uedBtnsPane.setVisible(true);
+    }
+
+
+
+    @FXML
+    public void Search_EditI_DeleteItembtnClick(MouseEvent event) throws IOException {
         paneFormEdiitBook.setVisible(true);
         LocatedBook = null;
         String isbn = searchTextField.getText();
@@ -217,6 +275,23 @@ public class Admin extends Person {
         }
 
     }
+
+    @FXML
+    public void deleteItemBtnClick(MouseEvent event) throws IOException {
+        try {
+            if(udePaneBook.isVisible()){
+
+            } else if (udePaneCD.isVisible()) {
+            }
+        }catch (Exception e){
+            System.out.println(e);
+        }
+
+    }
+
+    /*public void deleteBook(){
+
+    }*/
 
     @FXML
     public void SubmitEditBook(MouseEvent event) throws IOException {
