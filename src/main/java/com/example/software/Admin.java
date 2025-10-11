@@ -189,7 +189,7 @@ public class Admin extends Person {
             String title = this.title.getText();
             String isbn = this.isbn.getText();
             String author = this.author.getText();
-            if (!BookInList(isbn)) { //Check If The Book Not Exist In The List If Not Add
+            if (!BookInList(isbn)) {
                 Book b = new Book(title, author,isbn);
                 bookList.add(b);
                 this.title.clear();
@@ -230,14 +230,6 @@ public class Admin extends Person {
     public void editBook(MouseEvent event) throws IOException {
         paneEditBook.setVisible(true);
         formAddBook.setVisible(false);
-        Book b=new Book("c++","krestal","1");
-        Book b1=new Book("js","jo","2");
-        Book b2=new Book("py","frix","3");
-        Book b3=new Book("kotlin","abd","4");
-        bookList.add(b);
-        bookList.add(b1);
-        bookList.add(b2);
-        bookList.add(b3);
         for(Book bo : bookList){
             System.out.println(bo);
         }
@@ -254,14 +246,15 @@ public class Admin extends Person {
                 udePaneBook.setVisible(false);
                 uedBtnsPane.setVisible(false);
             }else{
-                if (searchBook(searchTextField.getText())!=null) {
+                if (searchBook(searchTextField.getText())!=0) {
                     emptyIsbn.setText("Book Information ");
                     udePaneBook.setVisible(true);
                     udePaneCD.setVisible(false);
                     uedBtnsPane.setVisible(true);
-                    eduTitleBook.setText(searchBook(searchTextField.getText()).getTitle());
-                    eduAuthorBook.setText(searchBook(searchTextField.getText()).getAuthor());
-                    eduIsbnBook.setText(searchBook(searchTextField.getText()).getIsbn());
+                    Book b =bookList.get(searchBook(searchTextField.getText()));
+                    eduTitleBook.setText(b.getTitle());
+                    eduAuthorBook.setText(b.getAuthor());
+                    eduIsbnBook.setText(b.getIsbn());
 
                 }else{
                     emptyIsbn.setText("This book is not available");
@@ -319,13 +312,10 @@ public class Admin extends Person {
     @FXML
     public void deleteBookBtnClick(MouseEvent event) throws IOException {
         try {
-            Book b=searchBook(searchTextField.getText());
-            if(b!=null){
+            int b=searchBook(searchTextField.getText());
+            if(b!=0){
                 bookList.remove(b);
-                System.out.println("Remove Books :"+b.getTitle()+"\n*************************\n");
-                for(Book b1 : bookList){
-                    System.out.println(b1);
-                }
+                System.out.println("\n-------Remove Books\n*************************\n");
             }
             else
                 System.out.println(" \n************************\nBooks Not Founde \n*************************\n");
@@ -333,6 +323,50 @@ public class Admin extends Person {
         }catch (Exception e){
             e.printStackTrace();
         }
+    }
+    @FXML
+    public void updateBookBtnClick(MouseEvent event) throws IOException {
+        try {
+            String oldIsbn = searchTextField.getText(); // البحث بالـ ISBN القديم
+            String newTitle = eduTitleBook.getText();
+            String newAuthor = eduAuthorBook.getText();
+            String newIsbn = eduIsbnBook.getText();
+
+            boolean updated = updateBook(oldIsbn, newTitle, newAuthor, newIsbn);
+
+            if (updated) {
+                System.out.println("Book updated successfully!");
+            } else {
+                System.out.println("Book not found!");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+
+
+
+        /*try {
+
+
+
+
+
+            int b=searchBook(searchTextField.getText());
+            if(b!=0){
+                String title=eduTitleBook.getText();
+                String author=eduAuthorBook.getText();
+                String isbn=eduIsbnBook.getText();
+                bookList.get(b).setTitle(title);
+                bookList.get(b).setAuthor(author);
+                bookList.get(b).setIsbn(isbn);
+                eduTitleBook.setText(title);
+                eduAuthorBook.setText(author);
+                eduIsbnBook.setText(isbn);
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }*/
     }
 
     @FXML
@@ -361,13 +395,13 @@ public class Admin extends Person {
         return false;//Book Does Not Exist
     }
 
-    Book searchBook(String isbn){
+    int searchBook(String isbn){
         for(Book book:bookList){
             if(book.getIsbn().equals(isbn)){
-                return book;
+                return bookList.indexOf(book);
             }
         }
-        return null;
+        return 0;
     }
 
     private void hidePane() {
@@ -375,6 +409,19 @@ public class Admin extends Person {
         uedBtnsPane.setVisible(false);
         udePaneBook.setVisible(false);
     }
+
+    public boolean updateBook(String oldIsbn, String newTitle, String newAuthor, String newIsbn) {
+        for (Book book : bookList) {
+            if (book.getIsbn().equals(oldIsbn)) {
+                book.setTitle(newTitle);
+                book.setAuthor(newAuthor);
+                book.setIsbn(newIsbn);
+                return true;
+            }
+        }
+        return false;
+    }
+
 
 }
 
