@@ -39,4 +39,14 @@ public class Book extends Item{
     public void setIsbn(String isbn) {
         this.isbn = isbn;
     }
+    @Override
+    public String toString() {
+        return "Book{" +
+                "title='" + getTitle() + '\'' +
+                ", author='" + author + '\'' +
+                ", isbn='" + isbn + '\'' +
+                ", dueDays=" + getDueDays() +
+                '}';
+    }
+
 }

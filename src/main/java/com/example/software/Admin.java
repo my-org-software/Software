@@ -23,7 +23,29 @@ import java.util.ResourceBundle;
 public class Admin extends Person {
     private Admin admin;
 
+    @FXML
+    private TextField eduArtistCd;
 
+    @FXML
+    private TextField eduAuthorBook;
+
+    @FXML
+    private TextField eduAuthorCD;
+
+    @FXML
+    private TextField eduIsbnBook;
+
+    @FXML
+    private TextField eduIsbnCD;
+
+    @FXML
+    private TextField eduTitleBook;
+
+    @FXML
+    private TextField eduTitleCD;
+
+    @FXML
+    private Label emptyIsbn;
     @FXML
     private TextField artist;
 
@@ -163,13 +185,13 @@ public class Admin extends Person {
     }
     @FXML
     public void addBook(MouseEvent event) throws IOException {
-
             System.out.println(bookList.size());
             String title = this.title.getText();
             String isbn = this.isbn.getText();
             String author = this.author.getText();
             if (!BookInList(isbn)) { //Check If The Book Not Exist In The List If Not Add
-                bookList.add(new Book(title, isbn, author));
+                Book b = new Book(title, author,isbn);
+                bookList.add(b);
                 this.title.clear();
                 this.isbn.clear();
                 this.author.clear();
@@ -208,50 +230,69 @@ public class Admin extends Person {
     public void editBook(MouseEvent event) throws IOException {
         paneEditBook.setVisible(true);
         formAddBook.setVisible(false);
-    }
-
-/**problemssssssssssssssssssssssss*/
-    @FXML
-    private void onItemBookSelected(ActionEvent event) throws IOException {
-        try {
-            udePaneBook.setVisible(true);
-            udePaneCD.setVisible(false);
-            uedBtnsPane.setVisible(true);
-
-            boolean found = false;
-            String searchIsbn = searchTextField.getText(); // TextField مخصص للبحث
-
-            for (Book b : bookList) {
-                if (b.getIsbn().equals(searchIsbn)) {
-                    title.setText(b.getTitle());
-                    isbn.setText(b.getIsbn());
-                    author.setText(b.getAuthor());
-                    System.out.println("Book found: " + b.getTitle());
-                    found = true;
-                    break;
-                }
-            }
-
-            if (!found) {
-                System.out.println("Book not found");
-                InfoTxt_Add.setText("Book Not Found");
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException("Error: " + e.getMessage());
+        Book b=new Book("c++","krestal","1");
+        Book b1=new Book("js","jo","2");
+        Book b2=new Book("py","frix","3");
+        Book b3=new Book("kotlin","abd","4");
+        bookList.add(b);
+        bookList.add(b1);
+        bookList.add(b2);
+        bookList.add(b3);
+        for(Book bo : bookList){
+            System.out.println(bo);
         }
     }
 
 
     @FXML
-    private void onItemCDSelected() {
-        udePaneCD.setVisible(true);
-        udePaneBook.setVisible(false);
-        uedBtnsPane.setVisible(true);
+    private void onItemBookSelected(ActionEvent event) throws IOException {
+        try {
+            hidePane();
+            if (searchTextField.getText().equals("")) {
+                emptyIsbn.setText("Please Enter Book ID");
+                udePaneCD.setVisible(false);
+                udePaneBook.setVisible(false);
+                uedBtnsPane.setVisible(false);
+            }else{
+                if (searchBook(searchTextField.getText())!=null) {
+                    emptyIsbn.setText("Book Information ");
+                    udePaneBook.setVisible(true);
+                    udePaneCD.setVisible(false);
+                    uedBtnsPane.setVisible(true);
+                    eduTitleBook.setText(searchBook(searchTextField.getText()).getTitle());
+                    eduAuthorBook.setText(searchBook(searchTextField.getText()).getAuthor());
+                    eduIsbnBook.setText(searchBook(searchTextField.getText()).getIsbn());
+
+                }else{
+                    emptyIsbn.setText("This book is not available");
+                }
+            }
+        }catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Error: \n****\n" + e.getMessage());
+        }
     }
 
 
+    @FXML
+    private void onItemCDSelected(ActionEvent event) throws IOException {
+        try {
+            hidePane();
+            if (searchTextField.getText().equals("")) {
+                emptyIsbn.setText("Please Enter CD ID");
+                udePaneCD.setVisible(false);
+                udePaneBook.setVisible(false);
+                uedBtnsPane.setVisible(false);
+            }else {
+                emptyIsbn.setText("");
+                udePaneCD.setVisible(true);
+                udePaneBook.setVisible(false);
+                uedBtnsPane.setVisible(true);
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
 
     @FXML
     public void Search_EditI_DeleteItembtnClick(MouseEvent event) throws IOException {
@@ -269,7 +310,6 @@ public class Admin extends Person {
             author1.setText(LocatedBook.getAuthor());
             isbn1.setText(LocatedBook.getIsbn());
         }else {
-            //Not Found
             InfoTxt_Edit_Delete.setTextFill(Color.RED);
             InfoTxt_Edit_Delete.setText("No book found");
         }
@@ -277,21 +317,23 @@ public class Admin extends Person {
     }
 
     @FXML
-    public void deleteItemBtnClick(MouseEvent event) throws IOException {
+    public void deleteBookBtnClick(MouseEvent event) throws IOException {
         try {
-            if(udePaneBook.isVisible()){
-
-            } else if (udePaneCD.isVisible()) {
+            Book b=searchBook(searchTextField.getText());
+            if(b!=null){
+                bookList.remove(b);
+                System.out.println("Remove Books :"+b.getTitle()+"\n*************************\n");
+                for(Book b1 : bookList){
+                    System.out.println(b1);
+                }
             }
+            else
+                System.out.println(" \n************************\nBooks Not Founde \n*************************\n");
+
         }catch (Exception e){
-            System.out.println(e);
+            e.printStackTrace();
         }
-
     }
-
-    /*public void deleteBook(){
-
-    }*/
 
     @FXML
     public void SubmitEditBook(MouseEvent event) throws IOException {
@@ -309,19 +351,9 @@ public class Admin extends Person {
             isbn1.clear();
         }
     }
-    /*
-    void deleteBook(MouseEvent event) throws IOException {
-        bookList.remove(LocatedBook);
-        title1.setText("");
-        author1.setText("");
-        isbn1.setText("");
-        searchTextField.setText("");
-    }
-    */
 
     boolean BookInList(String isbn){
         for(Book book:bookList){
-
             if(book.getIsbn().equals(isbn)){
                 return true;//Book Exists
             }
@@ -329,4 +361,21 @@ public class Admin extends Person {
         return false;//Book Does Not Exist
     }
 
+    Book searchBook(String isbn){
+        for(Book book:bookList){
+            if(book.getIsbn().equals(isbn)){
+                return book;
+            }
+        }
+        return null;
+    }
+
+    private void hidePane() {
+        udePaneCD.setVisible(false);
+        uedBtnsPane.setVisible(false);
+        udePaneBook.setVisible(false);
+    }
+
 }
+
+
