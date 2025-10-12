@@ -21,6 +21,8 @@ public class LoginApplication  {
     @FXML
     private Button login;
 
+
+
     @FXML
     private PasswordField passward;
 
@@ -53,6 +55,10 @@ public class LoginApplication  {
         PersonList.add(user2);
         PersonList.add(user3);
 
+        long count1=PersonList.stream()
+                .filter(p -> p.getType() == Type.user)
+                .count();
+        System.out.println("--------------------------\n"+count1+"--------------------------\n");
     }
     @FXML
     private void onClickLogin(MouseEvent event) throws IOException {
@@ -71,6 +77,10 @@ public class LoginApplication  {
                     LoggedAdmin = (Admin) checkPerson();
                     controller.setCurrentAdmin(LoggedAdmin);
                     controller.setBookList((ArrayList<Book>) bookList);
+                    controller.setLabelNumBookCd(bookList.size());
+                    controller.setLabelNumOfUser((int) PersonList.stream()
+                            .filter(p -> p.getType() == Type.user)
+                            .count());
                 } else{
                     loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
                     root = loader.load();

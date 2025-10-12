@@ -30,6 +30,7 @@ abstract class Person {
     public String getPassword() {
         return password;
     }
+
     public Type getType() {
         return type;
     }

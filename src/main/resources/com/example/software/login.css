@@ -128,6 +128,8 @@
     -fx-font-weight: bold;
 }
 
+
+
 .my-button:focused {
    /* -fx-text-fill: #837061FF;
     -fx-border-color: transparent #A78D78 #666 transparent;*/

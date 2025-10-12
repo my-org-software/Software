@@ -22,6 +22,17 @@ import java.util.ResourceBundle;
 
 public class Admin extends Person {
     private Admin admin;
+    @FXML
+    private Pane dashboardPane;
+    @FXML
+    private Pane formAddItem;
+    @FXML
+    private Label numOfUserLabel;
+    @FXML
+    private Label labelTotaleBook;
+
+    @FXML
+    private Label labelTotaleCD;
 
     @FXML
     private TextField eduArtistCd;
@@ -65,13 +76,10 @@ public class Admin extends Person {
     private Button cdBtn;
 
     @FXML
-    private Button editBook;
+    private Button editItem;
 
     @FXML
     private Button editBookbtn;
-
-    @FXML
-    private Pane formAddBook;
 
     @FXML
     private TextField isbn;
@@ -82,8 +90,6 @@ public class Admin extends Person {
     @FXML
     private Label labelName;
 
-    @FXML
-    private Label labelTotaleBook;
 
     @FXML
     private Button logOutAdmin;
@@ -95,7 +101,7 @@ public class Admin extends Person {
     private Pane paneCd;
 
     @FXML
-    private Pane paneEditBook;
+    private Pane editItemPane;
 
     @FXML
     private Pane paneFormEdiitBook;
@@ -177,8 +183,10 @@ public class Admin extends Person {
     }
     @FXML
     public void displayFormAddItem(MouseEvent event) throws IOException {
-        formAddBook.setVisible(true);
-        paneEditBook.setVisible(false);
+        formAddItem.setVisible(true);
+        editItemPane.setVisible(false);
+        dashboardPane.setVisible(false);
+        InfoTxt_Add.setText("");
         this.title.clear();
         this.isbn.clear();
         this.author.clear();
@@ -189,15 +197,20 @@ public class Admin extends Person {
             String title = this.title.getText();
             String isbn = this.isbn.getText();
             String author = this.author.getText();
-            if (!BookInList(isbn)) {
+            if(title.isEmpty() || isbn.isEmpty() || author.isEmpty()){
+                InfoTxt_Add.setTextFill(Color.RED);
+                InfoTxt_Add.setText("You did not fill in the data correctly");
+            }
+            else if (!BookInList(isbn)) {
                 Book b = new Book(title, author,isbn);
                 bookList.add(b);
                 this.title.clear();
                 this.isbn.clear();
                 this.author.clear();
+                setLabelNumBookCd(bookList.size());
                 InfoTxt_Add.setTextFill(Color.GREEN);
                 InfoTxt_Add.setText("Book Added");
-            }else {
+            }else if(BookInList(isbn)) {
                 InfoTxt_Add.setTextFill(Color.RED);
                 InfoTxt_Add.setText("Book ISBN already exists");
             }
@@ -227,9 +240,15 @@ public class Admin extends Person {
     }
 
     @FXML
-    public void editBook(MouseEvent event) throws IOException {
-        paneEditBook.setVisible(true);
-        formAddBook.setVisible(false);
+    public void editItem(MouseEvent event) throws IOException {
+        editItemPane.setVisible(true);
+        formAddItem.setVisible(false);
+        dashboardPane.setVisible(false);
+        emptyIsbn.setText("");
+        udePaneBook.setVisible(false);
+        uedBtnsPane.setVisible(false);
+        udePaneCD.setVisible(false);
+        searchTextField.clear();
         for(Book bo : bookList){
             System.out.println(bo);
         }
@@ -245,19 +264,23 @@ public class Admin extends Person {
                 udePaneCD.setVisible(false);
                 udePaneBook.setVisible(false);
                 uedBtnsPane.setVisible(false);
+                emptyIsbn.setTextFill(Color.RED);
+
             }else{
-                if (searchBook(searchTextField.getText())!=0) {
+                if (searchBook(searchTextField.getText())!=null) {
                     emptyIsbn.setText("Book Information ");
+                    emptyIsbn.setTextFill(Color.GREEN);
                     udePaneBook.setVisible(true);
                     udePaneCD.setVisible(false);
                     uedBtnsPane.setVisible(true);
-                    Book b =bookList.get(searchBook(searchTextField.getText()));
+                    Book b =searchBook(searchTextField.getText());
                     eduTitleBook.setText(b.getTitle());
                     eduAuthorBook.setText(b.getAuthor());
                     eduIsbnBook.setText(b.getIsbn());
 
                 }else{
                     emptyIsbn.setText("This book is not available");
+                    emptyIsbn.setTextFill(Color.RED);
                 }
             }
         }catch (Exception e) {
@@ -312,8 +335,8 @@ public class Admin extends Person {
     @FXML
     public void deleteBookBtnClick(MouseEvent event) throws IOException {
         try {
-            int b=searchBook(searchTextField.getText());
-            if(b!=0){
+            Book b=searchBook(searchTextField.getText());
+            if(b!=null){
                 bookList.remove(b);
                 System.out.println("\n-------Remove Books\n*************************\n");
             }
@@ -324,6 +347,7 @@ public class Admin extends Person {
             e.printStackTrace();
         }
     }
+    /* problemssssssssssssssssssssssssssssssss**/
     @FXML
     public void updateBookBtnClick(MouseEvent event) throws IOException {
         try {
@@ -331,42 +355,27 @@ public class Admin extends Person {
             String newTitle = eduTitleBook.getText();
             String newAuthor = eduAuthorBook.getText();
             String newIsbn = eduIsbnBook.getText();
-
-            boolean updated = updateBook(oldIsbn, newTitle, newAuthor, newIsbn);
-
-            if (updated) {
-                System.out.println("Book updated successfully!");
-            } else {
-                System.out.println("Book not found!");
+            Book bo=searchBook(searchTextField.getText());
+            if(bo==null) {
+                boolean updated = updateBook(oldIsbn, newTitle, newAuthor, newIsbn);
+                if (updated) {
+                    emptyIsbn.setText("Book Updated");
+                    emptyIsbn.setTextFill(Color.GREEN);
+                } else {
+                    emptyIsbn.setText("Book Not Updated");
+                    emptyIsbn.setTextFill(Color.RED);
+                }
+                eduTitleBook.setText("");
+                eduAuthorBook.setText("");
+                eduIsbnBook.setText("");
+            }else  {
+                /*InfoTxt_Edit_Delete.setText("This ISBN already exists");
+                InfoTxt_Edit_Delete.setTextFill(Color.RED);*/
+                System.out.println("ERRORRRRRRRRRRRR\n************");
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-
-
-
-        /*try {
-
-
-
-
-
-            int b=searchBook(searchTextField.getText());
-            if(b!=0){
-                String title=eduTitleBook.getText();
-                String author=eduAuthorBook.getText();
-                String isbn=eduIsbnBook.getText();
-                bookList.get(b).setTitle(title);
-                bookList.get(b).setAuthor(author);
-                bookList.get(b).setIsbn(isbn);
-                eduTitleBook.setText(title);
-                eduAuthorBook.setText(author);
-                eduIsbnBook.setText(isbn);
-            }
-        }catch (Exception e){
-            e.printStackTrace();
-        }*/
     }
 
     @FXML
@@ -395,13 +404,13 @@ public class Admin extends Person {
         return false;//Book Does Not Exist
     }
 
-    int searchBook(String isbn){
+    Book searchBook(String isbn){
         for(Book book:bookList){
             if(book.getIsbn().equals(isbn)){
-                return bookList.indexOf(book);
+                return book;
             }
         }
-        return 0;
+        return null;
     }
 
     private void hidePane() {
@@ -421,8 +430,23 @@ public class Admin extends Person {
         }
         return false;
     }
+    @FXML
+    public void setLabelNumBookCd(int size){
+        labelTotaleBook.setText(size+"");
+    }
+
+    @FXML
+    public void setLabelNumOfUser(int size){
+        numOfUserLabel.setText(size+"");
+    }
 
 
+    @FXML
+    public void setDashboardPane(MouseEvent event) throws IOException {
+        dashboardPane.setVisible(true);
+        formAddItem.setVisible(false);
+        editItemPane.setVisible(false);
+    }
 }
 
 

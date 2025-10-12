@@ -45,3 +45,10 @@
     );
 }
 
+.table-view {
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-color: transparent;
+}
+
+
