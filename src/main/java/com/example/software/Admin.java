@@ -1,5 +1,8 @@
 package com.example.software;
 
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -7,6 +10,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
@@ -17,6 +21,7 @@ import java.net.URL;
 
 import javax.print.DocFlavor;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -152,15 +157,68 @@ public class Admin extends Person {
 
     @FXML
     private ToggleGroup itemGroup;
+
+    @FXML
+    private TableColumn<Item, Category> TypeCol;
+    @FXML
+    private TableColumn<Item, String> ISBCol;
+    @FXML
+    private TableColumn<Item, String> TitleCol;
+    @FXML
+    private TableColumn<Item, String> AuthorCol;
+    @FXML
+    private TableColumn<Item, Status> StatusCol;
+    @FXML
+    private TableColumn<Item, String> ArtistCol;
+    @FXML
+    private TableColumn<Item, LocalDate> DueDateCol;
+    @FXML
+    private TableColumn<Item, String> BorrowingCol;
+
+
+    @FXML
+    private TableView<Item> tableViewBooks;
+
     public static ArrayList<Book> bookList;
 
     private Book LocatedBook = null;
+
+    public  void  initialize(){  //set columns of the table view in amin page --> dashboard
+        TypeCol.setCellValueFactory(new PropertyValueFactory<>("category"));
+        ISBCol.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+        TitleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
+        AuthorCol.setCellValueFactory(cellData -> { //here we specify that if the item is a book then get the author
+            Item item = cellData.getValue();
+            if (item instanceof Book book) {
+                return new SimpleStringProperty(book.getAuthor());
+            }                                                                                       //we do this because java gives an error when the item
+                                                                                                    //is a CD (that dont has author) and we try to get it
+            return new SimpleStringProperty("");
+        });
+        StatusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        ArtistCol.setCellValueFactory(cellData -> {//here we specify that if the item is a CD then get the Artist
+            Item item = cellData.getValue();
+            if (item instanceof CD cd) {
+                return new SimpleStringProperty(cd.getArtist());
+            }
+            return new SimpleStringProperty("");
+        });
+        DueDateCol.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+    }
 
     public void setCurrentAdmin(Admin admin){
         this.admin = admin;
         if (admin != null) {
             labelName.setText("Welcome, " + admin.getFullName());
+
         }
+    }
+
+    public void  SetTableViewBooks(){
+        ObservableList<Item> observableBooks = FXCollections.observableArrayList();
+        observableBooks.addAll(bookList);
+        tableViewBooks.setItems(observableBooks);
     }
 
     public void logOut(MouseEvent event) throws IOException {
@@ -267,16 +325,17 @@ public class Admin extends Person {
                 emptyIsbn.setTextFill(Color.RED);
 
             }else{
-                if (searchBook(searchTextField.getText())!=null) {
+
+                LocatedBook = searchBook(searchTextField.getText());
+                if (LocatedBook !=null) {
                     emptyIsbn.setText("Book Information ");
                     emptyIsbn.setTextFill(Color.GREEN);
                     udePaneBook.setVisible(true);
                     udePaneCD.setVisible(false);
                     uedBtnsPane.setVisible(true);
-                    Book b =searchBook(searchTextField.getText());
-                    eduTitleBook.setText(b.getTitle());
-                    eduAuthorBook.setText(b.getAuthor());
-                    eduIsbnBook.setText(b.getIsbn());
+                    eduTitleBook.setText(LocatedBook.getTitle());
+                    eduAuthorBook.setText(LocatedBook.getAuthor());
+                    eduIsbnBook.setText(LocatedBook.getIsbn());
 
                 }else{
                     emptyIsbn.setText("This book is not available");
@@ -335,43 +394,44 @@ public class Admin extends Person {
     @FXML
     public void deleteBookBtnClick(MouseEvent event) throws IOException {
         try {
-            Book b=searchBook(searchTextField.getText());
-            if(b!=null){
-                bookList.remove(b);
+            if(LocatedBook!=null){
+                bookList.remove(LocatedBook);
                 System.out.println("\n-------Remove Books\n*************************\n");
+                emptyIsbn.setText("Book Deleted");
+                emptyIsbn.setTextFill(Color.ORANGE);
             }
-            else
-                System.out.println(" \n************************\nBooks Not Founde \n*************************\n");
-
+            else  //This is optional Not Necessary Because Whe already checked that when we clicked BookBtn (Search)
+                System.out.println(" \n************************\nBooks Not Found \n*************************\n");
+                emptyIsbn.setText("Book Not Found");
+                emptyIsbn.setTextFill(Color.RED);
         }catch (Exception e){
             e.printStackTrace();
         }
     }
-    /* problemssssssssssssssssssssssssssssssss**/
+
     @FXML
     public void updateBookBtnClick(MouseEvent event) throws IOException {
         try {
-            String oldIsbn = searchTextField.getText(); // البحث بالـ ISBN القديم
+
             String newTitle = eduTitleBook.getText();
             String newAuthor = eduAuthorBook.getText();
             String newIsbn = eduIsbnBook.getText();
-            Book bo=searchBook(searchTextField.getText());
-            if(bo==null) {
-                boolean updated = updateBook(oldIsbn, newTitle, newAuthor, newIsbn);
-                if (updated) {
-                    emptyIsbn.setText("Book Updated");
-                    emptyIsbn.setTextFill(Color.GREEN);
-                } else {
-                    emptyIsbn.setText("Book Not Updated");
-                    emptyIsbn.setTextFill(Color.RED);
-                }
+            if(LocatedBook!=null) {
+                //if Located book that I have searched when I have clicked BookBtn != Null ----> Update
+                emptyIsbn.setText("Book Updated");
+                emptyIsbn.setTextFill(Color.GREEN);
+                LocatedBook.setAuthor(newAuthor);
+                LocatedBook.setTitle(newTitle);
+                LocatedBook.setIsbn(newIsbn);
                 eduTitleBook.setText("");
                 eduAuthorBook.setText("");
                 eduIsbnBook.setText("");
+                searchTextField.setText("");
             }else  {
-                /*InfoTxt_Edit_Delete.setText("This ISBN already exists");
-                InfoTxt_Edit_Delete.setTextFill(Color.RED);*/
-                System.out.println("ERRORRRRRRRRRRRR\n************");
+
+                emptyIsbn.setText("Book Not Found"); //This is optional Not Necessary Because Whe already checked that when we clicked BookBtn (Search)
+                emptyIsbn.setTextFill(Color.RED);
+                System.out.println("Book Not Found");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -444,6 +504,7 @@ public class Admin extends Person {
     @FXML
     public void setDashboardPane(MouseEvent event) throws IOException {
         dashboardPane.setVisible(true);
+        SetTableViewBooks();
         formAddItem.setVisible(false);
         editItemPane.setVisible(false);
     }

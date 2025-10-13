@@ -25,4 +25,8 @@ public class CD extends Item {
     public int getDueDays() {
         return 7;
     }
+
+    public String getArtist(){
+        return artist;
+    }
 }

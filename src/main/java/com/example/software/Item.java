@@ -6,10 +6,16 @@ enum Status{
     Not_borrowed,
     borrowed
 }
+
+enum Category{
+    Book,
+    CD,
+}
 public abstract class Item {
     protected String title;
     protected Status status;
     protected LocalDate dueDate;
+    protected Category category;
 
     public Item(String title) {
         this.title = title;
@@ -39,7 +45,7 @@ public abstract class Item {
     public LocalDate getDueDate() { return dueDate; }
     public Status getStatus() { return status; }
     public abstract double claculateFine(int overDueDays);
-
+    public Category getCategory() { return category; }
     public abstract int getDueDays();
 
 }

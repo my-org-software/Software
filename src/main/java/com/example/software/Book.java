@@ -10,6 +10,7 @@ public class Book extends Item{
         super(title);
         this.author = author;
         this.isbn = isbn;
+        category = Category.Book;
     }
 
     @Override
