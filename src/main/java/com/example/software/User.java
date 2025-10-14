@@ -1,5 +1,6 @@
 package com.example.software;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -18,6 +19,9 @@ import javafx.stage.Stage;
 
 import javax.print.DocFlavor;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -37,6 +41,7 @@ public class User extends Person {
     private TableView<Item>tableLoans;
     @FXML
     private TableView<Item>tableFines;
+    //Library
     @FXML
     private TableColumn<Book,String> colAuother;
 
@@ -53,17 +58,73 @@ public class User extends Person {
     private TableColumn<Book,String>colTitile;
 
 
+    //Loans
+    @FXML
+    private TableColumn<Item,String> LoanTypeCol;
+    @FXML
+    private TableColumn<Item,String> LoanIsbCol;
+    @FXML
+    private TableColumn<Item,String> LoanTitleCol;
+    @FXML
+    private TableColumn<Item,String> LoanAuthorCol;
+    @FXML
+    private TableColumn<Item,Status> LoanStatusCol;
+    @FXML
+    private TableColumn<Item,String> LoanArtistCol;
+    @FXML
+    private TableColumn<Item, LocalDate> LoanDueDateCol;
+    @FXML
+    private TableColumn<Item, LocalDate> LoanReturnCol;
+    @FXML
+    private TableColumn<Item, LocalDate> LoanRemainingCol;
+
+
+
+
+    private ArrayList<Item> myItems;
+
+
 
     public void initialize(){
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
-        colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
+        colAuother.setCellValueFactory(cellData -> { //here we specify that if the item is a book then get the author
+            Item item = cellData.getValue();
+            if (item instanceof Book book) {
+                return new SimpleStringProperty(book.getAuthor());
+            }                                                                                       //we do this because java gives an error when the item
+            //is a CD (that dont has author) and we try to get it
+            return new SimpleStringProperty("");
+        });
+        /*
+        LoanTypeCol.setCellValueFactory(new PropertyValueFactory<>("category"));
+        LoanIsbCol.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+        LoanTitleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
+        LoanAuthorCol.setCellValueFactory(new PropertyValueFactory<>("author"));
+        LoanStatusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
+        LoanArtistCol.setCellValueFactory(new PropertyValueFactory<>("artist"));
+        LoanDueDateCol.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+       // LoanReturnCol.setCellValueFactory(new PropertyValueFactory<>("returnDate"));
+        //LoanRemainingCol.setCellValueFactory(new PropertyValueFactory<>("remaining"));
+*/
     }
     public void setBookList(List<Book> bookList) {
         ObservableList<Item> observableBooks = FXCollections.observableArrayList(bookList);
         tableViewItem.setItems(observableBooks);
+    }
+
+    public void Borrow(){
+        Item item = tableViewItem.getSelectionModel().getSelectedItem();
+        if (item != null) {
+            if (!item.isBorrowed()) {
+                myItems.add(item);
+                item.borrow();
+            } else {
+                System.out.println("item is already borrowed");
+            }
+        }
     }
 
     public User(){
