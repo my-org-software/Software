@@ -310,7 +310,7 @@ public class Admin extends Person {
         Admin.bookList = bookList;
     }
 
-    /*
+
     @FXML
     public void editItem(MouseEvent event) throws IOException {
         editItemPane.setVisible(true);
@@ -325,7 +325,7 @@ public class Admin extends Person {
             System.out.println(bo);
         }
     }
-    */
+
 
     @FXML
     private void onItemBookSelected(ActionEvent event) throws IOException {
