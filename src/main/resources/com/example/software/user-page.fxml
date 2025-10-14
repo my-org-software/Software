@@ -34,14 +34,14 @@
             </Pane>
             <Pane layoutX="15.0" layoutY="60.0" prefHeight="40.0" prefWidth="1160.0" styleClass="category-pane">
                <children>
-                  <Button layoutX="20.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="Laibrary" />
-                  <Button layoutX="115.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="My Loans" />
-                  <Button layoutX="210.0" layoutY="2.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="My Fines" />
+                  <Button layoutX="20.0" mnemonicParsing="false" onAction="#setVisibaleTableViewItemPane" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="Laibrary" />
+                  <Button layoutX="115.0" mnemonicParsing="false" onAction="#setVisibaleTableViewLoanPane" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="My Loans" />
+                  <Button layoutX="210.0" layoutY="2.0" mnemonicParsing="false" onAction="#setVisibaleTableViewFinesPane" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="My Fines" />
                </children>
             </Pane>
-            <Pane layoutY="103.0" prefHeight="460.0" prefWidth="1190.0">
+            <Pane layoutX="-2.0" layoutY="108.0" prefHeight="460.0" prefWidth="1190.0">
                <children>
-                  <TableView fx:id="tableViewBooks" layoutX="121.0" layoutY="55.0" prefHeight="400.0" prefWidth="950.0">
+                  <TableView fx:id="tableViewItem" layoutX="120.0" layoutY="55.0" prefHeight="400.0" prefWidth="950.0" visible="false">
                     <columns>
                       <TableColumn fx:id="colISB" prefWidth="158.3" resizable="false" text="ISB" />
                       <TableColumn fx:id="colTitile" prefWidth="158.3" resizable="false" text="Titile" />
@@ -49,6 +49,26 @@
                         <TableColumn fx:id="colStatus" prefWidth="158.3" resizable="false" text="Status" />
                         <TableColumn fx:id="colDueDate" prefWidth="158.3" resizable="false" text="Due Date" />
                         <TableColumn prefWidth="158.3" text="Borrowing" />
+                    </columns>
+                  </TableView>
+                  <TableView fx:id="tableLoans" layoutX="80.0" layoutY="20.0" prefHeight="400.0" prefWidth="1080.0" stylesheets="@application.css" visible="false">
+                     <columns>
+                        <TableColumn fx:id="TypeCol" prefWidth="120.0" resizable="false" text="Type" />
+                        <TableColumn fx:id="ISBCol" prefWidth="120.0" resizable="false" text="ISB" />
+                        <TableColumn fx:id="TitleCol" prefWidth="120.0" resizable="false" text="Titile" />
+                        <TableColumn fx:id="AuthorCol" prefWidth="120.0" resizable="false" text="Author" />
+                        <TableColumn fx:id="StatusCol" prefWidth="120.0" resizable="false" text="Status" />
+                        <TableColumn fx:id="ArtistCol" prefWidth="120.0" text="Artist" />
+                        <TableColumn fx:id="DueDateCol" prefWidth="120.0" text="DueDate" />
+                        <TableColumn prefWidth="120.0" text="Return Date" />
+                        <TableColumn prefWidth="120.0" text="Remiring" />
+                     </columns>
+                  </TableView>
+                  <TableView fx:id="tableFines" layoutX="208.0" layoutY="32.0" prefHeight="371.0" prefWidth="750.0" visible="false">
+                    <columns>
+                      <TableColumn prefWidth="250.0" text="Type" />
+                      <TableColumn prefWidth="250.0" text="Title" />
+                        <TableColumn prefWidth="250.0" text="Fines" />
                     </columns>
                   </TableView>
                </children>

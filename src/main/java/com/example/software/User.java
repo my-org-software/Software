@@ -2,6 +2,7 @@ package com.example.software;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -31,7 +32,11 @@ public class User extends Person {
     @FXML
     private Button logOutAdmin;
     @FXML
-    private TableView<Book> tableViewBooks;
+    private TableView<Item> tableViewItem;
+    @FXML
+    private TableView<Item>tableLoans;
+    @FXML
+    private TableView<Item>tableFines;
     @FXML
     private TableColumn<Book,String> colAuother;
 
@@ -57,8 +62,8 @@ public class User extends Person {
         colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
     }
     public void setBookList(List<Book> bookList) {
-        ObservableList<Book> observableBooks = FXCollections.observableArrayList(bookList);
-        tableViewBooks.setItems(observableBooks);
+        ObservableList<Item> observableBooks = FXCollections.observableArrayList(bookList);
+        tableViewItem.setItems(observableBooks);
     }
 
     public User(){
@@ -91,5 +96,27 @@ public class User extends Person {
             labelName.setText("Welcome, " +user.getFullName());
         }
     }
+    @FXML
+    public void setVisibaleTableViewItemPane(ActionEvent event) throws IOException {
+        tableViewItem.setVisible(true);
+        tableLoans.setVisible(false);
+        tableFines.setVisible(false);
+    }
+
+    @FXML
+    public void setVisibaleTableViewLoanPane(ActionEvent event) throws IOException {
+        tableViewItem.setVisible(false);
+        tableLoans.setVisible(true);
+        tableFines.setVisible(false);
+    }
+
+    @FXML
+    public void setVisibaleTableViewFinesPane(ActionEvent event) throws IOException {
+        tableViewItem.setVisible(false);
+        tableLoans.setVisible(false);
+        tableFines.setVisible(true);
+    }
+
+
 
 }
