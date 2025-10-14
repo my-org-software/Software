@@ -77,6 +77,7 @@ public class LoginApplication  {
                     LoggedAdmin = (Admin) checkPerson();
                     controller.setCurrentAdmin(LoggedAdmin);
                     controller.setBookList((ArrayList<Book>) bookList);
+                    controller.SetPersonList((ArrayList<Person>) PersonList);
                     controller.SetTableViewBooks();
                     controller.setLabelNumBookCd(bookList.size());
                     controller.setLabelNumOfUser((int) PersonList.stream()

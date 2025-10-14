@@ -15,18 +15,18 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javax.print.DocFlavor;
-import java.net.URL;
 
 
-import javax.print.DocFlavor;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.ResourceBundle;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class Admin extends Person {
     private Admin admin;
+
+    private  ArrayList<Person> personList;
     @FXML
     private Pane dashboardPane;
     @FXML
@@ -137,8 +137,6 @@ public class Admin extends Person {
     @FXML
     private TextField searchTextField;
     @FXML
-    private Label InfoTxt_Edit_Delete;
-    @FXML
     private Label InfoTxt_Add;
     @FXML
     private Pane udePaneBook;
@@ -175,10 +173,12 @@ public class Admin extends Person {
     @FXML
     private TableColumn<Item, String> BorrowingCol;
 
-
     @FXML
     private TableView<Item> tableViewBooks;
 
+    @FXML
+    private TableView<User> tableViewUsers;
+    @FXML
     public static ArrayList<Book> bookList;
 
     private Book LocatedBook = null;
@@ -215,10 +215,23 @@ public class Admin extends Person {
         }
     }
 
+    public void SetPersonList(ArrayList<Person> personList){
+        this.personList = personList;
+    }
+
     public void  SetTableViewBooks(){
         ObservableList<Item> observableBooks = FXCollections.observableArrayList();
         observableBooks.addAll(bookList);
         tableViewBooks.setItems(observableBooks);
+    }
+
+    public void  SetTableViewUsers(){
+        ObservableList<User> usersOnly = personList.stream()
+                .filter(p -> p instanceof User) //To filter the list we just want the users
+                .map(p -> (User) p)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList));
+
+        tableViewUsers.setItems(usersOnly);
     }
 
     public void logOut(MouseEvent event) throws IOException {
@@ -297,6 +310,7 @@ public class Admin extends Person {
         Admin.bookList = bookList;
     }
 
+    /*
     @FXML
     public void editItem(MouseEvent event) throws IOException {
         editItemPane.setVisible(true);
@@ -311,7 +325,7 @@ public class Admin extends Person {
             System.out.println(bo);
         }
     }
-
+    */
 
     @FXML
     private void onItemBookSelected(ActionEvent event) throws IOException {
@@ -370,26 +384,31 @@ public class Admin extends Person {
     }
 
     @FXML
-    public void Search_EditI_DeleteItembtnClick(MouseEvent event) throws IOException {
-        paneFormEdiitBook.setVisible(true);
-        LocatedBook = null;
-        String isbn = searchTextField.getText();
-        for(Book book:bookList){
-            if(book.getIsbn().equals(isbn)){
-                LocatedBook = book;
-            }
-        }
+    public  void DeleteUser(MouseEvent event) throws IOException {
 
-        if (LocatedBook != null){
-            title1.setText(LocatedBook.getTitle());
-            author1.setText(LocatedBook.getAuthor());
-            isbn1.setText(LocatedBook.getIsbn());
-        }else {
-            InfoTxt_Edit_Delete.setTextFill(Color.RED);
-            InfoTxt_Edit_Delete.setText("No book found");
+        Person SelectedUser = tableViewUsers.getSelectionModel().getSelectedItem();
+        if(SelectedUser!=null){
+
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Confirmation");
+            alert.setHeaderText("Are you sure?");
+            alert.setContentText("Do you really want to delete this user?");
+
+// Show the dialog and wait for user response
+            Optional<ButtonType> result = alert.showAndWait();
+
+            if (result.isPresent() && result.get() == ButtonType.OK) {
+                System.out.println("User confirmed!");
+                personList.remove(SelectedUser);
+            } else {
+                System.out.println("User canceled!");
+            }
+
         }
 
     }
+
+
 
     @FXML
     public void deleteBookBtnClick(MouseEvent event) throws IOException {
@@ -438,22 +457,7 @@ public class Admin extends Person {
         }
     }
 
-    @FXML
-    public void SubmitEditBook(MouseEvent event) throws IOException {
-        if(title1.getText().isEmpty() && author1.getText().isEmpty() && isbn1.getText().isEmpty()){
-            //Fill
-        }else {
-            //Edited
-            LocatedBook.setTitle(title1.getText());
-            LocatedBook.setAuthor(author1.getText());
-            LocatedBook.setIsbn(isbn1.getText());
-            InfoTxt_Edit_Delete.setTextFill(Color.GREEN);
-            InfoTxt_Edit_Delete.setText("Edited");
-            title1.clear();
-            author1.clear();
-            isbn1.clear();
-        }
-    }
+
 
     boolean BookInList(String isbn){
         for(Book book:bookList){
