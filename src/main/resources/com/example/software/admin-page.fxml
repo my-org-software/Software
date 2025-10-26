@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.Admin">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.Admin">
    <children>
       <Pane layoutX="210.0" layoutY="5.0" prefHeight="45.0" prefWidth="985.0" styleClass="myPane">
          <children>
@@ -33,7 +33,7 @@
             <Button fx:id="editBook" layoutY="105.0" mnemonicParsing="false" onMouseClicked="#editItem" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Del\Up-Book\CD" />
             <Button fx:id="dashboardBtn" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#setDashboardPane" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="DASHBOARD" />
          </children></Pane>
-      <Pane layoutX="214.0" layoutY="209.0" prefHeight="435.0" prefWidth="985.0" styleClass="myPane">
+      <Pane layoutX="210.0" layoutY="210.0" prefHeight="435.0" prefWidth="985.0" styleClass="myPane">
          <children>
             <Pane fx:id="formAddItem" layoutX="77.0" layoutY="43.0" prefHeight="360.0" prefWidth="850.0" visible="false">
                <children>
@@ -100,16 +100,15 @@
             </Pane>
             <Pane fx:id="dashboardPane" prefHeight="435.0" prefWidth="985.0">
                <children>
-                  <TableView fx:id="tableViewBooks" layoutX="12.5" layoutY="17.5" prefHeight="400.0" prefWidth="950.0" stylesheets="@application.css">
+                  <TableView fx:id="tableViewBooks" layoutX="3.0" layoutY="2.0" prefHeight="425.0" prefWidth="980.0" stylesheets="@application.css">
                      <columns>
                         <TableColumn fx:id="TypeCol" prefWidth="118.75" resizable="false" text="Type" />
                         <TableColumn fx:id="ISBCol" prefWidth="118.75" resizable="false" text="ISB" />
                         <TableColumn fx:id="TitleCol" prefWidth="118.75" resizable="false" text="Titile" />
                         <TableColumn fx:id="AuthorCol" prefWidth="118.75" resizable="false" text="Author" />
-                        <TableColumn fx:id="StatusCol" prefWidth="118.75" resizable="false" text="Status" />
                         <TableColumn fx:id="ArtistCol" prefWidth="118.75" text="Artist" />
                         <TableColumn fx:id="DueDateCol" prefWidth="118.75" text="DueDate" />
-                        <TableColumn fx:id="BorrowingCol" prefWidth="118.75" resizable="false" text="Borrowing" />
+                        <TableColumn fx:id="StatusCol" prefWidth="118.75" resizable="false" text="Status" />
                      </columns>
                   </TableView>
                </children>

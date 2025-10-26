@@ -41,9 +41,10 @@ public abstract class Item {
     public void setTitle(String title) {
         this.title = title;
     }
-    public boolean isBorrowed() { return Status.Not_borrowed == this.status; }
+    public boolean isBorrowed() { return this.status == Status.borrowed; }
     public LocalDate getDueDate() { return dueDate; }
     public Status getStatus() { return status; }
+    public void setStatus(Status status) { this.status = status; }
     public abstract double claculateFine(int overDueDays);
     public Category getCategory() { return category; }
     public abstract int getDueDays();

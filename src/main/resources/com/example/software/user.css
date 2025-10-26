@@ -112,7 +112,6 @@
     -fx-border-color: transparent;
 }
 
-/* تلوين الخطوط بين الصفوف */
 .table-row-cell {
     -fx-border-color: black;   /* لون الحد بين الصفوف */
     -fx-border-width: 0 0 1 0; /* خط سفلي فقط */

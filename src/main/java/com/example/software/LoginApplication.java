@@ -37,6 +37,7 @@ public class LoginApplication  {
 
     private List<Person> PersonList = new ArrayList<Person>();
     public static List<Book> bookList = new  ArrayList<Book>();
+    public List<Loan> loans=new ArrayList<>();
     private Admin LoggedAdmin = null;
     private User Loggeduser = null;
     public void initialize(){
@@ -54,6 +55,8 @@ public class LoginApplication  {
         PersonList.add(user1);
         PersonList.add(user2);
         PersonList.add(user3);
+
+
 
         long count1=PersonList.stream()
                 .filter(p -> p.getType() == Type.user)
@@ -89,6 +92,9 @@ public class LoginApplication  {
                     Loggeduser = (User) checkPerson();
                     controller.setCurrentUser(Loggeduser);
                     controller.setBookList((ArrayList<Book>) bookList);
+                    controller.setLibraryTableView();
+                    controller.setLoans((ArrayList<Loan>) loans);
+
                 }
 
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

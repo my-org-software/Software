@@ -1,5 +1,6 @@
 package com.example.software;
 
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -175,7 +176,8 @@ public class Admin extends Person {
     @FXML
     private TableColumn<Item, String> BorrowingCol;
 
-
+    @FXML
+    private TableColumn<Item, String> status;
     @FXML
     private TableView<Item> tableViewBooks;
 
@@ -204,7 +206,18 @@ public class Admin extends Person {
             }
             return new SimpleStringProperty("");
         });
-        DueDateCol.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+        //DueDateCol.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+
+        DueDateCol.setCellValueFactory(cellData -> {
+            Item item = cellData.getValue();
+            if (Status.borrowed.equals(item.getStatus())) {
+                return new SimpleObjectProperty<>(item.getDueDate());
+            } else {
+                return new SimpleObjectProperty<>(null);
+            }
+        });
+
+
     }
 
     public void setCurrentAdmin(Admin admin){

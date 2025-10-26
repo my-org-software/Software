@@ -18,6 +18,7 @@ import javafx.stage.Stage;
 
 import javax.print.DocFlavor;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -25,7 +26,8 @@ public class User extends Person {
     public User(String fullName, String userName, String password, Type type) {
         super(fullName,userName,password,Type.user);
     }
-
+    private List<Book> bookList;
+    private ArrayList<Loan> loans ;
     private User user;
     @FXML
     private Label labelName;
@@ -34,7 +36,7 @@ public class User extends Person {
     @FXML
     private TableView<Item> tableViewItem;
     @FXML
-    private TableView<Item>tableLoans;
+    private TableView<Loan>tableLoans;
     @FXML
     private TableView<Item>tableFines;
     @FXML
@@ -52,16 +54,104 @@ public class User extends Person {
     @FXML
     private TableColumn<Book,String>colTitile;
 
+    @FXML
+    private TableColumn<Book,String>colType;
 
 
-    public void initialize(){
+    public void initialize() {
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
         colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
+        colType.setCellValueFactory(new PropertyValueFactory<>("category"));
+
+
+        //ObservableList<Item> loanedItems = FXCollections.observableArrayList();
+        //tableLoans.setItems(loanedItems);//tableLoans
+
+        /*tableViewItem.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) { // double click
+                Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
+
+                if (selectedItem != null) {
+
+                    if (selectedItem.getStatus() == Status.Not_borrowed) {
+                        selectedItem.borrow();
+                        setLibraryTableView();
+                        Loan newLoan=new Loan(user,selectedItem);
+                        loans.add(newLoan);
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                        alert.setTitle("Book Borrowed");
+                        alert.setHeaderText(null);
+                        alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
+                        alert.showAndWait();
+
+                    } else {
+                        // إذا الكتاب مستعار أصلًا
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+                        alert.setTitle("Already Borrowed");
+                        alert.setHeaderText(null);
+                        alert.setContentText("This book is already borrowed!");
+                        alert.showAndWait();
+                    }
+                }
+            }
+        });*/
+
+        // 🟢 ملاحظـة: تعريف لائحة القروض
+        ObservableList<Loan> loanedItems = FXCollections.observableArrayList();
+        tableLoans.setItems(loanedItems);
+
+        // 🟢 إضافة حدث عند النقر مرتين على صف في الجدول
+        tableViewItem.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) { // double click
+                Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
+
+                if (selectedItem != null) {
+                    if (selectedItem.getStatus() == Status.Not_borrowed) {
+                        // 1️⃣ استعارة الكتاب
+                        selectedItem.borrow();
+
+                        // 2️⃣ إنشاء Loan جديد
+                        Loan newLoan = new Loan(user, selectedItem);
+
+                        // 3️⃣ إضافته لقائمة القروض
+                        loanedItems.add(newLoan);
+
+                        // 4️⃣ تحديث الجدولين
+                        tableViewItem.refresh();
+                        tableLoans.refresh();
+
+                        for (Loan loan : loanedItems) {
+                            System.out.println(loan);
+                        }
+
+                        // 5️⃣ عرض رسالة تأكيد
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                        alert.setTitle("Book Borrowed");
+                        alert.setHeaderText(null);
+                        alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
+                        alert.showAndWait();
+
+                    } else {
+                        // إذا الكتاب مستعار أصلًا
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+                        alert.setTitle("Already Borrowed");
+                        alert.setHeaderText(null);
+                        alert.setContentText("This book is already borrowed!");
+                        alert.showAndWait();
+                    }
+                }
+            }
+        });
     }
+
     public void setBookList(List<Book> bookList) {
+        this.bookList = bookList;
+    }
+
+    public void setLibraryTableView() {
         ObservableList<Item> observableBooks = FXCollections.observableArrayList(bookList);
         tableViewItem.setItems(observableBooks);
     }
@@ -108,6 +198,7 @@ public class User extends Person {
         tableViewItem.setVisible(false);
         tableLoans.setVisible(true);
         tableFines.setVisible(false);
+        setTableLoans();
     }
 
     @FXML
@@ -116,6 +207,20 @@ public class User extends Person {
         tableLoans.setVisible(false);
         tableFines.setVisible(true);
     }
+
+    public void setLoans(ArrayList<Loan> loans) {
+        this.loans=loans;
+    }
+
+    public void setTableLoans() {
+        ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
+        observableLoans.addAll(loans);
+        tableLoans.setItems(observableLoans);
+        for(Loan loan:loans){
+            System.out.println(loan);
+        }
+    }
+
 
 
 
