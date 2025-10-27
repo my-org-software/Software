@@ -1,5 +1,7 @@
 package com.example.software;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -38,6 +40,7 @@ public class LoginApplication  {
     private List<Person> PersonList = new ArrayList<Person>();
     public static List<Book> bookList = new  ArrayList<Book>();
     public List<Loan> loans=new ArrayList<>();
+    public ObservableList<Loan> observableLoans= FXCollections.observableArrayList();
     private Admin LoggedAdmin = null;
     private User Loggeduser = null;
     public void initialize(){
@@ -93,7 +96,7 @@ public class LoginApplication  {
                     controller.setCurrentUser(Loggeduser);
                     controller.setBookList((ArrayList<Book>) bookList);
                     controller.setLibraryTableView();
-                    controller.setLoans((ArrayList<Loan>) loans);
+                    controller.setLoans((ObservableList<Loan>) observableLoans);
 
                 }
 

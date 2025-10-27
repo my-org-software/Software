@@ -24,10 +24,11 @@ import java.util.ResourceBundle;
 
 public class User extends Person {
     public User(String fullName, String userName, String password, Type type) {
-        super(fullName,userName,password,Type.user);
+        super(fullName, userName, password, Type.user);
     }
+    private ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
     private List<Book> bookList;
-    private ArrayList<Loan> loans ;
+    private ArrayList<Loan> loans;
     private User user;
     @FXML
     private Label labelName;
@@ -36,27 +37,43 @@ public class User extends Person {
     @FXML
     private TableView<Item> tableViewItem;
     @FXML
-    private TableView<Loan>tableLoans;
+    private TableView<Loan> tableLoans;
     @FXML
-    private TableView<Item>tableFines;
+    private TableView<Item> tableFines;
     @FXML
-    private TableColumn<Book,String> colAuother;
+    private TableColumn<Book, String> colAuother;
 
     @FXML
-    private TableColumn<Book,String> colDueDate;
+    private TableColumn<Book, String> colDueDate;
 
     @FXML
-    private TableColumn<Book,String>colISB;
+    private TableColumn<Book, String> colISB;
 
     @FXML
-    private TableColumn<Book,String>colStatus;
+    private TableColumn<Book, String> colStatus;
 
     @FXML
-    private TableColumn<Book,String>colTitile;
+    private TableColumn<Book, String> colTitile;
 
     @FXML
-    private TableColumn<Book,String>colType;
+    private TableColumn<Book, String> colType;
 
+    @FXML
+    private TableColumn<Item, String> ColRemiringLoan;
+
+    @FXML
+    private TableColumn<Item, String> colBorrowDateLoan;
+
+    @FXML
+    private TableColumn<Item, String> colDueDateLoan;
+
+    @FXML
+    private TableColumn<Item, String> colTypeLoan;
+    @FXML
+    private TableColumn<Item, String> colTitleLoan;
+
+    @FXML
+    private TableColumn<Item, String> colIsbLoan;
 
     public void initialize() {
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
@@ -65,69 +82,25 @@ public class User extends Person {
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
         colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
         colType.setCellValueFactory(new PropertyValueFactory<>("category"));
-
-
-        //ObservableList<Item> loanedItems = FXCollections.observableArrayList();
-        //tableLoans.setItems(loanedItems);//tableLoans
-
-        /*tableViewItem.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) { // double click
-                Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
-
-                if (selectedItem != null) {
-
-                    if (selectedItem.getStatus() == Status.Not_borrowed) {
-                        selectedItem.borrow();
-                        setLibraryTableView();
-                        Loan newLoan=new Loan(user,selectedItem);
-                        loans.add(newLoan);
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-                        alert.setTitle("Book Borrowed");
-                        alert.setHeaderText(null);
-                        alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
-                        alert.showAndWait();
-
-                    } else {
-                        // إذا الكتاب مستعار أصلًا
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
-                        alert.setTitle("Already Borrowed");
-                        alert.setHeaderText(null);
-                        alert.setContentText("This book is already borrowed!");
-                        alert.showAndWait();
-                    }
-                }
-            }
-        });*/
-
-        // 🟢 ملاحظـة: تعريف لائحة القروض
-        ObservableList<Loan> loanedItems = FXCollections.observableArrayList();
-        tableLoans.setItems(loanedItems);
-
-        // 🟢 إضافة حدث عند النقر مرتين على صف في الجدول
+        /*colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+        colStatusLoan.setCellValueFactory(new PropertyValueFactory<>("status"));
+        colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
+        colAuthorLoan.setCellValueFactory(new PropertyValueFactory<>("author"));
+        colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
+        colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+        colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
+        ColRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));*/
         tableViewItem.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) { // double click
+            if (event.getClickCount() == 2) {
                 Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
 
                 if (selectedItem != null) {
                     if (selectedItem.getStatus() == Status.Not_borrowed) {
-                        // 1️⃣ استعارة الكتاب
                         selectedItem.borrow();
-
-                        // 2️⃣ إنشاء Loan جديد
                         Loan newLoan = new Loan(user, selectedItem);
-
-                        // 3️⃣ إضافته لقائمة القروض
-                        loanedItems.add(newLoan);
-
-                        // 4️⃣ تحديث الجدولين
+                        observableLoans.add(newLoan);
                         tableViewItem.refresh();
-                        tableLoans.refresh();
-
-                        for (Loan loan : loanedItems) {
-                            System.out.println(loan);
-                        }
-
-                        // 5️⃣ عرض رسالة تأكيد
+                        setTableLoans();
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
                         alert.setTitle("Book Borrowed");
                         alert.setHeaderText(null);
@@ -135,7 +108,6 @@ public class User extends Person {
                         alert.showAndWait();
 
                     } else {
-                        // إذا الكتاب مستعار أصلًا
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
                         alert.setTitle("Already Borrowed");
                         alert.setHeaderText(null);
@@ -156,9 +128,9 @@ public class User extends Person {
         tableViewItem.setItems(observableBooks);
     }
 
-    public User(){
+    public User() {
 
-        super(null,null,null,Type.user);
+        super(null, null, null, Type.user);
     }
 
     @FXML
@@ -176,16 +148,18 @@ public class User extends Person {
             stage.setResizable(false);
             stage.setScene(scene);
             stage.show();
-        }catch(IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
     public void setCurrentUser(User user) {
         this.user = user;
         if (user != null) {
-            labelName.setText("Welcome, " +user.getFullName());
+            labelName.setText("Welcome, " + user.getFullName());
         }
     }
+
     @FXML
     public void setVisibaleTableViewItemPane(ActionEvent event) throws IOException {
         tableViewItem.setVisible(true);
@@ -199,6 +173,12 @@ public class User extends Person {
         tableLoans.setVisible(true);
         tableFines.setVisible(false);
         setTableLoans();
+        colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+        colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
+        colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
+        colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+        colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
+        ColRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));
     }
 
     @FXML
@@ -208,20 +188,16 @@ public class User extends Person {
         tableFines.setVisible(true);
     }
 
-    public void setLoans(ArrayList<Loan> loans) {
-        this.loans=loans;
+    public void setLoans(ObservableList<Loan> loans) {
+        this.observableLoans = loans;
     }
 
     public void setTableLoans() {
-        ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
-        observableLoans.addAll(loans);
         tableLoans.setItems(observableLoans);
-        for(Loan loan:loans){
+        tableLoans.refresh();
+        for (Loan loan : observableLoans) {
             System.out.println(loan);
         }
     }
-
-
-
 
 }

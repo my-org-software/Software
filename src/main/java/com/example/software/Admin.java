@@ -286,7 +286,6 @@ public class Admin extends Person {
                 InfoTxt_Add.setText("Book ISBN already exists");
             }
             System.out.println(bookList.size());
-
     }
 
     @FXML
