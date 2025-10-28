@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.Admin">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" styleClass="myPane" stylesheets="@application.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.Admin">
    <children>
       <Pane layoutX="210.0" layoutY="5.0" prefHeight="45.0" prefWidth="985.0" styleClass="myPane">
          <children>
@@ -135,7 +135,7 @@
                      </font>
                   </Label>
                </children></Pane>
-            <Pane layoutX="688.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" styleClass="myPane">
+            <Pane layoutX="688.0" layoutY="10.0" onMouseClicked="#displayItemBorrowed" prefHeight="125.0" prefWidth="200.0" styleClass="myPane">
                <children>
                   <ImageView fitHeight="66.0" fitWidth="59.0" layoutX="11.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true">
                      <image>

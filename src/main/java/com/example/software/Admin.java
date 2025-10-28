@@ -231,6 +231,7 @@ public class Admin extends Person {
     public void  SetTableViewBooks(){
         ObservableList<Item> observableBooks = FXCollections.observableArrayList();
         observableBooks.addAll(bookList);
+        tableViewBooks.getItems().clear();
         tableViewBooks.setItems(observableBooks);
     }
 
@@ -519,6 +520,18 @@ public class Admin extends Person {
         SetTableViewBooks();
         formAddItem.setVisible(false);
         editItemPane.setVisible(false);
+    }
+
+    @FXML
+    public void displayItemBorrowed(MouseEvent event) throws IOException {
+        ObservableList<Item> observableItem = FXCollections.observableArrayList();
+        for(Item item:bookList){
+            if(item.isBorrowed()){
+                observableItem.add(item);
+            }
+        }
+        tableViewBooks.getItems().clear();
+        tableViewBooks.setItems(observableItem);
     }
 }
 
