@@ -75,7 +75,7 @@ public class LoginApplication  {
         }else if (checkPerson() != null) {
             FXMLLoader loader;
             Parent root;
-            try {
+            try {//
                 if(checkPerson().getType().equals(Type.admin)) {
                      loader = new FXMLLoader(getClass().getResource("admin-page.fxml"));
                      root = loader.load();
