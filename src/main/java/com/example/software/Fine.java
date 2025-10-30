@@ -1,12 +1,21 @@
 package com.example.software;
 
+import java.time.LocalDate;
+
 public class Fine {
     private User user;
     private double amount;
-
-    public Fine(User user, double amount) {
+    private Book book;
+    private String daysOverdue;
+    private LocalDate issueDate;
+    private boolean paid;//حالة الدفع
+    public Fine(User user, double amount,Book book, String daysOverdue, LocalDate issueDate, boolean paid) {
         this.user = user;
         this.amount = amount;
+        this.book=book;
+        this.daysOverdue = daysOverdue;
+        this.issueDate = issueDate;
+        this.paid = paid;
     }
 
     public void addAmount(double value) {
