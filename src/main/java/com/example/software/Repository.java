@@ -7,10 +7,12 @@ public class Repository {
     private List<User> users = new ArrayList<>();
     private List<Book> books = new ArrayList<>();
 
+    private List<Person> persons = new ArrayList<>();
     private Repository() {
-        // بيانات مبدئية (اختيارية)
-        users.add(new User("Admin", "admin", "1234", Type.user));
-        users.add(new User("Mohammad", "user1", "1111", Type.user));
+        User user = new User("Malek", "user", "123", Type.user);
+        Admin admin = new Admin("Khatib","mo","123", Type.admin);
+        persons.add(user);
+        persons.add(admin);
     }
 
     public static Repository getInstance() {
@@ -24,12 +26,13 @@ public class Repository {
     public void addUser(User user) { users.add(user); }
     public List<User> getUsers() { return users; }
 
-    public User findUser(String username, String password) {
-        for (User u : users) {
-            /*if (u.getUsername().equalsIgnoreCase(username) &&
-                    u.getPassword().equals(password)) {
-                return u;
-            }*/
+    public Person checkPerson(String userName,String password) {
+        for (Person person : persons) {
+            if(person.getUserName().equals(userName)){
+                if(person.getPassword().equals(password)){
+                    return person;
+                }
+            }
         }
         return null;
     }

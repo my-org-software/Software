@@ -224,7 +224,6 @@ public class Admin extends Person {
         this.admin = admin;
         if (admin != null) {
             labelName.setText("Welcome, " + admin.getFullName());
-
         }
     }
 
