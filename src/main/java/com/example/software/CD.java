@@ -1,7 +1,4 @@
 package com.example.software;
-
-import java.time.LocalDate;
-
 public class CD extends Item {
     private String artist;
 
