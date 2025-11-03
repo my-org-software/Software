@@ -39,4 +39,13 @@ public class Repository {
     // ---------------- Books ----------------
     public void addBook(Book book) { books.add(book); }
     public List<Book> getBooks() { return books; }
+
+    public Book searchBook(String isbn) {
+        for (Book book : books) {
+            if(book.getIsbn().equals(isbn)){
+                return book;
+            }
+        }
+        return null;
+    }
 }

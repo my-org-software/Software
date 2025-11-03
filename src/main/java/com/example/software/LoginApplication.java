@@ -53,11 +53,11 @@ public class LoginApplication  {
             if (p.getType() == Type.admin) {
                 loader = new FXMLLoader(getClass().getResource("admin-page.fxml"));
                 root = loader.load();
-                Admin controller = loader.getController();
+                AdminController controller = loader.getController();
                 controller.setCurrentAdmin((Admin) p);
                 controller.setBookList((ArrayList<Book>) LoginApplication.bookList);
                 controller.SetTableViewBooks();
-                controller.setLabelNumBookCd(LoginApplication.bookList.size());
+                controller.setLabelNumBookCd(repo.getBooks().size());// + CD Rememper thats
                 controller.setLabelNumOfUser((int) repo.getUsers().size());
             } else if (p.getType() == Type.user) {
                 loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
