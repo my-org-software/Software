@@ -55,7 +55,6 @@ public class LoginApplication  {
                 root = loader.load();
                 AdminController controller = loader.getController();
                 controller.setCurrentAdmin((Admin) p);
-                controller.setBookList((ArrayList<Book>) LoginApplication.bookList);
                 controller.SetTableViewBooks();
                 controller.setLabelNumBookCd(repo.getBooks().size());// + CD Rememper thats
                 controller.setLabelNumOfUser((int) repo.getUsers().size());

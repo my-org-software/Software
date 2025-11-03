@@ -177,7 +177,6 @@ public class AdminController {
     @FXML
     private TableView<Item> tableViewBooks;
 
-    public static ArrayList<Book> bookList;
 
     private Book LocatedBook = null;
 
@@ -270,7 +269,6 @@ public class AdminController {
         }
         else if (repo.searchBook(isbn)==null) {
             Book b = new Book(title, author,isbn);
-            bookList.add(b);
             repo.addBook(b);
             this.title.clear();
             this.isbn.clear();
@@ -293,10 +291,6 @@ public class AdminController {
     public void cdBtnClick(MouseEvent event) throws IOException {
         paneCd.setVisible(true);
         paneBook.setVisible(false);
-    }
-
-    public void setBookList(ArrayList<Book> bookList) {
-        this.bookList = bookList;
     }
 
     @FXML
@@ -366,7 +360,7 @@ public class AdminController {
             e.printStackTrace();
         }
     }
-
+    /*
     @FXML
     public void Search_EditI_DeleteItembtnClick(MouseEvent event) throws IOException {// delete it
         paneFormEdiitBook.setVisible(true);
@@ -387,16 +381,16 @@ public class AdminController {
             InfoTxt_Edit_Delete.setText("No book found");
         }
 
-    }
+    }*/
 
     @FXML
     public void deleteBookBtnClick(MouseEvent event) throws IOException {
         try {
             if(LocatedBook!=null){
-                bookList.remove(LocatedBook);
                 repo.getBooks().remove(LocatedBook);
                 emptyIsbn.setText("Book Deleted");
                 emptyIsbn.setTextFill(Color.ORANGE);
+                setLabelNumBookCd(repo.getBooks().size());
             }
             else {
                 emptyIsbn.setText("Book Not Found");
@@ -457,17 +451,6 @@ public class AdminController {
         udePaneBook.setVisible(false);
     }
 
-    public boolean updateBook(String oldIsbn, String newTitle, String newAuthor, String newIsbn) {
-        for (Book book : bookList) {
-            if (book.getIsbn().equals(oldIsbn)) {
-                book.setTitle(newTitle);
-                book.setAuthor(newAuthor);
-                book.setIsbn(newIsbn);
-                return true;
-            }
-        }
-        return false;
-    }
     @FXML
     public void setLabelNumBookCd(int size){
         labelTotaleBook.setText(size+"");
@@ -490,7 +473,7 @@ public class AdminController {
     @FXML
     public void displayItemBorrowed(MouseEvent event) throws IOException {
         ObservableList<Item> observableItem = FXCollections.observableArrayList();
-        for(Item item:bookList){
+        for(Item item:repo.getBooks()){
             if(item.isBorrowed()){
                 observableItem.add(item);
             }
