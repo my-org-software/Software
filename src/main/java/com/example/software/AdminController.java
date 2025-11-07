@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Optional;
 
 public class AdminController {
     private Repository repo=Repository.getInstance();
@@ -360,37 +361,23 @@ public class AdminController {
             e.printStackTrace();
         }
     }
-    /*
-    @FXML
-    public void Search_EditI_DeleteItembtnClick(MouseEvent event) throws IOException {// delete it
-        paneFormEdiitBook.setVisible(true);
-        LocatedBook = null;
-        String isbn = searchTextField.getText();
-        for(Book book:bookList){
-            if(book.getIsbn().equals(isbn)){
-                LocatedBook = book;
-            }
-        }
-
-        if (LocatedBook != null){
-            title1.setText(LocatedBook.getTitle());
-            author1.setText(LocatedBook.getAuthor());
-            isbn1.setText(LocatedBook.getIsbn());
-        }else {
-            InfoTxt_Edit_Delete.setTextFill(Color.RED);
-            InfoTxt_Edit_Delete.setText("No book found");
-        }
-
-    }*/
 
     @FXML
     public void deleteBookBtnClick(MouseEvent event) throws IOException {
         try {
             if(LocatedBook!=null){
-                repo.getBooks().remove(LocatedBook);
-                emptyIsbn.setText("Book Deleted");
-                emptyIsbn.setTextFill(Color.ORANGE);
-                setLabelNumBookCd(repo.getBooks().size());
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Delete Confirmation");
+                alert.setHeaderText("Are you sure you want to delete this book?");
+                alert.setContentText("This action cannot be undone.");
+                Optional<ButtonType> result = alert.showAndWait();
+
+                if (result.isPresent() && result.get() == ButtonType.OK) {
+                    repo.getBooks().remove(LocatedBook);
+                    setLabelNumBookCd(repo.getBooks().size());
+                } else {
+
+                }
             }
             else {
                 emptyIsbn.setText("Book Not Found");
