@@ -295,15 +295,7 @@ public class AdminController {
     }
 
     @FXML
-    public void editItem(MouseEvent event) throws IOException {// delete Btn from Scene Bulder
-        /*editItemPane.setVisible(true);
-        formAddItem.setVisible(false);
-        dashboardPane.setVisible(false);
-        emptyIsbn.setText("");
-        udePaneBook.setVisible(false);
-        uedBtnsPane.setVisible(false);
-        udePaneCD.setVisible(false);
-        searchTextField.clear();*/
+    public void editItem(MouseEvent event) throws IOException {
         setEditPaneDefult();
     }
 
@@ -388,7 +380,7 @@ public class AdminController {
                     repo.getBooks().remove(LocatedBook);
                     setLabelNumBookCd(repo.getBooks().size());
                 } else {
-
+                    setEditPaneDefult();
                 }
             }
             else {
@@ -408,8 +400,48 @@ public class AdminController {
             String newAuthor = eduAuthorBook.getText();
             String newIsbn = eduIsbnBook.getText();
             if(LocatedBook!=null) {
-                //if Located book that I have searched when I have clicked BookBtn != Null ----> Update
-                emptyIsbn.setText("Book Updated");
+
+
+                Book b=new Book(newTitle,newAuthor,newIsbn);
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Update Book");
+                alert.setHeaderText("Confirm Update");
+                String oldBookDetails = String.format(
+                        "Title: %s\tAuthor: %s\tISBN: %s\t",
+                        LocatedBook.getTitle(), LocatedBook.getAuthor(), LocatedBook.getIsbn()
+                );
+                String newBookDetails = String.format(
+                        "Title: %s\tAuthor: %s\tISBN: %s\t",
+                        b.getTitle(), b.getAuthor(), b.getIsbn()
+                );
+                alert.setContentText("Are you sure you want to update this book's information?\n\n"
+                        + "FROM:\t" + oldBookDetails + "\n\nTO:  \t" + newBookDetails);
+
+                ButtonType yesButton = new ButtonType("Yes");
+                ButtonType noButton = new ButtonType("No");
+                alert.getButtonTypes().setAll(yesButton, noButton);
+
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.isPresent() && result.get() == yesButton) {
+                    LocatedBook.setAuthor(newAuthor);
+                    LocatedBook.setTitle(newTitle);
+                    LocatedBook.setIsbn(newIsbn);
+                    Alert success = new Alert(Alert.AlertType.INFORMATION);
+                    success.setTitle("Update Successful");
+                    success.setHeaderText(null);
+                    success.setContentText("The book was updated successfully!\n");
+                    success.showAndWait();
+                    setEditPaneDefult();
+                } else {
+                    Alert success = new Alert(Alert.AlertType.INFORMATION);
+                    success.setTitle("Update Not Successful");
+                    success.setHeaderText(null);
+                    success.setContentText("The book was Not updated successfully!\n");
+                    success.showAndWait();
+                    setEditPaneDefult();
+                }
+                //-------------------------------
+                /*emptyIsbn.setText("Book Updated");
                 emptyIsbn.setTextFill(Color.GREEN);
                 LocatedBook.setAuthor(newAuthor);
                 LocatedBook.setTitle(newTitle);
@@ -417,7 +449,7 @@ public class AdminController {
                 eduTitleBook.setText("");
                 eduAuthorBook.setText("");
                 eduIsbnBook.setText("");
-                searchTextField.setText("");
+                searchTextField.setText("");*/
             }else  {
                 emptyIsbn.setText("Book Not Found"); //This is optional Not Necessary Because Whe already checked that when we clicked BookBtn (Search)
                 emptyIsbn.setTextFill(Color.RED);
