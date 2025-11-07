@@ -296,6 +296,18 @@ public class AdminController {
 
     @FXML
     public void editItem(MouseEvent event) throws IOException {// delete Btn from Scene Bulder
+        /*editItemPane.setVisible(true);
+        formAddItem.setVisible(false);
+        dashboardPane.setVisible(false);
+        emptyIsbn.setText("");
+        udePaneBook.setVisible(false);
+        uedBtnsPane.setVisible(false);
+        udePaneCD.setVisible(false);
+        searchTextField.clear();*/
+        setEditPaneDefult();
+    }
+
+    public void setEditPaneDefult(){
         editItemPane.setVisible(true);
         formAddItem.setVisible(false);
         dashboardPane.setVisible(false);
@@ -383,6 +395,7 @@ public class AdminController {
                 emptyIsbn.setText("Book Not Found");
                 emptyIsbn.setTextFill(Color.RED);
             }
+            setEditPaneDefult();
         }catch (Exception e){
             e.printStackTrace();
         }

@@ -63,7 +63,7 @@ public class LoginApplication  {
                 root = loader.load();
                 User controller = loader.getController();
                 controller.setCurrentUser((User) p);
-                controller.setBookList((ArrayList<Book>) LoginApplication.bookList);
+                controller.setBookList((ArrayList<Book>) repo.getBooks());
                 controller.setLibraryTableView();
                 controller.setLoans(FXCollections.observableArrayList()); // أو observableLoans من هنا
             } else {
