@@ -440,16 +440,6 @@ public class AdminController {
                     success.showAndWait();
                     setEditPaneDefult();
                 }
-                //-------------------------------
-                /*emptyIsbn.setText("Book Updated");
-                emptyIsbn.setTextFill(Color.GREEN);
-                LocatedBook.setAuthor(newAuthor);
-                LocatedBook.setTitle(newTitle);
-                LocatedBook.setIsbn(newIsbn);
-                eduTitleBook.setText("");
-                eduAuthorBook.setText("");
-                eduIsbnBook.setText("");
-                searchTextField.setText("");*/
             }else  {
                 emptyIsbn.setText("Book Not Found"); //This is optional Not Necessary Because Whe already checked that when we clicked BookBtn (Search)
                 emptyIsbn.setTextFill(Color.RED);
