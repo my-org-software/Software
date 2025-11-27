@@ -173,7 +173,6 @@ import javafx.scene.control.TableColumn;
         public void setLoans(ObservableList<Loan> loans) {
             this.observableLoans = loans;
         }
-
         public void setTableLoans() {
             tableLoans.setItems(observableLoans);
             tableLoans.refresh();
