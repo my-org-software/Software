@@ -440,7 +440,7 @@ public class AdminController {
     public void displayItemBorrowed(MouseEvent event) throws IOException {
         ObservableList<Item> observableItem =
                 FXCollections.observableArrayList(adminService.getBorrowedBooks());
-        tableViewBooks.setItems(observableItem);
+        tableViewBooks.setItems(observableItem);//**
     }
 
 }
