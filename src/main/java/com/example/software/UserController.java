@@ -2,6 +2,7 @@ package com.example.software;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -15,70 +16,169 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javafx.scene.control.TableColumn;
 
     public class UserController {
-    private User user;
-    @FXML
-    private Label labelName;
-    @FXML
-    private Button logOutAdmin;
+        private ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
+        private List<Book> bookList;
+        private ArrayList<Loan> loans;
+        private User user;
         @FXML
-        private TableView<Book> tableViewBooks;
+        private Label labelName;
         @FXML
-        private TableColumn<Book,String> colAuother;
-
+        private Button logOutAdmin;
         @FXML
-        private TableColumn<Book,String> colDueDate;
-
+        private TableView<Item> tableViewItem;
         @FXML
-        private TableColumn<Book,String>colISB;
-
+        private TableView<Loan> tableLoans;
         @FXML
-        private TableColumn<Book,String>colStatus;
+        private TableView<Item> tableFines;
+        @FXML
+        private TableColumn<Book, String> colAuother;
 
         @FXML
-        private TableColumn<Book,String>colTitile;
+        private TableColumn<Book, String> colDueDate;
 
+        @FXML
+        private TableColumn<Book, String> colISB;
 
+        @FXML
+        private TableColumn<Book, String> colStatus;
 
-    public void initialize(){
-        colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
-        colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
-        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
-        colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
-        colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
-    }
+        @FXML
+        private TableColumn<Book, String> colTitile;
+
+        @FXML
+        private TableColumn<Book, String> colType;
+
+        @FXML
+        private TableColumn<Item, String> ColRemiringLoan;
+
+        @FXML
+        private TableColumn<Item, String> colBorrowDateLoan;
+
+        @FXML
+        private TableColumn<Item, String> colDueDateLoan;
+
+        @FXML
+        private TableColumn<Item, String> colTypeLoan;
+        @FXML
+        private TableColumn<Item, String> colTitleLoan;
+
+        @FXML
+        private TableColumn<Item, String> colIsbLoan;
+
+        public void initialize() {
+            colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
+            colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+            colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+            colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+            colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
+            colType.setCellValueFactory(new PropertyValueFactory<>("category"));
+            tableViewItem.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 2) {
+                    Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
+
+                    if (selectedItem != null) {
+                        if (selectedItem.getStatus() == Status.Not_borrowed) {
+                            selectedItem.borrow();
+                            Loan newLoan = new Loan(user, selectedItem);
+                            observableLoans.add(newLoan);
+                            tableViewItem.refresh();
+                            setTableLoans();
+                            javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                            alert.setTitle("Book Borrowed");
+                            alert.setHeaderText(null);
+                            alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
+                            alert.showAndWait();
+
+                        } else {
+                            javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+                            alert.setTitle("Already Borrowed");
+                            alert.setHeaderText(null);
+                            alert.setContentText("This book is already borrowed!");
+                            alert.showAndWait();
+                        }
+                    }
+                }
+            });
+        }
+
         public void setBookList(List<Book> bookList) {
-            ObservableList<Book> observableBooks = FXCollections.observableArrayList(bookList);
-            tableViewBooks.setItems(observableBooks);
+            this.bookList = bookList;
         }
 
-    @FXML
-    public void logOut(MouseEvent event) throws IOException {
-        setCurrentUser(null);
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("login-page3.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(root);
-            String css = this.getClass().getResource("application.css").toExternalForm();
-            String css1 = this.getClass().getResource("login.css").toExternalForm();
-            String css2 = this.getClass().getResource("style.css").toExternalForm();
-            scene.getStylesheets().addAll(css, css1, css2);
-            stage.setResizable(false);
-            stage.setScene(scene);
-            stage.show();
-        }catch(IOException e){
-            e.printStackTrace();
+        public void setLibraryTableView() {
+            ObservableList<Item> observableBooks = FXCollections.observableArrayList(bookList);
+            tableViewItem.setItems(observableBooks);
         }
-    }
-    public void setCurrentUser(User user) {
-        this.user = user;
-        if (user != null) {
-            labelName.setText("Welcome, " +user.getFullName());
+        @FXML
+        public void logOut(MouseEvent event) throws IOException {
+            setCurrentUser(null);
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("login-page3.fxml"));
+                Parent root = loader.load();
+                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                Scene scene = new Scene(root);
+                String css = this.getClass().getResource("application.css").toExternalForm();
+                String css1 = this.getClass().getResource("login.css").toExternalForm();
+                String css2 = this.getClass().getResource("style.css").toExternalForm();
+                scene.getStylesheets().addAll(css, css1, css2);
+                stage.setResizable(false);
+                stage.setScene(scene);
+                stage.show();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
-    }
+
+        public void setCurrentUser(User user) {
+            this.user = user;
+            if (user != null) {
+                labelName.setText("Welcome, " + user.getFullName());
+            }
+        }
+
+        @FXML
+        public void setVisibaleTableViewItemPane(ActionEvent event) throws IOException {
+            tableViewItem.setVisible(true);
+            tableLoans.setVisible(false);
+            tableFines.setVisible(false);
+        }
+
+        @FXML
+        public void setVisibaleTableViewLoanPane(ActionEvent event) throws IOException {
+            tableViewItem.setVisible(false);
+            tableLoans.setVisible(true);
+            tableFines.setVisible(false);
+            setTableLoans();
+            colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+            colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
+            colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
+            colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+            colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
+            ColRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));
+        }
+
+        @FXML
+        public void setVisibaleTableViewFinesPane(ActionEvent event) throws IOException {
+            tableViewItem.setVisible(false);
+            tableLoans.setVisible(false);
+            tableFines.setVisible(true);
+        }
+
+        public void setLoans(ObservableList<Loan> loans) {
+            this.observableLoans = loans;
+        }
+
+        public void setTableLoans() {
+            tableLoans.setItems(observableLoans);
+            tableLoans.refresh();
+            for (Loan loan : observableLoans) {
+                System.out.println(loan);
+            }
+        }
 }

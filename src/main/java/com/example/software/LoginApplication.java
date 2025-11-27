@@ -61,7 +61,7 @@ public class LoginApplication  {
             } else if (p.getType() == Type.user) {
                 loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
                 root = loader.load();
-                User controller = loader.getController();
+                UserController controller = loader.getController();
                 controller.setCurrentUser((User) p);
                 controller.setBookList((ArrayList<Book>) repo.getBooks());
                 controller.setLibraryTableView();
