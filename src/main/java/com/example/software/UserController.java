@@ -17,6 +17,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.control.*;
+
 
 public class UserController {
     private UserService userService = new UserService();
@@ -73,17 +75,35 @@ public class UserController {
     private TableColumn<Item, String> colIsbLoan;
 
     public void initialize() {
-
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
         colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
         colType.setCellValueFactory(new PropertyValueFactory<>("category"));
+
+
         tableViewItem.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
                 if (selectedItem != null) {
+                    boolean result=userService.borrowItem(user, selectedItem);
+                    if (result) {
+                        setTableLoans();
+                        tableViewItem.refresh();
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                        alert.setTitle("Book Borrowed");
+                        alert.setHeaderText(null);
+                        alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
+                        alert.showAndWait();
+                    }else{
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+                        alert.setTitle("Already Borrowed");
+                        alert.setHeaderText(null);
+                        alert.setContentText("This book is already borrowed!");
+                        alert.showAndWait();
+                    }
+                    /*
                     if (selectedItem.getStatus() == Status.Not_borrowed) {
                         selectedItem.borrow();
                         Loan newLoan = new Loan(user, selectedItem);
@@ -102,12 +122,11 @@ public class UserController {
                         alert.setHeaderText(null);
                         alert.setContentText("This book is already borrowed!");
                         alert.showAndWait();
-                    }
+                    }*/
                 }
             }
         });
     }
-
     public void setLibraryTableView() {
         ObservableList<Item> observableBooks = FXCollections.observableArrayList(userService.getLibraryItems());
         tableViewItem.setItems(observableBooks);
@@ -174,14 +193,9 @@ public class UserController {
     }
 
     public void setTableLoans() {
-
         ObservableList<Loan> observableLoans = FXCollections.observableArrayList(loans);
         tableLoans.setItems(observableLoans);
         tableLoans.refresh();
-        for (Loan loan : observableLoans) {
-            System.out.println(loan);
-        }
-
     }
 
 }

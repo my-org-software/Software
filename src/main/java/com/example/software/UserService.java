@@ -7,15 +7,14 @@ import java.util.ArrayList;
 
 public class UserService {
     private final Repository repo = Repository.getInstance();
-    public String borrowItem(User user, Item item) {
+    public boolean borrowItem(User user, Item item) {
         if (item.getStatus() == Status.Not_borrowed) {
             item.borrow();
             Loan loan = new Loan(user, item);
             repo.addLoan(loan);
-            user.addLoan(loan);
-            return "SUCCESS";
+            return true;
         }
-        return "ALREADY_BORROWED";
+        return false;
     }
 
     public ArrayList<Loan> getUserLoans(User user) {
