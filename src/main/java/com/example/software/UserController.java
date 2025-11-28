@@ -9,7 +9,6 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -22,10 +21,13 @@ import java.util.List;
 import javafx.scene.control.TableColumn;
 
     public class UserController {
-        private ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
         private List<Book> bookList;
-        private ArrayList<Loan> loans;
+        private ArrayList<Loan> loans = new ArrayList<>();
         private User user;
+        private Repository repo =   Repository.getInstance();
+
+        @FXML
+        private TableView<Loan> loanTable;
         @FXML
         private Label labelName;
         @FXML
@@ -72,6 +74,7 @@ import javafx.scene.control.TableColumn;
         private TableColumn<Item, String> colIsbLoan;
 
         public void initialize() {
+
             colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
             colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
             colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
@@ -86,9 +89,9 @@ import javafx.scene.control.TableColumn;
                         if (selectedItem.getStatus() == Status.Not_borrowed) {
                             selectedItem.borrow();
                             Loan newLoan = new Loan(user, selectedItem);
-                            observableLoans.add(newLoan);
+                            repo.addLoan(newLoan);
+                            setLoans();
                             tableViewItem.refresh();
-                            setTableLoans();
                             javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
                             alert.setTitle("Book Borrowed");
                             alert.setHeaderText(null);
@@ -115,6 +118,7 @@ import javafx.scene.control.TableColumn;
             ObservableList<Item> observableBooks = FXCollections.observableArrayList(bookList);
             tableViewItem.setItems(observableBooks);
         }
+
         @FXML
         public void logOut(MouseEvent event) throws IOException {
             setCurrentUser(null);
@@ -155,6 +159,7 @@ import javafx.scene.control.TableColumn;
             tableLoans.setVisible(true);
             tableFines.setVisible(false);
             setTableLoans();
+            System.out.println(loans.size());
             colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
             colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
             colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
@@ -170,14 +175,25 @@ import javafx.scene.control.TableColumn;
             tableFines.setVisible(true);
         }
 
-        public void setLoans(ObservableList<Loan> loans) {
-            this.observableLoans = loans;
+        public void setLoans() {
+            ArrayList<Loan> _loans = new ArrayList<>();
+            for (Loan loan : repo.getLoans()) {
+                if(loan.getUser().getUserName().equals(user.getUserName())) {
+                    _loans.add(loan);
+
+                }
+            }
+            loans = _loans;
         }
+
         public void setTableLoans() {
+
+            ObservableList<Loan> observableLoans = FXCollections.observableArrayList(loans);
             tableLoans.setItems(observableLoans);
             tableLoans.refresh();
             for (Loan loan : observableLoans) {
                 System.out.println(loan);
             }
+
         }
 }

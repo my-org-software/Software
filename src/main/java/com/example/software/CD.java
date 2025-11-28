@@ -1,18 +1,14 @@
 package com.example.software;
 public class CD extends Item {
     private String artist;
-
     public CD(String title, String artist) {
         super(title);
         this.artist = artist;
     }
-
-
     @Override
     public int getBorrowDuration() {
         return 0;
     }
-
     @Override
     public double claculateFine(int overDueDays) {
         return 20*overDueDays;

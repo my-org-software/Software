@@ -66,8 +66,6 @@ public class LoginApplication  {
                 controller.setCurrentUser((User) p);
                 controller.setBookList((ArrayList<Book>) repo.getBooks());
                 controller.setLibraryTableView();
-                //controller.setLoans(FXCollections.observableArrayList()); // أو observableLoans من هنا
-                //controller.setTableLoans();
                 controller.setLoans();
             } else {
                 throw new IllegalStateException("Unknown user type: " + p.getType());
