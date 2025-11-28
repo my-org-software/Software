@@ -26,6 +26,6 @@ public class HelloApplication extends Application {
         repo.addPerson(admin);
     }
     public static void main(String[] args) {
-        launch();//
+        launch();//qwe
     }
 }
