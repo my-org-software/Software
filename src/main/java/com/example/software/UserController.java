@@ -16,17 +16,14 @@ import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
+
 import javafx.scene.control.*;
 
 
 public class UserController {
     private UserService userService = new UserService();
-    private List<Book> bookList;
     private ArrayList<Loan> loans = new ArrayList<>();
     private User user;
-    private Repository repo =   Repository.getInstance();
-
     @FXML
     private TableView<Loan> loanTable;
     @FXML
@@ -82,6 +79,13 @@ public class UserController {
         colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
         colType.setCellValueFactory(new PropertyValueFactory<>("category"));
 
+        colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+        colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
+        colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
+        colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+        colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
+        ColRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));
+
 
         tableViewItem.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
@@ -89,6 +93,7 @@ public class UserController {
                 if (selectedItem != null) {
                     boolean result=userService.borrowItem(user, selectedItem);
                     if (result) {
+                        setLoans();
                         setTableLoans();
                         tableViewItem.refresh();
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
@@ -103,26 +108,6 @@ public class UserController {
                         alert.setContentText("This book is already borrowed!");
                         alert.showAndWait();
                     }
-                    /*
-                    if (selectedItem.getStatus() == Status.Not_borrowed) {
-                        selectedItem.borrow();
-                        Loan newLoan = new Loan(user, selectedItem);
-                        repo.addLoan(newLoan);
-                        setLoans();
-                        tableViewItem.refresh();
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-                        alert.setTitle("Book Borrowed");
-                        alert.setHeaderText(null);
-                        alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
-                        alert.showAndWait();
-
-                    } else {
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
-                        alert.setTitle("Already Borrowed");
-                        alert.setHeaderText(null);
-                        alert.setContentText("This book is already borrowed!");
-                        alert.showAndWait();
-                    }*/
                 }
             }
         });
@@ -172,13 +157,6 @@ public class UserController {
         tableLoans.setVisible(true);
         tableFines.setVisible(false);
         setTableLoans();
-        System.out.println(loans.size());
-        colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
-        colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
-        colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
-        colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
-        colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
-        ColRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));
     }
 
     @FXML
