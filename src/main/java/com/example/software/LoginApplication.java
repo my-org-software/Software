@@ -28,6 +28,7 @@ public class LoginApplication  {
     @FXML
     private Label errorLabel;
 
+
     private List<Person> PersonList = new ArrayList<Person>();
     public static List<Book> bookList = new  ArrayList<Book>();
     public List<Loan> loans=new ArrayList<>();
@@ -65,7 +66,9 @@ public class LoginApplication  {
                 controller.setCurrentUser((User) p);
                 controller.setBookList((ArrayList<Book>) repo.getBooks());
                 controller.setLibraryTableView();
-                controller.setLoans(FXCollections.observableArrayList()); // أو observableLoans من هنا
+                //controller.setLoans(FXCollections.observableArrayList()); // أو observableLoans من هنا
+                //controller.setTableLoans();
+                controller.setLoans();
             } else {
                 throw new IllegalStateException("Unknown user type: " + p.getType());
             }

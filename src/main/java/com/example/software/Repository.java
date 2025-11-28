@@ -6,13 +6,11 @@ public class Repository {
     private static Repository instance; // 🔸 Singleton
     private List<User> users = new ArrayList<>();
     private List<Book> books = new ArrayList<>();
+    private List<Loan> loans = new ArrayList<>();
 
     private List<Person> persons = new ArrayList<>();
     private Repository() {
-        User user = new User("Malek", "user", "123", Type.user);
-        Admin admin = new Admin("Khatib","mo","123", Type.admin);
-        persons.add(user);
-        persons.add(admin);
+
     }
 
     public static Repository getInstance() {
@@ -48,4 +46,11 @@ public class Repository {
         }
         return null;
     }
+    //----------loans-----------
+    public void addLoan(Loan loan) { loans.add(loan); }
+
+    public List<Loan> getLoans() { return loans; }
+    //--------------persons-----------
+    public List<Person> getPersons() { return persons; }
+    public void  addPerson(Person person) { persons.add(person); }
 }
