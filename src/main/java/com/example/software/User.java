@@ -22,10 +22,14 @@ public class User extends Person {
     public User(String fullName, String userName, String password, Type type) {
         super(fullName, userName, password, Type.user);
     }
-    private ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
+    //private ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
     private List<Book> bookList;
-    private ArrayList<Loan> loans;
+    private ArrayList<Loan> loans = new ArrayList<>();
     private User user;
+    private Repository repo =   Repository.getInstance();
+
+    @FXML
+    private TableView<Loan> loanTable;
     @FXML
     private Label labelName;
     @FXML
@@ -72,6 +76,7 @@ public class User extends Person {
     private TableColumn<Item, String> colIsbLoan;
 
     public void initialize() {
+
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
@@ -94,9 +99,9 @@ public class User extends Person {
                     if (selectedItem.getStatus() == Status.Not_borrowed) {
                         selectedItem.borrow();
                         Loan newLoan = new Loan(user, selectedItem);
-                        observableLoans.add(newLoan);
+                        repo.addLoan(newLoan);
+                        setLoans();
                         tableViewItem.refresh();
-                        setTableLoans();
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
                         alert.setTitle("Book Borrowed");
                         alert.setHeaderText(null);
@@ -169,6 +174,7 @@ public class User extends Person {
         tableLoans.setVisible(true);
         tableFines.setVisible(false);
         setTableLoans();
+        System.out.println(loans.size());
         colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
         colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
@@ -184,16 +190,26 @@ public class User extends Person {
         tableFines.setVisible(true);
     }
 
-    public void setLoans(ObservableList<Loan> loans) {
-        this.observableLoans = loans;
+    public void setLoans() {
+        ArrayList<Loan> _loans = new ArrayList<>();
+        for (Loan loan : repo.getLoans()) {
+            if(loan.getUser().getUserName().equals(user.getUserName())) {
+                _loans.add(loan);
+
+            }
+        }
+        loans = _loans;
     }
 
     public void setTableLoans() {
+
+        ObservableList<Loan> observableLoans = FXCollections.observableArrayList(loans);
         tableLoans.setItems(observableLoans);
         tableLoans.refresh();
         for (Loan loan : observableLoans) {
             System.out.println(loan);
         }
+
     }
 
 }

@@ -18,6 +18,10 @@ public class Loan {
         return item;
     }
 
+    public User getUser() {
+        return user;
+    }
+
     public boolean isReturned() {
         return returned;
     }
