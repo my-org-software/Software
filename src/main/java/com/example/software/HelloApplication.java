@@ -20,6 +20,7 @@ public class HelloApplication extends Application {
         stage.show();
         User user = new User("Malek", "user", "123", Type.user);
         Admin admin = new Admin("Khatib","mo","123", Type.admin);
+
         Repository repo  = Repository.getInstance();
         repo.addPerson(user);
         repo.addPerson(admin);

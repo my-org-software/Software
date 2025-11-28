@@ -64,7 +64,7 @@ public class LoginApplication  {
                 root = loader.load();
                 UserController controller = loader.getController();
                 controller.setCurrentUser((User) p);
-                controller.setBookList((ArrayList<Book>) repo.getBooks());
+                //controller.setBookList((ArrayList<Book>) repo.getBooks()); we don't need it replace it in userService class
                 controller.setLibraryTableView();
                 controller.setLoans();
             } else {

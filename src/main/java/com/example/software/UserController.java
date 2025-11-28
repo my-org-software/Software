@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UserController {
-    //private ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
+    private UserService userService = new UserService();
     private List<Book> bookList;
     private ArrayList<Loan> loans = new ArrayList<>();
     private User user;
@@ -80,18 +80,9 @@ public class UserController {
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
         colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
         colType.setCellValueFactory(new PropertyValueFactory<>("category"));
-        /*colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
-        colStatusLoan.setCellValueFactory(new PropertyValueFactory<>("status"));
-        colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
-        colAuthorLoan.setCellValueFactory(new PropertyValueFactory<>("author"));
-        colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
-        colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
-        colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
-        ColRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));*/
         tableViewItem.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
-
                 if (selectedItem != null) {
                     if (selectedItem.getStatus() == Status.Not_borrowed) {
                         selectedItem.borrow();
@@ -117,12 +108,8 @@ public class UserController {
         });
     }
 
-    public void setBookList(List<Book> bookList) {
-        this.bookList = bookList;
-    }
-
     public void setLibraryTableView() {
-        ObservableList<Item> observableBooks = FXCollections.observableArrayList(bookList);
+        ObservableList<Item> observableBooks = FXCollections.observableArrayList(userService.getLibraryItems());
         tableViewItem.setItems(observableBooks);
     }
 
@@ -183,14 +170,7 @@ public class UserController {
     }
 
     public void setLoans() {
-        ArrayList<Loan> _loans = new ArrayList<>();
-        for (Loan loan : repo.getLoans()) {
-            if(loan.getUser().getUserName().equals(user.getUserName())) {
-                _loans.add(loan);
-
-            }
-        }
-        loans = _loans;
+        this.loans=userService.getUserLoans(this.user);
     }
 
     public void setTableLoans() {
