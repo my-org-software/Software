@@ -1,4 +1,5 @@
 package com.example.software;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -14,8 +15,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
+
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 import javafx.scene.control.*;
 
@@ -35,7 +38,7 @@ public class UserController {
     @FXML
     private TableView<Loan> tableLoans;
     @FXML
-    private TableView<Item> tableFines;
+    private TableView<Loan> tableFines;
     @FXML
     private TableColumn<Book, String> colAuother;
 
@@ -71,6 +74,15 @@ public class UserController {
     @FXML
     private TableColumn<Item, String> colIsbLoan;
 
+    @FXML
+    private TableColumn<Loan, String> typeLoan;
+    @FXML
+    private TableColumn<Loan, String> titleLoan;
+    @FXML
+    private TableColumn<Loan, String> dueDateLoan;
+    @FXML
+    private TableColumn<Loan, String> fine;
+
     public void initialize() {
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
@@ -86,12 +98,19 @@ public class UserController {
         colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
         ColRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));
 
+        typeLoan.setCellValueFactory(new PropertyValueFactory<>("type"));
+        titleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
+        dueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+        fine.setCellValueFactory(new PropertyValueFactory<>("fine"));
+
+
+
 
         tableViewItem.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
                 if (selectedItem != null) {
-                    boolean result=userService.borrowItem(user, selectedItem);
+                    boolean result = userService.borrowItem(user, selectedItem);
                     if (result) {
                         setLoans();
                         setTableLoans();
@@ -101,7 +120,7 @@ public class UserController {
                         alert.setHeaderText(null);
                         alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
                         alert.showAndWait();
-                    }else{
+                    } else {
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
                         alert.setTitle("Already Borrowed");
                         alert.setHeaderText(null);
@@ -112,6 +131,7 @@ public class UserController {
             }
         });
     }
+
     public void setLibraryTableView() {
         ObservableList<Item> observableBooks = FXCollections.observableArrayList(userService.getLibraryItems());
         tableViewItem.setItems(observableBooks);
@@ -161,19 +181,28 @@ public class UserController {
 
     @FXML
     public void setVisibaleTableViewFinesPane(ActionEvent event) throws IOException {
+
         tableViewItem.setVisible(false);
         tableLoans.setVisible(false);
         tableFines.setVisible(true);
     }
 
     public void setLoans() {
-        this.loans=userService.getUserLoans(this.user);
+        this.loans = userService.getUserLoans(this.user);
     }
 
     public void setTableLoans() {
+        userService.checkAndUpdateOverdue(this.loans);
         ObservableList<Loan> observableLoans = FXCollections.observableArrayList(loans);
         tableLoans.setItems(observableLoans);
         tableLoans.refresh();
+    }
+
+    public void setTableFines() {
+        List<Loan> l1 = userService.overDueLoans();
+        ObservableList<Loan> observableLoans = FXCollections.observableArrayList(l1);
+        tableFines.setItems(observableLoans);
+        tableFines.refresh();
     }
 
 }
