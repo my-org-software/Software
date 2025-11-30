@@ -36,10 +36,10 @@
                <children>
                   <Button layoutX="20.0" mnemonicParsing="false" onAction="#setVisibaleTableViewItemPane" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="Laibrary" />
                   <Button layoutX="115.0" mnemonicParsing="false" onAction="#setVisibaleTableViewLoanPane" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="My Loans" />
-                  <Button layoutX="210.0" layoutY="2.0" mnemonicParsing="false" onAction="#setVisibaleTableViewFinesPane" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="My Fines" />
+                  <Button layoutX="210.0" mnemonicParsing="false" onAction="#setVisibaleTableViewFinesPane" prefHeight="40.0" prefWidth="75.0" styleClass="custom-button" text="My Fines" />
                </children>
             </Pane>
-            <Pane layoutX="-2.0" layoutY="108.0" prefHeight="460.0" prefWidth="1190.0">
+            <Pane layoutY="108.0" prefHeight="460.0" prefWidth="1190.0">
                <children>
                   <TableView fx:id="tableViewItem" layoutX="1.0" prefHeight="460.0" prefWidth="1190.0" stylesheets="@user.css">
                     <columns>
@@ -62,11 +62,12 @@
                         <TableColumn fx:id="ColRemiringLoan" prefWidth="198.3" text="Remiring" />
                      </columns>
                   </TableView>
-                  <TableView fx:id="tableFines" layoutX="208.0" layoutY="32.0" prefHeight="371.0" prefWidth="750.0" visible="false">
+                  <TableView fx:id="tableFines" prefHeight="460.0" prefWidth="1190.0" visible="false">
                     <columns>
-                      <TableColumn prefWidth="250.0" text="Type" />
-                      <TableColumn prefWidth="250.0" text="Title" />
-                        <TableColumn prefWidth="250.0" text="Fines" />
+                      <TableColumn fx:id="typeLoan" prefWidth="297.5" text="Type" />
+                      <TableColumn fx:id="titleLoan" prefWidth="297.5" text="Title" />
+                        <TableColumn fx:id="dueDateLoan" prefWidth="297.5" text="DueDate" />
+                        <TableColumn fx:id="fine" prefWidth="297.5" text="Fines" />
                     </columns>
                   </TableView>
                </children>

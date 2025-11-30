@@ -133,7 +133,6 @@ public class AdminController {
             if (item instanceof Book book) {
                 return new SimpleStringProperty(book.getAuthor());
             }                                                                                       //we do this because java gives an error when the item
-            //is a CD (that dont has author) and we try to get it
             return new SimpleStringProperty("");
         });
         StatusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
@@ -145,7 +144,6 @@ public class AdminController {
             }
             return new SimpleStringProperty("");
         });
-        //DueDateCol.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
 
         DueDateCol.setCellValueFactory(cellData -> {
             Item item = cellData.getValue();

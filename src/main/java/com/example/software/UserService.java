@@ -3,13 +3,17 @@ package com.example.software;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 
 public class UserService {
     private final Repository repo = Repository.getInstance();
+    private final FineService fineService = new FineService();
+
     public boolean borrowItem(User user, Item item) {
         if (item.getStatus() == Status.Not_borrowed) {
-            item.borrow();
             Loan loan = new Loan(user, item);
             repo.addLoan(loan);
             return true;
@@ -26,7 +30,30 @@ public class UserService {
         }
         return loans;
     }
+
     public ObservableList<Item> getLibraryItems() {
         return FXCollections.observableArrayList(repo.getBooks());
     }
+
+    public void checkAndUpdateOverdue(List<Loan> loans) {
+        LocalDate now = LocalDate.now();
+        for (Loan loan : loans) {
+            if (now.isAfter(loan.getItem().dueDate)) {
+                loan.setOverdue(true);
+            }
+        }
+    }
+
+    public List<Loan> overDueLoans() {
+        List<Loan> l = new ArrayList<>();
+        List<Loan> loans = repo.getLoans();
+        for (Loan loan : loans) {
+            if (loan.getOverdue()) {
+                l.add(loan);
+            }
+        }
+        return l;
+    }
+
+
 }

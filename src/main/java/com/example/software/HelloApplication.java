@@ -20,10 +20,24 @@ public class HelloApplication extends Application {
         stage.show();
         User user = new User("Malek", "user", "123", Type.user);
         Admin admin = new Admin("Khatib","mo","123", Type.admin);
+        Book b=new Book("cpp","mo","1");
+        Book b1=new Book("java","mo","2");
+        Book b2=new Book("js","m","3");
+        Loan l=new Loan(user,b);
+        Loan l1=new Loan(user,b1);
+        Loan l2=new Loan(user,b2);
 
         Repository repo  = Repository.getInstance();
         repo.addPerson(user);
         repo.addPerson(admin);
+        repo.addBook(b);
+        repo.addBook(b1);
+        repo.addBook(b2);
+
+        repo.addLoan(l);
+        repo.addLoan(l1);
+        repo.addLoan(l2);
+
     }
     public static void main(String[] args) {
         launch();//qwe
