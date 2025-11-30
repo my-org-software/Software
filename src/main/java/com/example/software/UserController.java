@@ -202,7 +202,7 @@ public class UserController {
         List<Loan> l1 = userService.overDueLoans();
         ObservableList<Loan> observableLoans = FXCollections.observableArrayList(l1);
         tableFines.setItems(observableLoans);
-        tableFines.refresh();//
+        tableFines.refresh();//asdasd
     }
 
 }
