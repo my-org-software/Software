@@ -181,7 +181,7 @@ public class UserController {
 
     @FXML
     public void setVisibaleTableViewFinesPane(ActionEvent event) throws IOException {
-
+        setTableFines();
         tableViewItem.setVisible(false);
         tableLoans.setVisible(false);
         tableFines.setVisible(true);
