@@ -15,7 +15,7 @@ public class Book extends Item{
 
     @Override
     public int getBorrowDuration() {
-        return 28;
+        return 3;
     }
     @Override
     public double claculateFine(int overDueDays){

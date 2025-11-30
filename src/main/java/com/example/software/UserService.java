@@ -14,7 +14,6 @@ public class UserService {
 
     public boolean borrowItem(User user, Item item) {
         if (item.getStatus() == Status.Not_borrowed) {
-            item.borrow();
             Loan loan = new Loan(user, item);
             repo.addLoan(loan);
             return true;

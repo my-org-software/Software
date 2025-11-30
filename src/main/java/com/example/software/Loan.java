@@ -15,6 +15,8 @@ public class Loan {
         this.item = item;
         this.returned = false;
         this.overdue = false;
+        item.borrow();
+
     }
 
     public void setOverdue(boolean overdue) {
