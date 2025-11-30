@@ -14,10 +14,17 @@ public abstract class Item {
     protected Status status;
     protected LocalDate dueDate;
     protected Category category;
-
-    public Item(String title) {
+    private String isbn;
+    public Item(String title,String isbn) {
+        this.isbn = isbn;
         this.title = title;
         this.status=Status.Not_borrowed;
+    }
+    public String getIsbn() {
+        return isbn;
+    }
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
     }
 
     public abstract int getBorrowDuration();

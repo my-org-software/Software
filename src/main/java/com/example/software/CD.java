@@ -1,8 +1,8 @@
 package com.example.software;
 public class CD extends Item {
     private String artist;
-    public CD(String title, String artist) {
-        super(title);
+    public CD(String title, String artist,String isbn) {
+        super(title, isbn);
         this.artist = artist;
     }
     @Override
