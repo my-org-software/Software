@@ -192,7 +192,6 @@ public class UserController {
     }
 
     public void setTableLoans() {
-        //userService.checkAndUpdateOverdue(this.loans);
         ObservableList<Loan> observableLoans = FXCollections.observableArrayList(loans);
         tableLoans.setItems(observableLoans);
         tableLoans.refresh();

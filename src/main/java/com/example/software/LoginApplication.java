@@ -67,8 +67,8 @@ public class LoginApplication  {
                 //controller.setBookList((ArrayList<Book>) repo.getBooks()); we don't need it replace it in userService class
                 controller.setLibraryTableView();
                 controller.setLoans();
-                repo.librarian.addObserver(new EmailNotifier());
-                repo.librarian.checkOverdue(repo.getLoans());
+                //repo.librarian.addObserver(new EmailNotifier());
+                //repo.librarian.checkOverdue(repo.getLoans());
 
             } else {
                 throw new IllegalStateException("Unknown user type: " + p.getType());

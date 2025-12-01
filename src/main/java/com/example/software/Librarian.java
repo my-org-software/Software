@@ -20,7 +20,6 @@ public class Librarian {
         }
     }
 
-    // Check all loans for overdue
     public void checkOverdue(List<Loan> loans) {
         for (Loan loan : loans) {
             if (!loan.isReturned() && loan.getDueDate().isBefore(LocalDate.now())) {
