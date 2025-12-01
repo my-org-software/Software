@@ -3,7 +3,6 @@ package com.example.software;
 
 public class Book extends Item{
     private String author;
-
     public Book(String title , String author, String isbn) {
         super(title,isbn);
         this.author = author;
