@@ -27,8 +27,10 @@ public class HelloApplication extends Application {
         Loan l=new Loan(user,b);
         Loan l1=new Loan(user,b1);
         Loan l2=new Loan(user,b2);
-        l.getItem().setDueDate(LocalDate.now().minusDays(2));
-        l1.getItem().setDueDate(LocalDate.now().minusDays(2));
+
+        l.getItem().setDueDate(LocalDate.now().minusDays(3));
+        l1.getItem().setDueDate(LocalDate.now().minusDays(3));
+
         Repository repo  = Repository.getInstance();
         repo.addPerson(user);
         repo.addPerson(admin);

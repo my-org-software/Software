@@ -36,20 +36,18 @@ public class UserService {
     }
 
     public void checkAndUpdateOverdue(User user) {
-        List<Loan> l = getUserLoans(user);
+
         LocalDate now = LocalDate.now();
-        for (Loan loan : l) {
-            System.out.println("Remiring :"+loan.getRemiringLoan()+'\n'+"---->"+loan.getOverdue()+'\n');
+        for (Loan loan : getUserLoans(user)) {
             if (now.isAfter(loan.getItem().getDueDate())) {
-                System.out.println("*************");
                 loan.setOverdue(true);
             }
         }
     }
 
-    public List<Loan> overDueLoans() {
+    public List<Loan> overDueLoans(User user) {
         List<Loan> l = new ArrayList<>();
-        List<Loan> loans = repo.getLoans();
+        List<Loan> loans = getUserLoans(user);
         for (Loan loan : loans) {
             if (loan.getOverdue()) {
                 l.add(loan);
