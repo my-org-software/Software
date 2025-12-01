@@ -35,18 +35,18 @@ public class UserService {
         return FXCollections.observableArrayList(repo.getBooks());
     }
 
-    public void checkAndUpdateOverdue(List<Loan> loans) {
+    public void checkAndUpdateOverdue(User user) {
         LocalDate now = LocalDate.now();
-        for (Loan loan : loans) {
-            if (now.isAfter(loan.getItem().dueDate)) {
+        for (Loan loan : getUserLoans(user)) {
+            if (now.isAfter(loan.getItem().getDueDate())) {
                 loan.setOverdue(true);
             }
         }
     }
 
-    public List<Loan> overDueLoans() {
+    public List<Loan> overDueLoans(User user) {
         List<Loan> l = new ArrayList<>();
-        List<Loan> loans = repo.getLoans();
+        List<Loan> loans = getUserLoans(user);
         for (Loan loan : loans) {
             if (loan.getOverdue()) {
                 l.add(loan);

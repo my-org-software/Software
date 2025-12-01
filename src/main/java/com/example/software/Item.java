@@ -20,6 +20,10 @@ public abstract class Item {
         this.title = title;
         this.status=Status.Not_borrowed;
     }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
     public String getIsbn() {
         return isbn;
     }
