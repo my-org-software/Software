@@ -7,7 +7,13 @@ public class Repository {
     private List<User> users = new ArrayList<>();
     private List<Book> books = new ArrayList<>();
     private List<Loan> loans = new ArrayList<>();
-
+    private List<Loan>loansOverDue = new ArrayList<>();
+    public void addLoanOverdue(Loan loan) {
+        loansOverDue.add(loan);
+    }
+    public List<Loan> getLoansOverDue() {
+        return loansOverDue;
+    }
     private List<Person> persons = new ArrayList<>();
     Librarian librarian;
     private Repository() {
