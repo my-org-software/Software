@@ -6,6 +6,7 @@ module com.example.software {
     requires java.desktop;
     requires javafx.graphics;
     requires javafx.base;
+    requires jakarta.mail;
 
     opens com.example.software to javafx.fxml;
     exports com.example.software;

@@ -9,8 +9,9 @@ public class Repository {
     private List<Loan> loans = new ArrayList<>();
 
     private List<Person> persons = new ArrayList<>();
+    Librarian librarian;
     private Repository() {
-
+        librarian = new Librarian();
     }
 
     public static Repository getInstance() {

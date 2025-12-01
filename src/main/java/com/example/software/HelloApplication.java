@@ -38,6 +38,8 @@ public class HelloApplication extends Application {
         repo.addLoan(l1);
         repo.addLoan(l2);
 
+
+
     }
     public static void main(String[] args) {
         launch();//qwe

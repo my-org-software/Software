@@ -11,6 +11,7 @@ abstract class Person {
     private String userName;
     private String password;
     private Type type;
+    private String email;
 
     public Person(String fullName, String userName, String password, Type type) {
         this.fullName = fullName;
@@ -34,4 +35,8 @@ abstract class Person {
     public Type getType() {
         return type;
     }
+    public String getEmail() {
+        return email;
+    }
+
 }

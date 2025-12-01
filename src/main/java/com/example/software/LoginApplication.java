@@ -36,7 +36,7 @@ public class LoginApplication  {
     private Admin LoggedAdmin = null;
     private User Loggeduser = null;
     @FXML
-    private void onClickLogin(MouseEvent event) {
+    void onClickLogin(MouseEvent event) {
         String username = userName.getText().trim();
         String password = passward.getText().trim();
         if (username.isEmpty() || password.isEmpty()) {
@@ -67,6 +67,9 @@ public class LoginApplication  {
                 //controller.setBookList((ArrayList<Book>) repo.getBooks()); we don't need it replace it in userService class
                 controller.setLibraryTableView();
                 controller.setLoans();
+                repo.librarian.addObserver(new EmailNotifier());
+                repo.librarian.checkOverdue(repo.getLoans());
+
             } else {
                 throw new IllegalStateException("Unknown user type: " + p.getType());
             }
