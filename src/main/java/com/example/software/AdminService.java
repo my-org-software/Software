@@ -3,9 +3,28 @@ package com.example.software;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Service class that handles administrative operations related to books and users.
+ * <p>
+ * Provides functionality to add, delete, update, and search books, as well as
+ * retrieve statistics such as the total number of users or borrowed books.
+ * </p>
+ */
 public class AdminService {
+    /**
+     * Reference to the main repository containing all users and items.
+     */
     private final Repository repo = Repository.getInstance();
 
+    /**
+     * Adds a new book to the repository.
+     *
+     * @param title  the title of the book
+     * @param author the author of the book
+     * @param isbn   the ISBN identifier of the book
+     * @return {@code true} if the book was successfully added; {@code false} if
+     *         any parameter is null/empty or a book with the same ISBN already exists
+     */
     public boolean addBook(String title, String author, String isbn) {
         if (title == null || author == null || isbn == null ||
                 title.isEmpty() || author.isEmpty() || isbn.isEmpty()) {
@@ -19,6 +38,12 @@ public class AdminService {
         return true;
     }
 
+    /**
+     * Deletes a book from the repository using its ISBN.
+     *
+     * @param isbn the ISBN of the book to delete
+     * @return {@code true} if the book was found and deleted; {@code false} otherwise
+     */
     public boolean deleteBook(String isbn) {
         Book book = repo.searchBook(isbn);
         if (book != null) {
@@ -28,17 +53,44 @@ public class AdminService {
         return false;
     }
 
+    /**
+     * Retrieves all books from the repository.
+     *
+     * @return a {@link List} of all {@link Book} objects
+     */
     public List<Book> getAllBooks() {
         return repo.getBooks();
     }
 
+    /**
+     * Returns the total number of users in the system.
+     *
+     * @return the number of users
+     */
     public int getUserCount() {
         return repo.getUsers().size();
     }
+
+    /**
+     * Returns the total number of books in the system.
+     *
+     * @return the number of books
+     */
     public int getBookCount() {
         return repo.getBooks().size();
     }
 
+    /**
+     * Updates the details of a given book.
+     *
+     * @param locatedBook the {@link Book} object to update
+     * @param newTitle    the new title for the book
+     * @param newAuthor   the new author for the book
+     * @param newIsbn     the new ISBN for the book
+     * @return {@code "SUCCESS"} if the book was updated,
+     *         {@code "NO_CHANGES"} if the new data matches the existing data,
+     *         {@code "NOT_FOUND"} if the book does not exist
+     */
     public String updateBook(Book locatedBook, String newTitle, String newAuthor, String newIsbn) {
         if (locatedBook == null) {
             return "NOT_FOUND";
@@ -59,6 +111,12 @@ public class AdminService {
         return "SUCCESS";
     }
 
+    /**
+     * Searches for a book in the repository by its ISBN.
+     *
+     * @param isbn the ISBN to search for
+     * @return the {@link Book} object if found; {@code null} if ISBN is null/empty or book is not found
+     */
     public Book findBookByIsbn(String isbn) {
         if (isbn == null || isbn.isEmpty()) {
             return null;
@@ -66,6 +124,11 @@ public class AdminService {
         return repo.searchBook(isbn);
     }
 
+    /**
+     * Retrieves all books that are currently borrowed.
+     *
+     * @return a {@link List} of borrowed {@link Book} objects
+     */
     public List<Book> getBorrowedBooks() {
         return repo.getBooks()
                 .stream()

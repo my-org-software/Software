@@ -2,24 +2,66 @@ package com.example.software;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Singleton class representing the repository of the library system.
+ * <p>
+ * Stores all data related to users, books, loans, overdue loans, and persons.
+ * Provides methods for adding, retrieving, and searching entities in the system.
+ * </p>
+ */
 public class Repository {
-    private static Repository instance; // 🔸 Singleton
+    /** Singleton instance of the repository. */
+    private static Repository instance;
+
+    /** List of registered users. */
     private List<User> users = new ArrayList<>();
+
+    /** List of all books in the library. */
     private List<Book> books = new ArrayList<>();
+
+    /** List of all loans in the system. */
     private List<Loan> loans = new ArrayList<>();
-    private List<Loan>loansOverDue = new ArrayList<>();
+
+    /** List of loans that are overdue. */
+    private List<Loan> loansOverDue = new ArrayList<>();
+
+    /**
+     * Adds a loan to the overdue loans list.
+     *
+     * @param loan the {@link Loan} to mark as overdue
+     */
     public void addLoanOverdue(Loan loan) {
         loansOverDue.add(loan);
     }
+
+    /**
+     * Returns the list of all overdue loans.
+     *
+     * @return list of overdue loans
+     */
     public List<Loan> getLoansOverDue() {
         return loansOverDue;
     }
+
+    /** List of all persons (users and admins) in the system. */
+
     private List<Person> persons = new ArrayList<>();
+
+    /** The librarian object responsible for checking overdue items and notifications. */
     Librarian librarian;
+
+    /**
+     * Private constructor to enforce Singleton pattern.
+     */
     private Repository() {
         librarian = new Librarian();
     }
 
+    /**
+     * Returns the singleton instance of the repository.
+     *
+     * @return the repository instance
+     */
     public static Repository getInstance() {
         if (instance == null) {
             instance = new Repository();
@@ -28,9 +70,27 @@ public class Repository {
     }
 
     // ---------------- Users ----------------
+    /**
+     * Adds a new user to the repository.
+     *
+     * @param user the {@link User} to add
+     */
     public void addUser(User user) { users.add(user); }
+
+    /**
+     * Returns the list of all users.
+     *
+     * @return list of users
+     */
     public List<User> getUsers() { return users; }
 
+    /**
+     * Checks if a person exists with the given username and password.
+     *
+     * @param userName the username
+     * @param password the password
+     * @return the {@link Person} if credentials match, {@code null} otherwise
+     */
     public Person checkPerson(String userName,String password) {
         for (Person person : persons) {
             if(person.getUserName().equals(userName)){
@@ -42,9 +102,27 @@ public class Repository {
         return null;
     }
     // ---------------- Books ----------------
+
+    /**
+     * Adds a new book to the repository.
+     *
+     * @param book the {@link Book} to add
+     */
     public void addBook(Book book) { books.add(book); }
+
+    /**
+     * Returns the list of all books.
+     *
+     * @return list of books
+     */
     public List<Book> getBooks() { return books; }
 
+    /**
+     * Searches for a book by its ISBN.
+     *
+     * @param isbn the ISBN of the book
+     * @return the {@link Book} if found, {@code null} otherwise
+     */
     public Book searchBook(String isbn) {
         for (Book book : books) {
             if(book.getIsbn().equals(isbn)){
@@ -54,10 +132,33 @@ public class Repository {
         return null;
     }
     //----------loans-----------
+    /**
+     * Adds a new loan to the repository.
+     *
+     * @param loan the {@link Loan} to add
+     */
     public void addLoan(Loan loan) { loans.add(loan); }
 
+    /**
+     * Returns the list of all loans.
+     *
+     * @return list of loans
+     */
     public List<Loan> getLoans() { return loans; }
-    //--------------persons-----------
+
+    // ---------------- Persons ----------------
+
+    /**
+     * Returns the list of all persons in the system.
+     *
+     * @return list of persons
+     */
     public List<Person> getPersons() { return persons; }
+
+    /**
+     * Adds a new person to the system.
+     *
+     * @param person the {@link Person} to add
+     */
     public void  addPerson(Person person) { persons.add(person); }
 }

@@ -8,10 +8,24 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Service class to handle user operations such as borrowing items, checking loans, and managing overdue items.
+ */
 public class UserService {
+    /** Singleton repository instance for accessing users, books, and loans. */
     private final Repository repo = Repository.getInstance();
+
+    /** Fine service for computing fines (currently unused, but available for future use). */
     private final FineService fineService = new FineService();
 
+
+    /**
+     * Allows a user to borrow an item if it is not already borrowed.
+     *
+     * @param user the user who wants to borrow the item
+     * @param item the item to be borrowed
+     * @return true if the borrow is successful; false if the item is already borrowed
+     */
     public boolean borrowItem(User user, Item item) {
         if (item.getStatus() == Status.Not_borrowed) {
             Loan loan = new Loan(user, item);
@@ -21,6 +35,12 @@ public class UserService {
         return false;
     }
 
+    /**
+     * Returns a list of loans belonging to a specific user.
+     *
+     * @param user the user to get loans for
+     * @return an ArrayList of loans for the given user
+     */
     public ArrayList<Loan> getUserLoans(User user) {
         ArrayList<Loan> loans = new ArrayList<>();
         for (Loan loan : repo.getLoans()) {
@@ -31,10 +51,21 @@ public class UserService {
         return loans;
     }
 
+    /**
+     * Returns a list of all library items (currently only books).
+     *
+     * @return ObservableList of items available in the library
+     */
     public ObservableList<Item> getLibraryItems() {
         return FXCollections.observableArrayList(repo.getBooks());
     }
 
+
+    /**
+     * Checks a user's loans and marks them as overdue if their due date has passed.
+     *
+     * @param user the user whose loans should be checked
+     */
     public void checkAndUpdateOverdue(User user) {
 
         LocalDate now = LocalDate.now();
@@ -45,6 +76,12 @@ public class UserService {
         }
     }
 
+    /**
+     * Returns a list of overdue loans for a specific user.
+     *
+     * @param user the user to get overdue loans for
+     * @return List of loans that are overdue
+     */
     public List<Loan> overDueLoans(User user) {
         List<Loan> l = new ArrayList<>();
         List<Loan> loans = getUserLoans(user);

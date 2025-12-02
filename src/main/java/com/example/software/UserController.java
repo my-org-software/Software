@@ -22,11 +22,25 @@ import java.util.List;
 
 import javafx.scene.control.*;
 
-
+/**
+ * Controller class for the user interface in the library system.
+ * <p>
+ * Handles interactions with the user, such as borrowing items, viewing loans and fines, and logging out.
+ * Connects UI components with the {@link UserService} for business logic.
+ * </p>
+ */
 public class UserController {
+
+    /** Service for user operations like borrowing items and checking loans. */
     private UserService userService = new UserService();
+
+    /** List of loans for the current user. */
     private ArrayList<Loan> loans = new ArrayList<>();
+
+    /** The currently logged-in user. */
     private User user;
+
+    // ---------------- FXML UI Components --------I am going to make him an offer he cant refuse---Don Corleone--------
     @FXML
     private TableView<Loan> loanTable;
     @FXML
@@ -83,6 +97,13 @@ public class UserController {
     @FXML
     private TableColumn<Loan, String> fine;
 
+
+    /**
+     * Initializes the controller after FXML loading.
+     * <p>
+     * Sets up table columns, handles double-click on items for borrowing, and connects with the {@link UserService}.
+     * </p>
+     */
     public void initialize() {
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
@@ -132,11 +153,20 @@ public class UserController {
         });
     }
 
+    /**
+     * Populates the library table with all available items.
+     */
     public void setLibraryTableView() {
         ObservableList<Item> observableBooks = FXCollections.observableArrayList(userService.getLibraryItems());
         tableViewItem.setItems(observableBooks);
     }
 
+    /**
+     * Logs out the current user and loads the login page.
+     *
+     * @param event the mouse event
+     * @throws IOException if the login page cannot be loaded
+     */
     @FXML
     public void logOut(MouseEvent event) throws IOException {
         setCurrentUser(null);
@@ -157,6 +187,11 @@ public class UserController {
         }
     }
 
+    /**
+     * Sets the currently logged-in user.
+     *
+     * @param user the {@link User} to set as current
+     */
     public void setCurrentUser(User user) {
         this.user = user;
         if (user != null) {
@@ -164,6 +199,9 @@ public class UserController {
         }
     }
 
+    /**
+     * Shows the items table and hides loans and fines tables.
+     */
     @FXML
     public void setVisibaleTableViewItemPane(ActionEvent event) throws IOException {
         tableViewItem.setVisible(true);
@@ -171,6 +209,9 @@ public class UserController {
         tableFines.setVisible(false);
     }
 
+    /**
+     * Shows the loans table and hides items and fines tables.
+     */
     @FXML
     public void setVisibaleTableViewLoanPane(ActionEvent event) throws IOException {
         tableViewItem.setVisible(false);
@@ -179,6 +220,9 @@ public class UserController {
         setTableLoans();
     }
 
+    /**
+     * Shows the fines table and hides items and loans tables.
+     */
     @FXML
     public void setVisibaleTableViewFinesPane(ActionEvent event) throws IOException {
         setTableFines();
@@ -187,16 +231,28 @@ public class UserController {
         tableFines.setVisible(true);
     }
 
+    /**
+     * Updates the user's loans list from the service.
+     */
     public void setLoans() {
         this.loans = userService.getUserLoans(this.user);
     }
 
+    /**
+     * Populates and refreshes the loans table.
+     */
     public void setTableLoans() {
         ObservableList<Loan> observableLoans = FXCollections.observableArrayList(loans);
         tableLoans.setItems(observableLoans);
         tableLoans.refresh();
     }
 
+    /**
+     * Populates and refreshes the fines table.
+     * <p>
+     * Checks for overdue loans and updates the fines accordingly.
+     * </p>
+     */
     public void setTableFines() {
         userService.checkAndUpdateOverdue(this.user);
         List<Loan> l1 = userService.overDueLoans(this.user);

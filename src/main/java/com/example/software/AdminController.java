@@ -22,108 +22,257 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 public class AdminController {
-    private Repository repo = Repository.getInstance();// df;lsdfk;sdlfk;lsdfk;sdlf
+    /**
+     * Reference to the main repository (singleton pattern) that stores users, items, and system data.
+     */
+    private Repository repo = Repository.getInstance();
 
+    /**
+     * Service layer used for handling admin-related operations.
+     */
     private AdminService adminService = new AdminService();
+
+    /**
+     * The currently logged-in admin user.
+     */
     private Admin admin;
+
+// ---------------------- FXML UI ELEMENTS ----------------------
+
+    /**
+     * Main dashboard pane for admin interface.
+     */
     @FXML
     private Pane dashboardPane;
+
+    /**
+     * Pane containing the form for adding a new item (Book or CD).
+     */
     @FXML
     private Pane formAddItem;
+
+    /**
+     * Label showing the total number of users in the system.
+     */
     @FXML
     private Label numOfUserLabel;
+
+    /**
+     * Label showing the total number of books in the library.
+     */
     @FXML
     private Label labelTotaleBook;
 
+    /**
+     * Label showing the total number of CDs in the library.
+     */
     @FXML
     private Label labelTotaleCD;
 
+    /**
+     * Text field for entering or displaying the CD artist (edit/update section).
+     */
     @FXML
     private TextField eduArtistCd;
 
+    /**
+     * Text field for entering or displaying the book author (edit/update section).
+     */
     @FXML
     private TextField eduAuthorBook;
 
+    /**
+     * Text field for entering or displaying the CD author (edit/update section).
+     */
     @FXML
     private TextField eduAuthorCD;
 
+    /**
+     * Text field for entering or displaying the book ISBN (edit/update section).
+     */
     @FXML
     private TextField eduIsbnBook;
 
+    /**
+     * Text field for entering or displaying the CD ISBN (edit/update section).
+     */
     @FXML
     private TextField eduIsbnCD;
 
+    /**
+     * Text field for entering or displaying the book title (edit/update section).
+     */
     @FXML
     private TextField eduTitleBook;
 
+    /**
+     * Text field for entering or displaying the CD title (edit/update section).
+     */
     @FXML
     private TextField eduTitleCD;
 
+    /**
+     * Label used to show validation message when ISBN is empty.
+     */
     @FXML
     private Label emptyIsbn;
+
     @FXML
     private TextField artist;
 
     @FXML
     private TextField author;
 
-
+    /**
+     * Text field for entering ISBN when adding a new book or CD.
+     */
     @FXML
     private TextField isbn;
 
+    /**
+     * Additional ISBN input field used for edit/update operations.
+     */
     @FXML
     private TextField isbn1;
 
+    /**
+     * Label displaying the admin's name.
+     */
     @FXML
     private Label labelName;
 
-
+    /**
+     * Pane containing book-related UI elements.
+     */
     @FXML
     private Pane paneBook;
 
+    /**
+     * Pane containing CD-related UI elements.
+     */
     @FXML
     private Pane paneCd;
 
+    /**
+     * Pane used for editing items (books or CDs).
+     */
     @FXML
     private Pane editItemPane;
 
+    /**
+     * Text field for entering the title of an item.
+     */
     @FXML
     private TextField title;
 
-
+    /**
+     * Search bar used to search books or CDs in the table.
+     */
     @FXML
     private TextField searchTextField;
 
+    /**
+     * Label used to display information or status messages after adding an item.
+     */
     @FXML
     private Label InfoTxt_Add;
+
+    /**
+     * Pane containing UI components related to updating book information.
+     */
     @FXML
     private Pane udePaneBook;
 
+    /**
+     * Pane containing UI components related to updating CD information.
+     */
     @FXML
     private Pane udePaneCD;
 
+    /**
+     * Pane containing update/delete buttons for managing items.
+     */
     @FXML
     private Pane uedBtnsPane;
+
+// ---------------------- TABLE COLUMNS ----------------------
+
+    /**
+     * Table column displaying the item category (Book or CD).
+     */
     @FXML
     private TableColumn<Item, Category> TypeCol;
+
+    /**
+     * Table column displaying the ISBN of items.
+     */
     @FXML
     private TableColumn<Item, String> ISBCol;
+
+    /**
+     * Table column displaying the title of items.
+     */
     @FXML
     private TableColumn<Item, String> TitleCol;
+
+    /**
+     * Table column displaying the author of books.
+     */
     @FXML
     private TableColumn<Item, String> AuthorCol;
+
+    /**
+     * Table column displaying the availability status of each item.
+     */
     @FXML
     private TableColumn<Item, Status> StatusCol;
+
+    /**
+     * Table column displaying the artist name for CDs.
+     */
     @FXML
     private TableColumn<Item, String> ArtistCol;
+
+    /**
+     * Table column displaying the due date for borrowed items.
+     */
     @FXML
     private TableColumn<Item, LocalDate> DueDateCol;
+
+    /**
+     * Table view displaying all items (books and CDs).
+     */
     @FXML
     private TableView<Item> tableViewBooks;
 
-
+    /**
+     * Holds the currently selected book when performing search or edit operations.
+     */
     private Book LocatedBook = null;
 
+
+    /**
+     * Initializes the admin dashboard table by configuring all table columns.
+     * <p>
+     * This method sets up the cell value factories for each column in the table view.
+     * It handles both {@link Book} and {@link CD} objects, ensuring that the correct
+     * values (author, artist, due date, etc.) are displayed depending on the item type.
+     * </p>
+     *
+     * <ul>
+     *   <li><strong>TypeCol</strong> – Displays the item category (Book or CD).</li>
+     *   <li><strong>ISBCol</strong> – Displays the ISBN number.</li>
+     *   <li><strong>TitleCol</strong> – Displays the title of the item.</li>
+     *   <li><strong>AuthorCol</strong> – Displays the author (books only).</li>
+     *   <li><strong>StatusCol</strong> – Displays the borrow status (available/borrowed).</li>
+     *   <li><strong>ArtistCol</strong> – Displays the artist (CDs only).</li>
+     *   <li><strong>DueDateCol</strong> – Displays due date only if the item is borrowed.</li>
+     * </ul>
+     *
+     * <p>
+     * This method is automatically invoked by JavaFX after the FXML components are loaded.
+     * </p>
+     */
     public void initialize() {  //set columns of the table view in amin page --> dashboard
         TypeCol.setCellValueFactory(new PropertyValueFactory<>("category"));
         ISBCol.setCellValueFactory(new PropertyValueFactory<>("isbn"));
@@ -157,6 +306,15 @@ public class AdminController {
 
     }
 
+    /**
+     * Sets the currently logged-in admin user and updates the UI accordingly.
+     * <p>
+     * When an admin is provided, the method updates the welcome label
+     * to display the admin's full name. If {@code admin} is null, the label is left unchanged.
+     * </p>
+     *
+     * @param admin the {@link Admin} object representing the active logged-in user
+     */
     public void setCurrentAdmin(Admin admin) {
         this.admin = admin;
         if (admin != null) {
@@ -164,12 +322,39 @@ public class AdminController {
         }
     }
 
+    /**
+     * Loads all books from the admin service and displays them in the table view.
+     * <p>
+     * The method retrieves the list of books from {@link AdminService},
+     * wraps them in an {@link ObservableList}, and assigns the data to the
+     * {@code tableViewBooks} component. This ensures the table is updated
+     * whenever books are added, removed, or modified.
+     * </p>
+     */
     public void SetTableViewBooks() {
         ObservableList<Item> observableBooks = FXCollections.observableArrayList(adminService.getAllBooks());
         System.out.println("Book List -> " + adminService.getAllBooks().size() + "\n");
         tableViewBooks.setItems(observableBooks);
     }
 
+    /**
+     * Logs out the current admin and redirects the user back to the login page.
+     * <p>
+     * This method performs the following actions:
+     * </p>
+     * <ul>
+     *   <li>Clears the current admin session by calling {@link #setCurrentAdmin(Admin)} with {@code null}.</li>
+     *   <li>Loads the login FXML page and applies required CSS stylesheets.</li>
+     *   <li>Replaces the current window scene with the login screen.</li>
+     * </ul>
+     *
+     * <p>
+     * If an error occurs while loading the FXML file, it is caught and printed to the console.
+     * </p>
+     *
+     * @param event the mouse event triggered by clicking the logout button
+     * @throws IOException if the login FXML file cannot be loaded
+     */
     public void logOut(MouseEvent event) throws IOException {
         setCurrentAdmin(null);
         try {
@@ -189,6 +374,21 @@ public class AdminController {
         }
     }
 
+    /**
+     * Displays the form used for adding a new item (Book or CD) and hides other UI sections.
+     * <p>
+     * This method performs the following actions:
+     * </p>
+     * <ul>
+     *   <li>Shows the item-addition form pane.</li>
+     *   <li>Hides the item-editing pane and the main dashboard pane.</li>
+     *   <li>Clears any previous status messages related to adding items.</li>
+     *   <li>Resets input fields such as title, ISBN, and author.</li>
+     * </ul>
+     *
+     * @param event the mouse event triggered when the user selects the “Add Item” option
+     * @throws IOException reserved for future use if FXML loading is added later
+     */
     @FXML
     public void displayFormAddItem(MouseEvent event) throws IOException {
         formAddItem.setVisible(true);
@@ -233,23 +433,61 @@ public class AdminController {
         }
     }
 
+    /**
+     * Displays the book input section and hides the CD input section.
+     * <p>
+     * Triggered when the user selects the “Book” option while adding an item.
+     * </p>
+     *
+     * @param event the mouse event that triggers this action
+     * @throws IOException reserved for future use (no file loading currently performed)
+     */
     @FXML
     public void bookBtnClick(MouseEvent event) throws IOException {
         paneBook.setVisible(true);
         paneCd.setVisible(false);
     }
 
+    /**
+     * Displays the CD input section and hides the book input section.
+     * <p>
+     * Triggered when the user selects the “CD” option while adding an item.
+     * </p>
+     *
+     * @param event the mouse event that triggers this action
+     * @throws IOException reserved for future use
+     */
     @FXML
     public void cdBtnClick(MouseEvent event) throws IOException {
         paneCd.setVisible(true);
         paneBook.setVisible(false);
     }
 
+    /**
+     * Prepares the UI for editing an existing item by resetting the edit pane
+     * to its default state.
+     *
+     * @param event the mouse event that triggers the edit action
+     * @throws IOException reserved for future use
+     */
     @FXML
     public void editItem(MouseEvent event) throws IOException {
         setEditPaneDefult();
     }
 
+
+    /**
+     * Resets the edit item pane to its default state and hides other UI sections.
+     * <p>
+     * This method performs the following actions:
+     * </p>
+     * <ul>
+     *   <li>Shows the edit pane and hides the dashboard and add-item form.</li>
+     *   <li>Clears validation messages and input fields used for searching.</li>
+     *   <li>Hides book-specific and CD-specific editing sub-panes.</li>
+     *   <li>Hides update/delete button pane until an item is selected.</li>
+     * </ul>
+     */
     public void setEditPaneDefult() {
         editItemPane.setVisible(true);
         formAddItem.setVisible(false);
@@ -262,6 +500,28 @@ public class AdminController {
     }
 
 
+    /**
+     * Handles the selection or search of a book by its ISBN.
+     * <p>
+     * This method performs the following actions:
+     * </p>
+     * <ul>
+     *   <li>Hides any currently displayed edit panes.</li>
+     *   <li>Validates that the ISBN input field is not empty; if empty, displays an error message.</li>
+     *   <li>Searches for a book using the {@link AdminService}.</li>
+     *   <li>If the book is found, displays its information in the edit pane and shows update/delete buttons.</li>
+     *   <li>If the book is not found, displays a message indicating it is unavailable.</li>
+     * </ul>
+     *
+     * <p>
+     * This method also sets the appropriate text color for messages:
+     * red for errors and green for success.
+     * </p>
+     *
+     * @param event the action event triggered when the user searches for a book
+     * @throws IOException if there is an error handling the FXML or input operations
+     * @throws RuntimeException wraps any unexpected exceptions encountered during search
+     */
     @FXML
     private void onItemBookSelected(ActionEvent event) throws IOException {
         try {
@@ -319,6 +579,24 @@ public class AdminController {
         }
     }
 
+
+    /**
+     * Deletes the currently selected book from the system.
+     * <p>
+     * This method performs the following steps:
+     * </p>
+     * <ul>
+     *   <li>Checks if a book is currently selected (LocatedBook).</li>
+     *   <li>If a book is selected, displays a confirmation dialog to the user.</li>
+     *   <li>If the user confirms, calls {@link AdminService#deleteBook(String)} to remove the book.</li>
+     *   <li>Updates the displayed book count using {@link #setLabelNumBookCd(int)}.</li>
+     *   <li>If no book is selected, shows an error message indicating "Book Not Found".</li>
+     *   <li>Resets the edit pane to its default state after the operation.</li>
+     * </ul>
+     *
+     * @param event the mouse event triggered when the user clicks the delete button
+     * @throws IOException reserved for future use in case of FXML or file operations
+     */
     @FXML
     public void deleteBookBtnClick(MouseEvent event) throws IOException {
         try {
@@ -348,6 +626,34 @@ public class AdminController {
             e.printStackTrace();
         }
     }
+
+    /**
+     * Updates the information of the currently selected book.
+     * <p>
+     * This method performs the following steps:
+     * </p>
+     * <ul>
+     *   <li>Retrieves the new book information (title, author, ISBN) from the edit text fields.</li>
+     *   <li>Displays a confirmation dialog showing the old and new book details.</li>
+     *   <li>If the user confirms, calls {@link AdminService#updateBook(Book, String, String, String)} to update the book.</li>
+     *   <li>Displays appropriate feedback alerts:
+     *       <ul>
+     *           <li>Success if the book was updated.</li>
+     *           <li>No changes if the user did not modify any fields.</li>
+     *           <li>Book not found if the selected book does not exist.</li>
+     *       </ul>
+     *   </li>
+     *   <li>If the user cancels, displays an information alert indicating that the book was not updated.</li>
+     *   <li>Resets the edit pane to its default state after the operation.</li>
+     * </ul>
+     *
+     * <p>
+     * This method also handles error messages by updating {@link #emptyIsbn} with red text if the book is not found.
+     * </p>
+     *
+     * @param event the mouse event triggered when the user clicks the update button
+     * @throws IOException reserved for future use in case of FXML or file operations
+     */
     @FXML
     public void updateBookBtnClick(MouseEvent event) throws IOException {
         try {
@@ -412,20 +718,56 @@ public class AdminController {
             e.printStackTrace();
         }
     }
+
+    /**
+     * Hides all edit/update panes in the admin interface.
+     * <p>
+     * Specifically hides:
+     * <ul>
+     *   <li>CD edit pane ({@link #udePaneCD})</li>
+     *   <li>Update/Delete button pane ({@link #uedBtnsPane})</li>
+     *   <li>Book edit pane ({@link #udePaneBook})</li>
+     * </ul>
+     * </p>
+     * <p>
+     * This method is used internally to reset the UI before displaying new content.
+     * </p>
+     */
     private void hidePane() {
         udePaneCD.setVisible(false);
         uedBtnsPane.setVisible(false);
         udePaneBook.setVisible(false);
     }
+
+    /**
+     * Updates the label showing the total number of books in the library.
+     *
+     * @param size the total number of books
+     */
     @FXML
     public void setLabelNumBookCd(int size) {
         labelTotaleBook.setText(size + "");
     }
 
+    /**
+     * Updates the label showing the total number of users in the system.
+     *
+     * @param size the total number of users
+     */
     @FXML
     public void setLabelNumOfUser(int size) {
         numOfUserLabel.setText(size + "");
     }
+
+    /**
+     * Displays the dashboard pane and hides other UI sections.
+     * <p>
+     * This method also refreshes the book table view by calling {@link #SetTableViewBooks()}.
+     * </p>
+     *
+     * @param event the mouse event triggered when the user selects the dashboard
+     * @throws IOException reserved for future use if FXML or resource loading fails
+     */
     @FXML
     public void setDashboardPane(MouseEvent event) throws IOException {
         dashboardPane.setVisible(true);
@@ -434,6 +776,17 @@ public class AdminController {
         editItemPane.setVisible(false);
     }
 
+
+    /**
+     * Displays all currently borrowed books in the table view.
+     * <p>
+     * Retrieves the list of borrowed books from {@link AdminService},
+     * wraps them in an {@link ObservableList}, and sets it to {@link #tableViewBooks}.
+     * </p>
+     *
+     * @param event the mouse event triggered when the user requests to view borrowed items
+     * @throws IOException reserved for future use in case of FXML or file operations
+     */
     @FXML
     public void displayItemBorrowed(MouseEvent event) throws IOException {
         ObservableList<Item> observableItem =

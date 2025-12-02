@@ -4,11 +4,36 @@ import jakarta.mail.*;
 import jakarta.mail.internet.*;
 import java.util.Properties;
 
+/**
+ * Utility class for sending email notifications using SMTP.
+ * <p>
+ * This class is designed to send plain text emails via a Gmail account.
+ * The sender email and app password should be configured appropriately.
+ * </p>
+ */
 public class EmailSender {
 
+    /**
+     * The email address used as the sender.
+     */
     private final String senderEmail = "YOUR_EMAIL@gmail.com";
+
+    /**
+     * The application password for the sender email.
+     */
     private final String appPassword = "YOUR_APP_PASSWORD";
 
+    /**
+     * Sends an email to a specified recipient.
+     * <p>
+     * Configures SMTP properties for Gmail, authenticates using the sender's email and
+     * application password, and sends a plain text email.
+     * </p>
+     *
+     * @param to      the recipient's email address
+     * @param subject the subject of the email
+     * @param body    the plain text body of the email
+     */
     public void sendEmail(String to, String subject, String body) {
 
         Properties props = new Properties();
