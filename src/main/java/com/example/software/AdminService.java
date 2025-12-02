@@ -23,7 +23,7 @@ public class AdminService {
      * @param author the author of the book
      * @param isbn   the ISBN identifier of the book
      * @return {@code true} if the book was successfully added; {@code false} if
-     *         any parameter is null/empty or a book with the same ISBN already exists
+     * any parameter is null/empty or a book with the same ISBN already exists
      */
     public boolean addBook(String title, String author, String isbn) {
         if (title == null || author == null || isbn == null ||
@@ -42,7 +42,7 @@ public class AdminService {
         if (title == null || artist == null || isbn == null) {
             return false;
         }
-        if(repo.searchCD(isbn)!=null){
+        if (repo.searchCD(isbn) != null) {
             return false;
         }
         CD cd = new CD(title, artist, isbn);
@@ -60,7 +60,16 @@ public class AdminService {
     public boolean deleteBook(String isbn) {
         Book book = repo.searchBook(isbn);
         if (book != null) {
-            repo.getBooks().remove(book);
+            repo.removeBook(book);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean deleteCD(String isbn) {
+        CD cd = repo.searchCD(isbn);
+        if (cd != null) {
+            repo.removeCD(cd);
             return true;
         }
         return false;
@@ -101,14 +110,13 @@ public class AdminService {
      * @param newAuthor   the new author for the book
      * @param newIsbn     the new ISBN for the book
      * @return {@code "SUCCESS"} if the book was updated,
-     *         {@code "NO_CHANGES"} if the new data matches the existing data,
-     *         {@code "NOT_FOUND"} if the book does not exist
+     * {@code "NO_CHANGES"} if the new data matches the existing data,
+     * {@code "NOT_FOUND"} if the book does not exist
      */
     public String updateBook(Book locatedBook, String newTitle, String newAuthor, String newIsbn) {
         if (locatedBook == null) {
             return "NOT_FOUND";
         }
-
         boolean sameData =
                 locatedBook.getTitle().equals(newTitle) &&
                         locatedBook.getAuthor().equals(newAuthor) &&
@@ -122,6 +130,26 @@ public class AdminService {
         locatedBook.setAuthor(newAuthor);
         locatedBook.setIsbn(newIsbn);
         return "SUCCESS";
+    }
+
+    public String updateCD(CD locatedCD, String newTitle, String newArtist, String newIsbn) {
+        if (locatedCD == null) {
+            return "NOT_FOUND";
+        }
+        boolean sameData =
+                locatedCD.getTitle()
+                        .equals(newTitle) && locatedCD
+                        .getArtist().equals(newArtist) && locatedCD.
+                        getIsbn().equals(newIsbn);
+        if (sameData) {
+            return "NO_CHANGES";
+        }
+
+        locatedCD.setTitle(newTitle);
+        locatedCD.setArtist(newArtist);
+        locatedCD.setIsbn(newIsbn);
+        return "SUCCESS";
+
     }
 
     /**
@@ -165,7 +193,7 @@ public class AdminService {
     }
 
     public String getNumberOfBorrowedItems() {
-        return getBorrowedItems().size()+"";
+        return getBorrowedItems().size() + "";
     }
 
 }

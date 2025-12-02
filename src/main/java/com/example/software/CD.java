@@ -23,4 +23,7 @@ public class CD extends Item {
     public String getArtist(){
         return artist;
     }
+    public void setArtist(String artist){
+        this.artist = artist;
+    }
 }

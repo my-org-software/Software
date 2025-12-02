@@ -140,7 +140,13 @@ public class Repository {
         return items;
     }
 
+    public boolean removeBook(Book book) {
+        return items.remove(book);
+    }
 
+    public boolean removeCD(CD cd) {
+        return items.remove(cd);
+    }
     /**
      * Searches for a book by its ISBN.
      *

@@ -91,7 +91,7 @@ public class LoginApplication  {
                 AdminController controller = loader.getController();
                 controller.setCurrentAdmin((Admin) p);
                 controller.SetTableViewBooks();
-                controller.setLabelNumBookCd(repo.getBooks().size());// + CD Rememper thats
+                //controller.setLabelNumBookCd(repo.getBooks().size());// + CD Rememper thats
                 //controller.setLabelNumOfUser((int) repo.getUsers().size());
             } else if (p.getType() == Type.user) {
                 loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
