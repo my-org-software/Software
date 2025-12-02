@@ -169,7 +169,7 @@ public class UserController {
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
                         alert.setTitle("Already Borrowed");
                         alert.setHeaderText(null);
-                        alert.setContentText("This book is already borrowed!");
+                        alert.setContentText("This Item is already borrowed!");
                         alert.showAndWait();
                     }
                 }

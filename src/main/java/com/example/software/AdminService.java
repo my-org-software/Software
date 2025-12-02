@@ -150,4 +150,15 @@ public class AdminService {
     }
 
 
+    public List<Item> getBorrowedItems() {
+        return repo.getItems()
+                .stream()
+                .filter(Item::isBorrowed)
+                .collect(Collectors.toList());
+    }
+
+    public String getNumberOfBorrowedItems() {
+        return getBorrowedItems().size()+"";
+    }
+
 }

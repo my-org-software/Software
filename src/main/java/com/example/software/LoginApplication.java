@@ -92,7 +92,7 @@ public class LoginApplication  {
                 controller.setCurrentAdmin((Admin) p);
                 controller.SetTableViewBooks();
                 controller.setLabelNumBookCd(repo.getBooks().size());// + CD Rememper thats
-                controller.setLabelNumOfUser((int) repo.getUsers().size());
+                //controller.setLabelNumOfUser((int) repo.getUsers().size());
             } else if (p.getType() == Type.user) {
                 loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
                 root = loader.load();

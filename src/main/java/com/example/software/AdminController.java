@@ -250,7 +250,8 @@ public class AdminController {
      * Holds the currently selected book when performing search or edit operations.
      */
     private Book LocatedBook = null;
-
+    @FXML
+    private Label labelNumOfBorrowItem;
 
     /**
      * Initializes the admin dashboard table by configuring all table columns.
@@ -275,6 +276,14 @@ public class AdminController {
      * </p>
      */
     public void initialize() {  //set columns of the table view in amin page --> dashboard
+        numOfUserLabel.setText(Integer.toString((int) repo.getPersons().stream()
+                .filter(p -> p instanceof User)
+                .count()));
+        labelTotaleBook.setText("Books :"+adminService.getAllItems().stream()
+                .filter(item -> item instanceof Book)
+                .count());
+        labelTotaleCD.setText("CD :"+adminService.getAllItems().stream().filter(item -> item instanceof CD).count());
+        labelNumOfBorrowItem.setText(adminService.getNumberOfBorrowedItems());
         TypeCol.setCellValueFactory(new PropertyValueFactory<>("category"));
         ISBCol.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         TitleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
@@ -428,6 +437,7 @@ public class AdminController {
             this.title.clear();
             this.author.clear();
             this.isbn.clear();
+            setNumberOfItems();
         } else {
             InfoTxt_Add.setTextFill(Color.RED);
             InfoTxt_Add.setText("Invalid data or ISBN exists");
@@ -451,6 +461,7 @@ public class AdminController {
             this.titleCd.clear();
             this.isbnCD.clear();
             this.artist.clear();
+            setNumberOfItems();
         }
         else {
             InfoTxt_Add.setTextFill(Color.RED);
@@ -816,7 +827,7 @@ public class AdminController {
     @FXML
     public void displayItemBorrowed(MouseEvent event) throws IOException {
         ObservableList<Item> observableItem =
-                FXCollections.observableArrayList(adminService.getBorrowedBooks());
+                FXCollections.observableArrayList(adminService.getBorrowedItems());
         tableViewBooks.setItems(observableItem);//**
     }
 
@@ -827,6 +838,14 @@ public class AdminController {
             System.out.println(item.toString());
         }
 
+    }
+
+    public void setNumberOfItems(){
+        labelTotaleBook.setText("Books :"+adminService.getAllItems().stream()
+                .filter(item -> item instanceof Book)
+                .count());
+        labelTotaleCD.setText("CDs :"+adminService.getAllItems().stream().filter(item -> item instanceof CD).count());
+        labelNumOfBorrowItem.setText(adminService.getNumberOfBorrowedItems());
     }
 
 }
