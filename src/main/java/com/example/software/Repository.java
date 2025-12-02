@@ -1,6 +1,7 @@
 package com.example.software;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Singleton class representing the repository of the library system.
@@ -18,7 +19,7 @@ public class Repository {
 
     /** List of all books in the library. */
     private List<Book> books = new ArrayList<>();
-
+    private List <Item> items = new ArrayList<>();
     /** List of all loans in the system. */
     private List<Loan> loans = new ArrayList<>();
 
@@ -108,14 +109,22 @@ public class Repository {
      *
      * @param book the {@link Book} to add
      */
-    public void addBook(Book book) { books.add(book); }
+    public void addBook(Book book) {
+        books.add(book);
+        items.add(book);
+    }
 
     /**
      * Returns the list of all books.
      *
      * @return list of books
      */
-    public List<Book> getBooks() { return books; }
+    public List<Book> getBooks() {
+        return items.stream()
+                .filter(item -> item instanceof Book)
+                .map(item -> (Book) item)
+                .collect(Collectors.toList());
+    }
 
     /**
      * Searches for a book by its ISBN.
@@ -124,7 +133,8 @@ public class Repository {
      * @return the {@link Book} if found, {@code null} otherwise
      */
     public Book searchBook(String isbn) {
-        for (Book book : books) {
+        List<Book> b=getBooks();
+        for (Book book : b) {
             if(book.getIsbn().equals(isbn)){
                 return book;
             }
