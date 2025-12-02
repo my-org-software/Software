@@ -57,7 +57,7 @@ public class UserService {
      * @return ObservableList of items available in the library
      */
     public ObservableList<Item> getLibraryItems() {
-        return FXCollections.observableArrayList(repo.getBooks());
+        return FXCollections.observableArrayList(repo.getItems());
     }
 
 
