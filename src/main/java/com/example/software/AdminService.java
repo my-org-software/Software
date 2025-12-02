@@ -38,6 +38,19 @@ public class AdminService {
         return true;
     }
 
+    public boolean addCD(String title, String artist, String isbn) {
+        if (title == null || artist == null || isbn == null) {
+            return false;
+        }
+        if(repo.searchCD(isbn)!=null){
+            return false;
+        }
+        CD cd = new CD(title, artist, isbn);
+        repo.addCD(cd);
+        return true;
+
+    }
+
     /**
      * Deletes a book from the repository using its ISBN.
      *

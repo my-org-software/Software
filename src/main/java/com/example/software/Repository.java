@@ -110,8 +110,11 @@ public class Repository {
      * @param book the {@link Book} to add
      */
     public void addBook(Book book) {
-        books.add(book);
         items.add(book);
+    }
+
+    public void addCD(CD cd) {
+        items.add(cd);
     }
 
     /**
@@ -126,6 +129,18 @@ public class Repository {
                 .collect(Collectors.toList());
     }
 
+    public List<CD> getCDs() {
+        return items.stream()
+                .filter(item -> item instanceof CD)
+                .map(item -> (CD) item)
+                .collect(Collectors.toList());
+    }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
+
     /**
      * Searches for a book by its ISBN.
      *
@@ -137,6 +152,16 @@ public class Repository {
         for (Book book : b) {
             if(book.getIsbn().equals(isbn)){
                 return book;
+            }
+        }
+        return null;
+    }
+
+    public CD searchCD(String isbn) {
+        List<CD>c=getCDs();
+        for (CD cd : c) {
+            if(cd.getIsbn().equals(isbn)){
+                return cd;
             }
         }
         return null;

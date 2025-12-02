@@ -4,6 +4,7 @@ public class CD extends Item {
     public CD(String title, String artist,String isbn) {
         super(title, isbn);
         this.artist = artist;
+        category=Category.CD;
     }
     @Override
     public int getBorrowDuration() {

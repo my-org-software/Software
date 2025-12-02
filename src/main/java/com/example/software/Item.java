@@ -192,5 +192,11 @@ public abstract class Item {
      */
     public abstract int getDueDays();
 
-
+    @Override
+    public String toString() {
+        return "Item{" +
+                "title='" + getTitle() + '\'' +
+                ", Category='" +  category+ '\'' +
+                '}';
+    }
 }

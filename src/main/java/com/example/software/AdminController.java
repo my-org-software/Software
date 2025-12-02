@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 public class AdminController {
@@ -432,6 +433,31 @@ public class AdminController {
             InfoTxt_Add.setText("Invalid data or ISBN exists");
         }
     }
+    @FXML
+    private TextField titleCd;
+    @FXML
+    private TextField isbnCD;
+
+
+    public void addCD(MouseEvent event) throws IOException {
+        String title = this.titleCd.getText();
+        String isbnCD= this.isbnCD.getText();
+        String artist = this.artist.getText();
+
+        boolean success = adminService.addCD(title, isbnCD, artist);
+        if(success) {
+            InfoTxt_Add.setTextFill(Color.GREEN);
+            InfoTxt_Add.setText("CD Added");
+            this.titleCd.clear();
+            this.isbnCD.clear();
+            this.artist.clear();
+        }
+        else {
+            InfoTxt_Add.setTextFill(Color.RED);
+            InfoTxt_Add.setText("Invalid data or ISBN exists");
+        }
+
+    }
 
     /**
      * Displays the book input section and hides the CD input section.
@@ -792,6 +818,15 @@ public class AdminController {
         ObservableList<Item> observableItem =
                 FXCollections.observableArrayList(adminService.getBorrowedBooks());
         tableViewBooks.setItems(observableItem);//**
+    }
+
+    @FXML
+    public void printItem(){
+        List<Item>items=repo.getItems();
+        for (Item item:items){
+            System.out.println(item.toString());
+        }
+
     }
 
 }
