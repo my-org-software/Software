@@ -1,12 +1,11 @@
 package com.example.software;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.time.LocalDate;
+
 
 public class HelloApplication extends Application {
     @Override
@@ -27,6 +26,7 @@ public class HelloApplication extends Application {
         Loan l = new Loan(user, b);
         Loan l1 = new Loan(user, b1);
         Loan l2 = new Loan(user, b2);
+
         l.getItem().setDueDate(LocalDate.now().minusDays(3));
         l1.getItem().setDueDate(LocalDate.now().minusDays(3));
         Repository repo = Repository.getInstance();
@@ -44,6 +44,6 @@ public class HelloApplication extends Application {
     }
 
     public static void main(String[] args) {
-        launch();//qwe
+        launch();
     }
 }
