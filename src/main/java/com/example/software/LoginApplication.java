@@ -19,22 +19,56 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Controller class for handling the login functionality of the library application.
+ * <p>
+ * Handles login for both admins and regular users, validates credentials,
+ * and loads the appropriate user interface pages.
+ * </p>
+ */
 public class LoginApplication  {
+    /** Singleton repository instance for accessing library data. */
     private Repository repo = Repository.getInstance();
+
+    /** Password input field from the login UI. */
     @FXML
     private PasswordField passward;
+
+    /** Username input field from the login UI. */
     @FXML
     private TextField userName;
+
+    /** Label to display error messages on the login UI. */
     @FXML
     private Label errorLabel;
 
+    /** List of all persons in the system. */
+    private List<Person> PersonList = new ArrayList<>();
 
-    private List<Person> PersonList = new ArrayList<Person>();
-    public static List<Book> bookList = new  ArrayList<Book>();
-    public List<Loan> loans=new ArrayList<>();
-    public ObservableList<Loan> observableLoans= FXCollections.observableArrayList();
+    /** Static list of all books in the library. */
+    public static List<Book> bookList = new ArrayList<>();
+
+    /** List of all loans in the system. */
+    public List<Loan> loans = new ArrayList<>();
+
+    /** Observable list of loans for UI binding. */
+    public ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
+
+    /** Currently logged-in admin. */
     private Admin LoggedAdmin = null;
+
+    /** Currently logged-in user. */
     private User Loggeduser = null;
+
+    /**
+     * Handles login button click from the UI.
+     * <p>
+     * Validates user input, checks credentials against the repository,
+     * and loads the appropriate page for admin or user.
+     * </p>
+     *
+     * @param event the {@link MouseEvent} triggered by clicking the login button
+     */
     @FXML
     void onClickLogin(MouseEvent event) {
         String username = userName.getText().trim();

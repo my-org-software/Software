@@ -1,9 +1,30 @@
 package com.example.software;
 
+/**
+ * Represents a regular user in the library system.
+ * <p>
+ * Extends the abstract {@link Person} class and sets the type to {@link Type#user}.
+ * Users can borrow items and receive notifications via the system.
+ * </p>
+ */
 public class User extends Person {
+
+    /**
+     * Constructs a new user with the specified details.
+     *
+     * @param fullName the full name of the user
+     * @param userName the username for login
+     * @param password the password for login
+     * @param type     the type of person (always {@link Type#user})
+     */
     public User(String fullName, String userName, String password, Type type) {
         super(fullName, userName, password, Type.user);
     }
+
+    /**
+     * Constructs an empty user with null fields.
+     * Type is set to {@link Type#user}.
+     */
     public User() {
         super(null, null, null, Type.user);
     }
