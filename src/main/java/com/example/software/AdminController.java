@@ -333,8 +333,8 @@ public class AdminController {
      * </p>
      */
     public void SetTableViewBooks() {
-        ObservableList<Item> observableBooks = FXCollections.observableArrayList(adminService.getAllBooks());
-        System.out.println("Book List -> " + adminService.getAllBooks().size() + "\n");
+        ObservableList<Item> observableBooks = FXCollections.observableArrayList(adminService.getAllItems());
+        System.out.println("Book List -> " + adminService.getAllItems().size() + "\n");
         tableViewBooks.setItems(observableBooks);
     }
 

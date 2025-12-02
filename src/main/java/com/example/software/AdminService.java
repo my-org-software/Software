@@ -71,8 +71,8 @@ public class AdminService {
      *
      * @return a {@link List} of all {@link Book} objects
      */
-    public List<Book> getAllBooks() {
-        return repo.getBooks();
+    public List<Item> getAllItems() {
+        return repo.getItems();
     }
 
     /**
