@@ -83,12 +83,11 @@
                         <Button layoutX="95.0" mnemonicParsing="false" onMouseClicked="#updateBookBtnClick" prefHeight="25.0" prefWidth="60.0" text="Update" />
                      </children>
                   </Pane>
-                  <Pane fx:id="udePaneCD" layoutX="35.0" layoutY="100.0" prefHeight="185.0" prefWidth="250.0" visible="false">
+                  <Pane fx:id="udePaneCD" layoutX="35.0" layoutY="100.0" prefHeight="140.0" prefWidth="250.0" visible="false">
                      <children>
-                        <TextField fx:id="eduTitleCD" alignment="CENTER" prefHeight="35.0" prefWidth="250.0" promptText="Name Of CD" />
-                        <TextField fx:id="eduAuthorCD" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Author" />
+                        <TextField fx:id="eduTitleCD" alignment="CENTER" prefHeight="35.0" prefWidth="250.0" promptText="Title" />
                         <TextField fx:id="eduIsbnCD" alignment="CENTER" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISBN" />
-                        <TextField fx:id="eduArtistCd" alignment="CENTER" layoutY="150.0" prefHeight="35.0" prefWidth="250.0" promptText="Artist" />
+                        <TextField fx:id="eduArtistCd" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Artist" />
                      </children>
                   </Pane>
                   <Button layoutX="100.0" layoutY="60.0" mnemonicParsing="false" onAction="#onItemBookSelected" prefHeight="25.0" prefWidth="60.0" text="Book" />
@@ -122,14 +121,14 @@
                      </image>
                   </ImageView>
                   <Label alignment="CENTER" layoutX="105.0" layoutY="32.0" prefHeight="34.0" prefWidth="94.0" styleClass="label-number" stylesheets="@style.css" text="Total Book\CD" />
-                  <Label fx:id="labelTotaleBook" alignment="CENTER" contentDisplay="CENTER" layoutX="105.0" layoutY="60.0" prefHeight="20.0" prefWidth="94.0" textAlignment="CENTER">
+                  <Label fx:id="labelTotaleBook" alignment="CENTER" contentDisplay="CENTER" layoutX="105.0" layoutY="60.0" prefHeight="20.0" prefWidth="80.0">
                      <font>
-                        <Font size="11.0" />
+                        <Font size="18.0" />
                      </font>
                   </Label>
-                  <Label fx:id="labelTotaleCD" alignment="CENTER" contentDisplay="CENTER" layoutX="105.0" layoutY="90.0" prefHeight="19.0" prefWidth="94.0" textAlignment="CENTER">
+                  <Label fx:id="labelTotaleCD" alignment="CENTER" contentDisplay="CENTER" layoutX="105.0" layoutY="90.0" prefHeight="19.0" prefWidth="83.0">
                      <font>
-                        <Font size="11.0" />
+                        <Font size="18.0" />
                      </font>
                   </Label>
                </children></Pane>
@@ -155,7 +154,7 @@
                      </image>
                   </ImageView>
                   <Label layoutX="106.0" layoutY="32.0" prefHeight="34.0" prefWidth="94.0" styleClass="label-number" stylesheets="@style.css" text="Number of User" />
-                  <Label fx:id="numOfUserLabel" alignment="CENTER" layoutX="106.0" layoutY="57.0" prefHeight="51.0" prefWidth="78.0" styleClass="stat-number" stylesheets="@style.css">
+                  <Label fx:id="numOfUserLabel" alignment="CENTER" layoutX="162.0" layoutY="57.0" prefHeight="34.0" prefWidth="22.0" styleClass="stat-number" stylesheets="@style.css">
                      <font>
                         <Font size="18.0" />
                      </font>

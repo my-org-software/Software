@@ -137,6 +137,13 @@ public class AdminService {
         return repo.searchBook(isbn);
     }
 
+    public CD findCDByIsbn(String isbn) {
+        if (isbn == null || isbn.isEmpty()) {
+            return null;
+        }
+        return repo.searchCD(isbn);
+    }
+
     /**
      * Retrieves all books that are currently borrowed.
      *

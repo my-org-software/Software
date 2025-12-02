@@ -279,11 +279,13 @@ public class AdminController {
         numOfUserLabel.setText(Integer.toString((int) repo.getPersons().stream()
                 .filter(p -> p instanceof User)
                 .count()));
-        labelTotaleBook.setText("Books :"+adminService.getAllItems().stream()
+
+        /*labelTotaleBook.setText("Books :"+adminService.getAllItems().stream()
                 .filter(item -> item instanceof Book)
                 .count());
         labelTotaleCD.setText("CD :"+adminService.getAllItems().stream().filter(item -> item instanceof CD).count());
-        labelNumOfBorrowItem.setText(adminService.getNumberOfBorrowedItems());
+        labelNumOfBorrowItem.setText(adminService.getNumberOfBorrowedItems());*/
+        setNumberOfItems();
         TypeCol.setCellValueFactory(new PropertyValueFactory<>("category"));
         ISBCol.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         TitleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
@@ -408,6 +410,9 @@ public class AdminController {
         this.title.clear();
         this.isbn.clear();
         this.author.clear();
+        this.titleCd.clear();
+        this.artist.clear();
+        this.isbnCD.clear();
     }
 
     /**
@@ -599,17 +604,29 @@ public class AdminController {
     @FXML
     private void onItemCDSelected(ActionEvent event) throws IOException {
         try {
+            String isbnInput = searchTextField.getText();
             hidePane();
-            if (searchTextField.getText().equals("")) {
+            if (isbnInput.isEmpty()) {
                 emptyIsbn.setText("Please Enter CD ID");
                 udePaneCD.setVisible(false);
                 udePaneBook.setVisible(false);
                 uedBtnsPane.setVisible(false);
-            } else {
-                emptyIsbn.setText("");
-                udePaneCD.setVisible(true);
+            }
+            CD cd=adminService.findCDByIsbn(isbnInput);
+            if(cd!=null) {
+                emptyIsbn.setText("CD Information");
+                emptyIsbn.setTextFill(Color.GREEN);
                 udePaneBook.setVisible(false);
+                udePaneCD.setVisible(true);
                 uedBtnsPane.setVisible(true);
+
+                eduTitleCD.setText(cd.getTitle());
+                eduArtistCd.setText(cd.getArtist());
+                eduIsbnCD.setText(cd.getIsbn());
+            }
+            else {
+                emptyIsbn.setText("This CD is not available");
+                emptyIsbn.setTextFill(Color.RED);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -697,6 +714,10 @@ public class AdminController {
             String newTitle = eduTitleBook.getText();
             String newAuthor = eduAuthorBook.getText();
             String newIsbn = eduIsbnBook.getText();
+
+            String newIsbnCd = eduIsbnCD.getText();
+            String newArtist = eduArtistCd.getText();
+            String newTitleCd = eduTitleCD.getText();
 
             if (LocatedBook != null) {
                 Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
