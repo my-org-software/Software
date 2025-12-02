@@ -47,7 +47,7 @@
                       <TableColumn fx:id="colISB" prefWidth="170.0" resizable="false" text="ISB" />
                       <TableColumn fx:id="colTitile" prefWidth="170.0" resizable="false" text="Titile" />
                         <TableColumn fx:id="colAuother" prefWidth="170.0" resizable="false" text="Author" />
-                        <TableColumn prefWidth="170.0" text="Artist" />
+                        <TableColumn fx:id="colArtist" prefWidth="170.0" text="Artist" />
                         <TableColumn fx:id="colDueDate" prefWidth="170.0" resizable="false" text="Due Date" />
                         <TableColumn fx:id="colStatus" prefWidth="170.0" resizable="false" text="Status" />
                     </columns>

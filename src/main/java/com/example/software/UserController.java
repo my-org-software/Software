@@ -1,5 +1,6 @@
 package com.example.software;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -54,22 +55,24 @@ public class UserController {
     @FXML
     private TableView<Loan> tableFines;
     @FXML
-    private TableColumn<Book, String> colAuother;
+    private TableColumn<Item, String> colAuother;
 
     @FXML
-    private TableColumn<Book, String> colDueDate;
+    private TableColumn<Item, String> colDueDate;
 
     @FXML
-    private TableColumn<Book, String> colISB;
+    private TableColumn<Item, String> colISB;
 
     @FXML
-    private TableColumn<Book, String> colStatus;
+    private TableColumn<Item, String> colStatus;
 
     @FXML
-    private TableColumn<Book, String> colTitile;
+    private TableColumn<Item, String> colTitile;
+    @FXML
+    private TableColumn<Item, String> colArtist;
 
     @FXML
-    private TableColumn<Book, String> colType;
+    private TableColumn<Item, String> colType;
 
     @FXML
     private TableColumn<Item, String> ColRemiringLoan;
@@ -109,7 +112,28 @@ public class UserController {
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
-        colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
+        //colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
+        colAuother.setCellValueFactory(cell -> {
+            Item item = cell.getValue();
+            if (item instanceof Book) {
+                Book book = (Book) item;
+                String a = book.getAuthor(); // أو اسم الـ getter الصحيح في Book
+                return new SimpleStringProperty(a == null ? "" : a);
+            }
+            // for CDs or other Item types return empty
+            return new SimpleStringProperty("");
+        });
+
+        colArtist.setCellValueFactory(cell->{
+            Item item = cell.getValue();
+            if (item instanceof CD) {
+                CD cd = (CD) item;
+                String a =cd.getArtist(); // أو اسم الـ getter الصحيح في Book
+                return new SimpleStringProperty(a == null ? "" : a);
+            }
+            // for CDs or other Item types return empty
+            return new SimpleStringProperty("");
+        });
         colType.setCellValueFactory(new PropertyValueFactory<>("category"));
 
         colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
