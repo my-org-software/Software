@@ -21,6 +21,7 @@
             </ImageView>
             <Button fx:id="logOutAdmin" layoutX="1099.0" layoutY="9.0" mnemonicParsing="false" onMouseClicked="#logOut" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn" stylesheets="@login.css" text="LogOut" />
             <Label fx:id="labelName" alignment="CENTER" layoutX="920.0" layoutY="12.0" prefHeight="34.0" prefWidth="159.0" styleClass="username-label" stylesheets="@login.css" />
+            <Label fx:id="labelMsgFine" alignment="CENTER" contentDisplay="CENTER" layoutX="205.0" layoutY="12.0" prefHeight="34.0" prefWidth="697.0" styleClass="fine-banner" stylesheets="@user.css" textAlignment="CENTER" />
          </children>
       </Pane>
       <Pane layoutX="5.0" layoutY="70.0" prefHeight="570.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">

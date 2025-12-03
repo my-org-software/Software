@@ -33,11 +33,11 @@ public class HelloApplication extends Application {
         repo.addPerson(user);
         repo.addPerson(admin);
         repo.addBook(b);
-        repo.addBook(b1);//
+        repo.addBook(b1);
         repo.addBook(b2);
         repo.addLoan(l);
         repo.addLoan(l1);
-        repo.addLoan(l2);//
+        repo.addLoan(l2);
 
 
     }

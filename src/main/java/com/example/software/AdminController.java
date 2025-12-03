@@ -421,6 +421,8 @@ public class AdminController {
         this.titleCd.clear();
         this.artist.clear();
         this.isbnCD.clear();
+        paneCd.setVisible(false);
+        paneBook.setVisible(true);
     }
 
     /**
@@ -468,7 +470,7 @@ public class AdminController {
         String isbnCD = this.isbnCD.getText();
         String artist = this.artist.getText();
 
-        boolean success = adminService.addCD(title, isbnCD, artist);
+        boolean success = adminService.addCD(title, artist, isbnCD);
         if (success) {
             InfoTxt_Add.setTextFill(Color.GREEN);
             InfoTxt_Add.setText("CD Added");

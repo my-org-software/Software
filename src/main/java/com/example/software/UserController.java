@@ -32,13 +32,19 @@ import javafx.scene.control.*;
  */
 public class UserController {
 
-    /** Service for user operations like borrowing items and checking loans. */
+    /**
+     * Service for user operations like borrowing items and checking loans.
+     */
     private UserService userService = new UserService();
 
-    /** List of loans for the current user. */
+    /**
+     * List of loans for the current user.
+     */
     private ArrayList<Loan> loans = new ArrayList<>();
 
-    /** The currently logged-in user. */
+    /**
+     * The currently logged-in user.
+     */
     private User user;
 
     // ---------------- FXML UI Components --------I am going to make him an offer he cant refuse---Don Corleone--------
@@ -124,11 +130,11 @@ public class UserController {
             return new SimpleStringProperty("");
         });
 
-        colArtist.setCellValueFactory(cell->{
+        colArtist.setCellValueFactory(cell -> {
             Item item = cell.getValue();
             if (item instanceof CD) {
                 CD cd = (CD) item;
-                String a =cd.getArtist(); // أو اسم الـ getter الصحيح في Book
+                String a = cd.getArtist(); // أو اسم الـ getter الصحيح في Book
                 return new SimpleStringProperty(a == null ? "" : a);
             }
             // for CDs or other Item types return empty
@@ -147,8 +153,6 @@ public class UserController {
         titleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
         dueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
         fine.setCellValueFactory(new PropertyValueFactory<>("fine"));
-
-
 
 
         tableViewItem.setOnMouseClicked(event -> {
@@ -176,6 +180,7 @@ public class UserController {
             }
         });
     }
+
 
     /**
      * Populates the library table with all available items.
@@ -284,5 +289,24 @@ public class UserController {
         tableFines.setItems(observableLoans);
         tableFines.refresh();
     }
+
+    @FXML
+    private Label labelMsgFine;
+
+    @FXML
+    public void setLabelMsgsgFine() {
+        userService.checkAndUpdateOverdue(this.user);
+        List<Loan> l1 = userService.overDueLoans(this.user);
+        if (!l1.isEmpty()) {
+            tableViewItem.setDisable(true);
+            labelMsgFine.setText("You currently have overdue items. Please return them before borrowing new ones.");
+
+        } else {
+            labelMsgFine.setText("");
+        }
+
+    }
+
+
 
 }

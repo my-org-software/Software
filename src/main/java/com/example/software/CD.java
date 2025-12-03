@@ -8,7 +8,7 @@ public class CD extends Item {
     }
     @Override
     public int getBorrowDuration() {
-        return 0;
+        return 7;
     }
     @Override
     public double claculateFine(int overDueDays) {

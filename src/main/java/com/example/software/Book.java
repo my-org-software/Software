@@ -36,7 +36,7 @@ public class Book extends Item{
      */
     @Override
     public int getBorrowDuration() {
-        return 3;
+        return 28;
     }
 
     /**
