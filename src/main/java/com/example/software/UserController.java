@@ -114,6 +114,9 @@ public class UserController {
      * </p>
      */
     public void initialize() {
+        setupLoanRowFactory();
+
+
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
@@ -179,6 +182,46 @@ public class UserController {
                 }
             }
         });
+
+        tableLoans.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                Loan selectedLoan = tableLoans.getSelectionModel().getSelectedItem();
+                if (selectedLoan != null) {
+                    tableViewItem.refresh();
+                    boolean result=userService.payLoan(selectedLoan.getIsbn());
+                    if(result){
+                        setLoans();
+                        setTableLoans();
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                        alert.setTitle("Item returned");
+                        alert.setHeaderText(null);
+                        alert.setContentText("Item "+selectedLoan.getTitle()+" returned successfully.");
+                        alert.showAndWait();
+                    }
+                    else{
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("Something went wrong");
+                        alert.setHeaderText(null);
+                        alert.setContentText("The item was not returned !");
+                        alert.showAndWait();
+                    }
+                }
+            }
+        });
+
+        tableFines.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                Loan selectedLoan = tableFines.getSelectionModel().getSelectedItem();
+                if (selectedLoan != null) {
+                    boolean result=userService.payFine(selectedLoan.getIsbn());
+
+                }else {
+
+                }
+            }
+        });
+
+
     }
 
 
@@ -306,6 +349,30 @@ public class UserController {
         }
 
     }
+
+    private void setupLoanRowFactory() {
+        tableLoans.setRowFactory(tv -> new TableRow<Loan>() {
+            @Override
+            protected void updateItem(Loan loan, boolean empty) {
+                super.updateItem(loan, empty);
+
+                if (loan == null || empty) {
+                    setDisable(false);
+                    setStyle("");
+                    return;
+                }
+
+                if (loan.getOverdue()) {
+                    setDisable(true);
+                    setStyle("-fx-opacity: 0.4; -fx-background-color: #ff3333;");
+                } else {
+                    setDisable(false);
+                    setStyle("");
+                }
+            }
+        });
+    }
+
 
 
 

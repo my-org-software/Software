@@ -38,7 +38,7 @@ public class Loan {
     public Loan(User user, Item item) {
         this.user = user;
         this.item = item;
-        this.returned = false;
+        this.returned = false;// ما بتلزمنا  !!!!!!!!!
         this.overdue = false;
         item.borrow();
 
@@ -145,7 +145,7 @@ public class Loan {
      * @return placeholder ISBN string
      */
     public String getIsbn() {
-        return "ناسيين نحطها";
+        return item.getIsbn();
     }
 
     /**

@@ -1,10 +1,7 @@
 package com.example.software;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,6 +48,7 @@ public class UserService {
         return loans;
     }
 
+
     /**
      * Returns a list of all library items (currently only books).
      *
@@ -91,6 +89,27 @@ public class UserService {
             }
         }
         return l;
+    }
+
+    public Item  getItem(String isbn) {
+        for (Item item : repo.getItems()) {
+            if (item.getIsbn().equals(isbn)) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    public boolean payLoan(String isbn) {
+
+        boolean b=repo.removeLoan(isbn);
+        return b;
+    }
+
+    public boolean payFine(String isbn) {
+
+        boolean b=repo.removeLoan(isbn);
+        return b;
     }
 
 

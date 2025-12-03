@@ -1,6 +1,7 @@
 package com.example.software;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -13,12 +14,10 @@ import java.util.stream.Collectors;
 public class Repository {
     /** Singleton instance of the repository. */
     private static Repository instance;
-
+    private FineStrategy fineStrategy;
     /** List of registered users. */
     private List<User> users = new ArrayList<>();
 
-    /** List of all books in the library. */
-    private List<Book> books = new ArrayList<>();
     private List <Item> items = new ArrayList<>();
     /** List of all loans in the system. */
     private List<Loan> loans = new ArrayList<>();
@@ -140,6 +139,7 @@ public class Repository {
         return items;
     }
 
+
     public boolean removeBook(Book book) {
         return items.remove(book);
     }
@@ -186,6 +186,33 @@ public class Repository {
      * @return list of loans
      */
     public List<Loan> getLoans() { return loans; }
+
+    public Loan searchLoan(String isbn) {
+        for(Loan loan2 : loans){
+            if(Objects.equals(loan2.getItem().getIsbn(), isbn)){
+                return loan2;
+            }
+        }
+        return null;
+    }
+
+
+    public boolean removeLoan(String isbn) {
+        if(!isbn.isEmpty()){
+            Loan l=searchLoan(isbn);
+            if(l!=null){
+                System.out.println("*********************************************");
+                l.getItem().setStatus(Status.Not_borrowed);
+                loans.remove(l);
+                return true;
+            }
+            else {
+                return false;
+            }
+        }else {
+            return false;
+        }
+    }
 
     // ---------------- Persons ----------------
 

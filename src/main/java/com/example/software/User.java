@@ -8,7 +8,7 @@ package com.example.software;
  * </p>
  */
 public class User extends Person {
-
+    private double balance;
     /**
      * Constructs a new user with the specified details.
      *
@@ -28,4 +28,12 @@ public class User extends Person {
     public User() {
         super(null, null, null, Type.user);
     }
+
+    public double getBalance() {
+        return balance;
+    }
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+
 }
