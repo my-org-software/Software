@@ -101,7 +101,7 @@ public abstract class Item {
     /**
      * Marks the item as borrowed.
      *
-     * @param borrowed whether the item is borrowed (always sets status to borrowed)
+     * @param borrowed whether the item is borrowed (always sets status to borrow)
      */
     public void setBorrowed(boolean borrowed) {
         this.status = Status.borrowed;
@@ -167,14 +167,6 @@ public abstract class Item {
     public void setStatus(Status status) {
         this.status = status;
     }
-
-    /**
-     * Calculates the fine for overdue days.
-     *
-     * @param overDueDays number of overdue days
-     * @return the fine amount as a double
-     */
-    public abstract double claculateFine(int overDueDays);
 
     /**
      * Returns the category of the item.

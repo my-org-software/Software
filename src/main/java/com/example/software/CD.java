@@ -10,10 +10,6 @@ public class CD extends Item {
     public int getBorrowDuration() {
         return 7;
     }
-    @Override
-    public double claculateFine(int overDueDays) {
-        return 20*overDueDays;
-    }
 
     @Override
     public int getDueDays() {

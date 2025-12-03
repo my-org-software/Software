@@ -45,10 +45,6 @@ public class Book extends Item{
      * @param overDueDays the number of days the book is overdue
      * @return the fine amount (10 per overdue day)
      */
-    @Override
-    public double claculateFine(int overDueDays){
-        return overDueDays*10;
-    }
 
     /**
      * Returns the total number of days before a book is due.
