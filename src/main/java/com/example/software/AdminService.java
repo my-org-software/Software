@@ -39,7 +39,7 @@ public class AdminService {
     }
 
     public boolean addCD(String title, String artist, String isbn) {
-        if (title == null || artist == null || isbn == null) {
+        if (title == null || artist == null || isbn == null || title.isEmpty() || artist.isEmpty() || isbn.isEmpty()) {
             return false;
         }
         if (repo.searchCD(isbn) != null) {
