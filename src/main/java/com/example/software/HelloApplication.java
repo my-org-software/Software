@@ -39,7 +39,7 @@ public class HelloApplication extends Application {
         repo.addBook(b2);
         repo.addLoan(l);
         repo.addLoan(l1);
-        repo.addLoan(l2);
+        repo.addLoan(l2);//
 
 
     }
