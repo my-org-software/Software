@@ -69,7 +69,7 @@ public class UserService {
         for (Loan loan : getUserLoans(user)) {
             if (now.isAfter(loan.getItem().getDueDate())) {
                 loan.setOverdue(true);
-                user.setStatus(UserStatus.BLOCKED);
+                updateUserStatus(user);
             }
         }
         applyFine(user);
@@ -89,12 +89,6 @@ public class UserService {
                 l.add(loan);
             }
         }
-        if(!l.isEmpty()){
-            user.setStatus(UserStatus.BLOCKED);
-        }
-        else {
-            user.setStatus(UserStatus.ACTIVE);
-        }
         return l;
     }
 
@@ -111,6 +105,7 @@ public class UserService {
     public void applyFine(User user) {
         user.setBalance(0);
         List<Loan>l=overDueLoans(user);
+        updateUserStatus(user);
         FineService fineService = new FineService();
         for (Loan loan : l) {
             if (loan.getItem() instanceof Book) {

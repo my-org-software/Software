@@ -368,6 +368,7 @@ public class UserController {
      */
     public void setTableFines() {
         List<Loan> l1 = userService.overDueLoans(this.user);
+        userService.updateUserStatus(this.user);
         userService.applyFine(this.user);
         ObservableList<Loan> observableLoans = FXCollections.observableArrayList(l1);
         tableFines.setItems(observableLoans);

@@ -1033,11 +1033,6 @@ public class AdminController {
         ObservableList<User> observableUsers = FXCollections.observableArrayList(users);
         tableViewUsers.setItems(observableUsers);
         displayUsersPane.setVisible(true);
-        List<Loan> loans = adminService.getLoans();
-        for (Loan loan : loans) {
-            System.out.println("*************************************************\nTitle : "+loan.getItem().getTitle()+"\t Status of User : "+loan.getUser().getStatus());
-
-        }
 
     }
 
