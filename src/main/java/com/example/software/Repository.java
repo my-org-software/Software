@@ -1,6 +1,7 @@
 package com.example.software;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -13,6 +14,18 @@ import java.util.stream.Collectors;
  * </p>
  */
 public class Repository {
+    private final HashMap<User,Item> returnedItems=new HashMap<>();
+
+    public void addReturnedItems(User user,Item item) {
+        returnedItems.put(user,item);
+    }
+
+    public void displayAllReturnedItems(User user) {
+        for(User user1:returnedItems.keySet()) {
+            System.out.println(user1.getFullName());
+        }
+    }
+
     /**
      * Singleton instance of the repository.
      */

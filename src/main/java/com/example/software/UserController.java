@@ -22,6 +22,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import javafx.scene.control.*;
 
@@ -176,14 +177,23 @@ public class UserController {
                         alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
                         alert.showAndWait();
                     } else {
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+                        /*javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
                         alert.setTitle("Already Borrowed");
                         alert.setHeaderText(null);
                         alert.setContentText("This Item is already borrowed!");
-                        alert.showAndWait();
+                        alert.showAndWait();*/
+                        javafx.scene.control.Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                        alert.setTitle("Item Already Borrowed");
+                        alert.setHeaderText("This item is currently borrowed.");
+                        alert.setContentText("Would you like us to notify you by email once it is returned by the other user?");
+                        Optional<ButtonType> result1 = alert.showAndWait();
+                        if (result1.isPresent() && result1.get() == ButtonType.OK) {
+                            userService.addReturnedItems(user, selectedItem);
+                        }
                     }
                 }
             }
+            userService.printAllReturnedItems(user);
         });
 
         tableLoans.setOnMouseClicked(event -> {

@@ -138,6 +138,14 @@ public class UserService {
         }
     }
 
+    public void addReturnedItems(User user,Item item) {
+        repo.addReturnedItems(user, item);
+    }
+
+    public void printAllReturnedItems(User user) {
+        repo.displayAllReturnedItems(user);
+    }
+
 
 
 
