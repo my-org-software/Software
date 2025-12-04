@@ -18,10 +18,10 @@ public class HelloApplication extends Application {
         stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
-        User user = new User("Malek", "user", "123", Type.user);
+        User user = new User("Malek", "user", "123", "s12323343@stu.najah.edu",Type.user);
         user.setEmail("s12323343@stu.najah.edu");
-        User user1 = new User("yamen", "yam", "123", Type.user);
-        Admin admin = new Admin("Khatib", "mo", "123", Type.admin);
+        User user1 = new User("yamen", "yam", "123","yam@gmail" ,Type.user);
+        Admin admin = new Admin("Khatib", "mo", "123","mo@gmail.com" ,Type.admin);
         Book b = new Book("cpp", "mo", "1");
         Book b1 = new Book("java", "mo", "2");
         Book b2 = new Book("js", "m", "3");

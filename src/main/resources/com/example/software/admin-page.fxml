@@ -33,6 +33,7 @@
             <Button fx:id="btnAddBook" layoutY="60.0" mnemonicParsing="false" onMouseClicked="#displayFormAddItem" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Add Book\CD" />
             <Button fx:id="editBook" layoutY="105.0" mnemonicParsing="false" onMouseClicked="#editItem" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Del\Up-Book\CD" />
             <Button fx:id="dashboardBtn" layoutY="10.0" mnemonicParsing="false" onAction="#printItem" onMouseClicked="#setDashboardPane" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="DASHBOARD" />
+            <Button layoutX="-7.0" layoutY="152.0" mnemonicParsing="false" onMouseClicked="#editItem" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Del\Up-Book\CD" />
          </children></Pane>
       <Pane layoutX="210.0" layoutY="210.0" prefHeight="435.0" prefWidth="985.0" styleClass="myPane">
          <children>

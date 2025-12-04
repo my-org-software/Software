@@ -17,8 +17,8 @@ public class User extends Person {
      * @param password the password for login
      * @param type     the type of person (always {@link Type#user})
      */
-    public User(String fullName, String userName, String password, Type type) {
-        super(fullName, userName, password, Type.user);
+    public User(String fullName, String userName, String password,String email ,Type type) {
+        super(fullName, userName, password,email ,Type.user);
         this.balance = 0;
     }
 
@@ -27,7 +27,8 @@ public class User extends Person {
      * Type is set to {@link Type#user}.
      */
     public User() {
-        super(null, null, null, Type.user);
+        super(null, null, null, null,Type.user);
+        balance = 0;
     }
 
     public double getBalance() {

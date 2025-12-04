@@ -45,10 +45,11 @@ abstract class Person {
      * @param password password for login
      * @param type     type of the person ({@link Type})
      */
-    public Person(String fullName, String userName, String password, Type type) {
+    public Person(String fullName, String userName, String password,String email ,Type type) {
         this.fullName = fullName;
         this.userName = userName;
         this.password = password;
+        this.email = email;
         this.type = type;
     }
 

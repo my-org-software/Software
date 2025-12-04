@@ -216,8 +216,6 @@ public class UserController {
             if (event.getClickCount() == 2) {
                 Loan selectedLoan = tableFines.getSelectionModel().getSelectedItem();
                 if (selectedLoan != null) {
-                    setTableFines();
-                    tableFines.refresh();
                     boolean result = userService.payFine(selectedLoan.getIsbn());
                     if (result) {
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
@@ -226,9 +224,7 @@ public class UserController {
                         alert.setContentText("The fine for this item: '"+selectedLoan.getItem().getTitle() +"' has been paid successfully.");
                         alert.showAndWait();
                         setTableLoans();
-                        /*tableLoans.refresh();
-                        tableViewItem.refresh();
-                        tableFines.refresh();*/
+                        setTableFines();
                         refreshAllTables();
                     }
                 } else {
