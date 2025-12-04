@@ -10,31 +10,18 @@
 }
 .subPane {
     -fx-background-color: white;
-    -fx-background-radius: 10;
+
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 5);
 }
 
-.loginBtn {
-    -fx-background-color:#a78d78 ;/* linear-gradient(to right, #a78d78, #beb5a9) */
+.loginBtn1 {
+    -fx-background-color: #a78d78;/* linear-gradient(to right, #a78d78, #beb5a9) */
     -fx-text-fill: white;
-    -fx-font-size: 12px;             /* حجم الخط */
-    -fx-background-radius: 15;       /* حواف مستديرة */
-    -fx-border-radius: 15;           /* حواف البوردر متناسقة */
-    -fx-cursor: hand;                /* المؤشر يتحول ليد */
+    -fx-font-size: 12px;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0.5, 0, 4); /* ظل خفيف */
-}
-
-.loginBtn:hover {
-    -fx-background-color: linear-gradient(
-            from 0% 0% to 100% 0%,
-            rgba(2, 0, 36, 1) 0%,
-            rgba(255, 255, 255, 1) 0%,
-            rgba(249, 254, 255, 1) 0%,
-            rgba(255, 255, 255, 1) 0%,
-            rgba(191, 165, 143, 1) 100%
-    );
-    -fx-scale-x: 1.05;
-    -fx-scale-y: 1.05;
 }
 
 .signUpBtn {
@@ -85,10 +72,8 @@
 }
 
 .username-label {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
+    -fx-font-size: 14px;
     -fx-text-fill: #A78D78;
-
     -fx-background-color: transparent;
 
     -fx-border-color: #A78D78;
@@ -136,4 +121,22 @@
     -fx-text-fill: white;                  /* النص أبيض */
     -fx-background-color: #A78D78;         /* الخلفية A78D78 */
     -fx-border-color: #A78D78 #A78D78 #A78D78 #A78D78;
+}
+
+.combo-box {
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial";
+    -fx-background-color: transparent;
+    -fx-border-color: #A78D78;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow-button .arrow {
+    -fx-background-color: #423027;
 }

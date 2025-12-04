@@ -274,6 +274,9 @@ public class AdminController {
     private TableColumn<User, String> balance;
     @FXML
     private TableColumn<User, String> state;
+    @FXML
+    private Label labelMsg;
+
 
     /**
      * Initializes the admin dashboard table by configuring all table columns.
@@ -338,6 +341,50 @@ public class AdminController {
                 return new SimpleObjectProperty<>(null);
             }
         });
+        tableViewUsers.setOnMouseClicked(mouseEvent ->  {
+            if (mouseEvent.getClickCount() == 2) {
+                User user = tableViewUsers.getSelectionModel().getSelectedItem();
+                Alert alert;
+                if (user.getStatus().equals(UserStatus.INACTIVE)) {
+                    alert = new Alert(Alert.AlertType.CONFIRMATION);
+                    alert.setTitle("Delete Confirmation");
+                    alert.setHeaderText("Are you sure you want to delete this User?");
+                    alert.setContentText("This action cannot be undone.");
+                    Optional<ButtonType> result = alert.showAndWait();
+                    if (result.isPresent() && result.get() == ButtonType.OK) {
+                        javafx.scene.control.Alert alert1 = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                        alert1.setTitle("Delete User Successfully");
+                        alert1.setHeaderText(null);
+                        alert1.setContentText("The User: " + user.getFullName() + " has been successfully removed");
+                        alert1.showAndWait();
+                        adminService.deleteUser(user);
+                        numOfUserLabel.setText(Integer.toString((int) repo.getPersons().stream()
+                                .filter(p -> p instanceof User)
+                                .count()));
+                        setTableUsers();
+                    }
+                } else if(user.getStatus().equals(UserStatus.ACTIVE)) {
+                    javafx.scene.control.Alert ale = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                    ale.setTitle("Deletion Failed");
+                    ale.setHeaderText(null);
+                    ale.setContentText("The user could not be deleted because they have pending loans.");
+                    ale.showAndWait();
+                } else if (user.getStatus().equals(UserStatus.BLOCKED)) {
+                    javafx.scene.control.Alert ale = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                    ale.setTitle("Deletion Failed");
+                    ale.setHeaderText(null);
+                    ale.setContentText("Unable to delete the user. They still have active fines.");
+                    ale.showAndWait();
+                }else {
+                    javafx.scene.control.Alert ale = new javafx.scene.control.Alert(Alert.AlertType.ERROR);
+                    ale.setTitle("An error occurred");
+                    ale.setHeaderText(null);
+                    ale.setContentText("An unexpected error has occurred");
+                    ale.showAndWait();
+                }
+            }
+        });
+
     }
 
     /**
@@ -368,6 +415,10 @@ public class AdminController {
     public void SetTableViewBooks() {
         ObservableList<Item> observableBooks = FXCollections.observableArrayList(adminService.getAllItems());
         tableViewBooks.setItems(observableBooks);
+    }
+    public void setTableUsers() {
+        ObservableList<User> observableUser= FXCollections.observableArrayList(adminService.getUsers());
+        tableViewUsers.setItems(observableUser);
     }
 
     /**
@@ -424,6 +475,7 @@ public class AdminController {
      */
     @FXML
     public void displayFormAddItem(MouseEvent event) throws IOException {
+        labelMsg.setText("Add Item");
         resetAdminPage();
         formAddItem.setVisible(true);
         InfoTxt_Add.setText("");
@@ -536,6 +588,7 @@ public class AdminController {
      */
     @FXML
     public void editItem(MouseEvent event) throws IOException {
+        labelMsg.setText("Edit Item");
         setEditPaneDefult();
     }
 
@@ -986,6 +1039,7 @@ public class AdminController {
      */
     @FXML
     public void setDashboardPane(MouseEvent event) throws IOException {
+        labelMsg.setText("Welcome To Dashboard");
         resetAdminPage();
         dashboardPane.setVisible(true);
         SetTableViewBooks();
@@ -1027,13 +1081,17 @@ public class AdminController {
     }
 
     @FXML
-    public void displayUsers(ActionEvent event) throws IOException {
+    public void displayUsers(MouseEvent event) throws IOException {
+        labelMsg.setText("Unregistered Users");
         resetAdminPage();
         List<User>users = adminService.getUsers();
         ObservableList<User> observableUsers = FXCollections.observableArrayList(users);
         tableViewUsers.setItems(observableUsers);
         displayUsersPane.setVisible(true);
-
     }
+
+
+
+
 
 }

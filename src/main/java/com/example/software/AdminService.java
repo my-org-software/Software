@@ -201,7 +201,28 @@ public class AdminService {
         return repo.getLoans();
     }
 
-    public void setStatusUsers(){
+    public User searchUser(User user) {
+        List<Person> persons = repo.getPersons();
+        for (Person person : persons) {
+            if (person.getUserName().equals(user.getUserName())) {
+                return user;
+            }
+        }
+        return null;
+    }
 
+    public boolean deleteUser(User user) {
+        if (user == null) {
+            return false;
+        }else{
+            List<Person> persons = repo.getPersons();
+            User u = searchUser(user);
+            if (u != null) {
+                persons.remove(u);
+                return true;
+            }else {
+                return false;
+            }
+        }
     }
 }

@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.UserController">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.UserController">
    <children>
       <Pane layoutX="5.0" layoutY="5.0" prefHeight="60.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
          <children>
@@ -19,7 +19,7 @@
                   <Image url="@../../../img/2025-09-26_14h35_10.png" />
                </image>
             </ImageView>
-            <Button fx:id="logOutAdmin" layoutX="1099.0" layoutY="9.0" mnemonicParsing="false" onMouseClicked="#logOut" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn" stylesheets="@login.css" text="LogOut" />
+            <Button fx:id="logOutAdmin" layoutX="1099.0" layoutY="9.0" mnemonicParsing="false" onMouseClicked="#logOut" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn1" stylesheets="@login.css" text="LogOut" />
             <Label fx:id="labelName" alignment="CENTER" layoutX="920.0" layoutY="12.0" prefHeight="34.0" prefWidth="159.0" styleClass="username-label" stylesheets="@login.css" />
             <Label fx:id="labelMsgFine" alignment="CENTER" contentDisplay="CENTER" layoutX="205.0" layoutY="12.0" prefHeight="34.0" prefWidth="697.0" styleClass="fine-banner" stylesheets="@user.css" textAlignment="CENTER" />
          </children>
@@ -42,7 +42,7 @@
             </Pane>
             <Pane layoutY="108.0" prefHeight="460.0" prefWidth="1190.0">
                <children>
-                  <TableView fx:id="tableViewItem" layoutX="1.0" prefHeight="460.0" prefWidth="1190.0" stylesheets="@user.css">
+                  <TableView fx:id="tableViewItem" layoutX="1.0" prefHeight="460.0" prefWidth="1190.0" stylesheets="@table.css">
                     <columns>
                         <TableColumn fx:id="colType" prefWidth="170.0" text="Type" />
                       <TableColumn fx:id="colISB" prefWidth="170.0" resizable="false" text="ISB" />
@@ -53,7 +53,7 @@
                         <TableColumn fx:id="colStatus" prefWidth="170.0" resizable="false" text="Status" />
                     </columns>
                   </TableView>
-                  <TableView fx:id="tableLoans" prefHeight="460.0" prefWidth="1190.0" stylesheets="@application.css" visible="false">
+                  <TableView fx:id="tableLoans" prefHeight="460.0" prefWidth="1190.0" stylesheets="@table.css" visible="false">
                      <columns>
                         <TableColumn fx:id="colTypeLoan" prefWidth="198.3" resizable="false" text="Type" />
                         <TableColumn fx:id="colIsbLoan" prefWidth="198.3" resizable="false" text="ISB" />
@@ -63,7 +63,7 @@
                         <TableColumn fx:id="ColRemiringLoan" prefWidth="198.3" text="Remiring" />
                      </columns>
                   </TableView>
-                  <TableView fx:id="tableFines" prefHeight="460.0" prefWidth="1190.0" visible="false">
+                  <TableView fx:id="tableFines" prefHeight="460.0" prefWidth="1190.0" stylesheets="@table.css" visible="false">
                     <columns>
                       <TableColumn fx:id="typeLoan" prefWidth="297.5" text="Type" />
                       <TableColumn fx:id="titleLoan" prefWidth="297.5" text="Title" />

@@ -1,6 +1,8 @@
 package com.example.software;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,10 +11,14 @@ import java.util.List;
  * Service class to handle user operations such as borrowing items, checking loans, and managing overdue items.
  */
 public class UserService {
-    /** Singleton repository instance for accessing users, books, and loans. */
+    /**
+     * Singleton repository instance for accessing users, books, and loans.
+     */
     private final Repository repo = Repository.getInstance();
 
-    /** Fine service for computing fines (currently unused, but available for future use). */
+    /**
+     * Fine service for computing fines (currently unused, but available for future use).
+     */
     private final FineService fineService = new FineService();
 
 
@@ -93,29 +99,29 @@ public class UserService {
     }
 
     public boolean payLoan(String isbn) {
-        boolean b=repo.removeLoan(isbn);
+        boolean b = repo.removeLoan(isbn);
         return b;
     }
 
     public boolean payFine(String isbn) {
-        boolean b=repo.removeLoan(isbn);
+        boolean b = repo.removeLoan(isbn);
         return b;
     }
 
     public void applyFine(User user) {
         user.setBalance(0);
-        List<Loan>l=overDueLoans(user);
+        List<Loan> l = overDueLoans(user);
         updateUserStatus(user);
         FineService fineService = new FineService();
         for (Loan loan : l) {
             if (loan.getItem() instanceof Book) {
                 fineService.setStrategy(new BookFineStrategy());
-                double fine=fineService.computeFine(loan);
-                user.setBalance(user.getBalance()+fine);
+                double fine = fineService.computeFine(loan);
+                user.setBalance(user.getBalance() + fine);
             } else if (loan.getItem() instanceof CD) {
                 fineService.setStrategy(new CDFineStrategy());
-                double fine=fineService.computeFine(loan);
-                user.setBalance(user.getBalance()+fine);
+                double fine = fineService.computeFine(loan);
+                user.setBalance(user.getBalance() + fine);
             }
         }
     }
@@ -123,14 +129,15 @@ public class UserService {
     public void updateUserStatus(User user) {
         List<Loan> loans = getUserLoans(user);
         List<Loan> loansOverDue = overDueLoans(user);
-        if(!loansOverDue.isEmpty()){
+        if (!loansOverDue.isEmpty()) {
             user.setStatus(UserStatus.BLOCKED);
         } else if (!loans.isEmpty()) {
             user.setStatus(UserStatus.ACTIVE);
-        }else  {
+        } else {
             user.setStatus(UserStatus.INACTIVE);
         }
     }
+
 
 
 

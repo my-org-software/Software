@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -17,8 +18,8 @@
       <Pane layoutX="210.0" layoutY="5.0" prefHeight="45.0" prefWidth="985.0" styleClass="myPane">
          <children>
             <Label fx:id="labelName" alignment="CENTER" layoutX="725.0" layoutY="6.0" prefHeight="34.0" prefWidth="159.0" styleClass="username-label" stylesheets="@login.css" />
-            <Button fx:id="logOutAdmin" layoutX="895.0" layoutY="5.0" mnemonicParsing="false" onMouseClicked="#logOut" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn" stylesheets="@login.css" text="LogOut" />
-            <Label alignment="CENTER" layoutX="5.0" layoutY="2.0" prefHeight="41.0" prefWidth="195.0" styleClass="username-label" stylesheets="@login.css" text="Welcom To Dashboard" />
+            <Button fx:id="logOutAdmin" layoutX="895.0" layoutY="5.0" mnemonicParsing="false" onMouseClicked="#logOut" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn1" stylesheets="@login.css" text="LogOut" />
+            <Label fx:id="labelMsg" alignment="CENTER" layoutX="5.0" layoutY="2.0" prefHeight="41.0" prefWidth="195.0" styleClass="username-label" stylesheets="@login.css" text="Welcom To Dashboard" />
          </children></Pane>
       <Pane layoutX="5.0" layoutY="5.0" prefHeight="45.0" prefWidth="200.0" styleClass="myPane">
          <children>
@@ -33,88 +34,91 @@
             <Button fx:id="btnAddBook" layoutY="60.0" mnemonicParsing="false" onMouseClicked="#displayFormAddItem" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Add Book\CD" />
             <Button fx:id="editBook" layoutY="105.0" mnemonicParsing="false" onMouseClicked="#editItem" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Del\Up-Book\CD" />
             <Button fx:id="dashboardBtn" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#setDashboardPane" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="DASHBOARD" />
-            <Button layoutY="150.0" mnemonicParsing="false" onAction="#displayUsers" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Unregeset User" />
+            <Button layoutY="150.0" mnemonicParsing="false" onMouseClicked="#displayUsers" prefHeight="35.0" prefWidth="200.0" styleClass="my-button" stylesheets="@login.css" text="Unregeset User" />
          </children></Pane>
       <Pane layoutX="210.0" layoutY="210.0" prefHeight="435.0" prefWidth="985.0" styleClass="myPane">
          <children>
             <Pane fx:id="formAddItem" layoutX="77.0" layoutY="43.0" prefHeight="360.0" prefWidth="850.0" visible="false">
                <children>
-                  <Pane layoutX="312.0" layoutY="70.0" prefHeight="25.0" prefWidth="225.0" styleClass="pane-btn" stylesheets="@user.css">
+                  <Pane layoutX="300.0" layoutY="70.0" prefHeight="25.0" prefWidth="250.0" styleClass="pane-btn" stylesheets="@user.css">
                      <children>
-                        <Button fx:id="bookBtn" mnemonicParsing="false" onMouseClicked="#bookBtnClick" prefHeight="24.0" prefWidth="120.0" styleClass="category-btn" text="Book" />
-                        <Button fx:id="cdBtn" layoutX="105.0" mnemonicParsing="false" onMouseClicked="#cdBtnClick" prefHeight="25.0" prefWidth="120.0" styleClass="category-btn" text="CD" />
+                        <Button fx:id="bookBtn" mnemonicParsing="false" onMouseClicked="#bookBtnClick" prefHeight="27.0" prefWidth="146.0" styleClass="category-btn" text="Book" />
+                        <Button fx:id="cdBtn" layoutX="125.0" mnemonicParsing="false" onMouseClicked="#cdBtnClick" prefHeight="25.0" prefWidth="125.0" styleClass="category-btn" text="CD" />
                      </children>
                   </Pane>
                   <Label fx:id="InfoTxt_Add" alignment="CENTER" layoutX="303.0" layoutY="326.0" prefHeight="17.0" prefWidth="248.0" textAlignment="CENTER" />
-                  <Label alignment="CENTER" layoutX="338.0" prefHeight="44.0" prefWidth="174.0" text="Creat Book\CD">
+                  <Label alignment="CENTER" layoutX="300.0" prefHeight="44.0" prefWidth="250.0" styleClass="category-btn" stylesheets="@user.css" text="Creat Book\CD">
                      <font>
                         <Font size="23.0" />
                      </font>
                   </Label>
                   <Pane fx:id="paneBook" layoutX="300.0" layoutY="125.0" prefHeight="187.0" prefWidth="250.0">
                      <children>
-                        <TextField fx:id="title" alignment="CENTER" prefHeight="35.0" prefWidth="250.0" promptText="Title" />
-                        <TextField fx:id="author" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Author" />
-                        <TextField fx:id="isbn" alignment="CENTER" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISBN" />
-                        <Button fx:id="submitAddBook" layoutY="150.0" mnemonicParsing="false" onMouseClicked="#addBook" prefHeight="35.0" prefWidth="250.0" text="Add Book" />
+                        <TextField fx:id="title" alignment="CENTER" prefHeight="35.0" prefWidth="250.0" promptText="Title" styleClass="category-btn" stylesheets="@user.css" />
+                        <TextField fx:id="author" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Author" styleClass="category-btn" stylesheets="@user.css" />
+                        <TextField fx:id="isbn" alignment="CENTER" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISBN" styleClass="category-btn" stylesheets="@user.css" />
+                        <Button fx:id="submitAddBook" layoutY="150.0" mnemonicParsing="false" onMouseClicked="#addBook" prefHeight="35.0" prefWidth="250.0" styleClass="loginBtn1" stylesheets="@login.css" text="Add Book" />
                      </children>
                   </Pane>
                   <Pane fx:id="paneCd" layoutX="300.0" layoutY="125.0" prefHeight="187.0" prefWidth="250.0" visible="false">
                      <children>
-                        <TextField fx:id="titleCd" alignment="CENTER" prefHeight="35.0" prefWidth="250.0" promptText="Title" />
-                        <TextField fx:id="artist" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Artist" />
-                        <TextField fx:id="isbnCD" alignment="CENTER" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISBN" />
-                        <Button fx:id="submitAddCd" layoutY="150.0" mnemonicParsing="false" onMouseClicked="#addCD" prefHeight="35.0" prefWidth="250.0" text="Add CD" />
+                        <TextField fx:id="titleCd" alignment="CENTER" prefHeight="35.0" prefWidth="250.0" promptText="Title" styleClass="category-btn" stylesheets="@user.css" />
+                        <TextField fx:id="artist" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Artist" styleClass="category-btn" stylesheets="@user.css" />
+                        <TextField fx:id="isbnCD" alignment="CENTER" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISBN" styleClass="category-btn" stylesheets="@user.css" />
+                        <Button fx:id="submitAddCd" layoutY="150.0" mnemonicParsing="false" onMouseClicked="#addCD" prefHeight="35.0" prefWidth="250.0" styleClass="loginBtn1" stylesheets="@login.css" text="Add CD" />
                      </children>
                   </Pane>
                </children>
             </Pane>
             <Pane fx:id="editItemPane" layoutX="332.5" layoutY="56.0" prefHeight="375.0" prefWidth="320.0" visible="false">
                <children>
-                  <Pane fx:id="udePaneBook" layoutX="35.0" layoutY="100.0" prefHeight="140.0" prefWidth="250.0" visible="false">
+                  <Pane fx:id="udePaneBook" layoutY="120.0" prefHeight="140.0" prefWidth="320.0" visible="false">
                      <children>
-                        <TextField fx:id="eduTitleBook" alignment="CENTER" prefHeight="35.0" prefWidth="250.0" promptText="Name of Book" />
-                        <TextField fx:id="eduAuthorBook" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Author" />
-                        <TextField fx:id="eduIsbnBook" alignment="CENTER" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISB" />
+                        <TextField fx:id="eduTitleBook" alignment="CENTER" prefHeight="35.0" prefWidth="320.0" promptText="Name of Book" styleClass="username-label" stylesheets="@login.css" />
+                        <TextField fx:id="eduAuthorBook" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="320.0" promptText="Author" styleClass="username-label" stylesheets="@login.css" />
+                        <TextField fx:id="eduIsbnBook" alignment="CENTER" layoutY="100.0" prefHeight="35.0" prefWidth="320.0" promptText="ISB" styleClass="username-label" stylesheets="@login.css" />
                      </children>
                   </Pane>
-                  <TextField fx:id="searchTextField" alignment="CENTER" layoutX="132.0" prefHeight="25.0" prefWidth="130.0" promptText="Enter ISBN Book" />
-                  <Pane fx:id="uedBtnsPane" layoutX="35.0" layoutY="302.0" prefHeight="25.0" prefWidth="250.0" visible="false">
+                  <TextField fx:id="searchTextField" alignment="CENTER" layoutY="5.0" prefHeight="37.0" prefWidth="160.0" promptText="Enter ISBN Item" styleClass="username-label" stylesheets="@login.css" />
+                  <Pane fx:id="uedBtnsPane" layoutY="302.0" prefHeight="41.0" prefWidth="320.0" visible="false">
                      <children>
-                        <Button layoutX="43.3" mnemonicParsing="false" onMouseClicked="#deleteItem" prefHeight="25.0" prefWidth="60.0" text="Delete" />
-                        <Button layoutX="146.0" mnemonicParsing="false" onMouseClicked="#updateItemBtnClick" prefHeight="25.0" prefWidth="60.0" text="Update" />
+                        <Button layoutX="63.6" mnemonicParsing="false" onMouseClicked="#deleteItem" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn1" stylesheets="@login.css" text="Delete" />
+                        <Button layoutX="178.6" mnemonicParsing="false" onMouseClicked="#updateItemBtnClick" prefHeight="35.0" prefWidth="80.0" styleClass="loginBtn1" stylesheets="@login.css" text="Update" />
                      </children>
                   </Pane>
-                  <Pane fx:id="udePaneCD" layoutX="35.0" layoutY="100.0" prefHeight="140.0" prefWidth="250.0" visible="false">
+                  <Pane fx:id="udePaneCD" layoutX="35.0" layoutY="120.0" prefHeight="140.0" prefWidth="250.0" visible="false">
                      <children>
                         <TextField fx:id="eduTitleCD" alignment="CENTER" prefHeight="35.0" prefWidth="250.0" promptText="Title" />
                         <TextField fx:id="eduIsbnCD" alignment="CENTER" layoutY="100.0" prefHeight="35.0" prefWidth="250.0" promptText="ISBN" />
                         <TextField fx:id="eduArtistCd" alignment="CENTER" layoutY="50.0" prefHeight="35.0" prefWidth="250.0" promptText="Artist" />
                      </children>
                   </Pane>
-                  <Label fx:id="emptyIsbn" alignment="CENTER" contentDisplay="CENTER" layoutX="100.0" layoutY="33.0" prefHeight="13.0" prefWidth="120.0" />
-                  <ComboBox fx:id="typeCombo" prefHeight="25.0" prefWidth="130.0" promptText="Select Type Item" visibleRowCount="2" />
-                  <Button alignment="CENTER" contentDisplay="CENTER" layoutX="265.0" mnemonicParsing="false" onAction="#editInfoItem" text="Search" />
+                  <Label fx:id="emptyIsbn" alignment="CENTER" contentDisplay="CENTER" layoutX="100.0" layoutY="95.0" prefHeight="13.0" prefWidth="120.0" />
+                  <ComboBox fx:id="typeCombo" layoutX="163.0" layoutY="5.0" prefHeight="37.0" prefWidth="157.0" promptText="Select Type Item" styleClass="combo-box" stylesheets="@login.css" visibleRowCount="2" />
+                  <Button alignment="CENTER" contentDisplay="CENTER" layoutY="50.0" mnemonicParsing="false" onAction="#editInfoItem" prefHeight="17.0" prefWidth="320.0" styleClass="loginBtn1" stylesheets="@login.css" text="Search" />
                </children>
             </Pane>
             <Pane fx:id="dashboardPane" prefHeight="435.0" prefWidth="985.0">
                <children>
-                  <TableView fx:id="tableViewBooks" prefHeight="425.0" prefWidth="980.0" stylesheets="@application.css">
+                  <TableView fx:id="tableViewBooks" prefHeight="435.0" prefWidth="985.0" stylesheets="@table.css">
                      <columns>
-                        <TableColumn fx:id="TypeCol" prefWidth="118.75" resizable="false" text="Type" />
-                        <TableColumn fx:id="ISBCol" prefWidth="118.75" resizable="false" text="ISB" />
-                        <TableColumn fx:id="TitleCol" prefWidth="118.75" resizable="false" text="Titile" />
-                        <TableColumn fx:id="AuthorCol" prefWidth="118.75" resizable="false" text="Author" />
-                        <TableColumn fx:id="ArtistCol" prefWidth="118.75" text="Artist" />
-                        <TableColumn fx:id="DueDateCol" prefWidth="118.75" text="DueDate" />
-                        <TableColumn fx:id="StatusCol" prefWidth="118.75" resizable="false" text="Status" />
+                        <TableColumn fx:id="TypeCol" prefWidth="140.71428571428572" resizable="false" text="Type" />
+                        <TableColumn fx:id="ISBCol" prefWidth="140.71428571428572" resizable="false" text="ISB" />
+                        <TableColumn fx:id="TitleCol" prefWidth="140.71428571428572" resizable="false" text="Titile" />
+                        <TableColumn fx:id="AuthorCol" prefWidth="140.71428571428572" resizable="false" text="Author" />
+                        <TableColumn fx:id="ArtistCol" prefWidth="140.71428571428572" text="Artist" />
+                        <TableColumn fx:id="DueDateCol" prefWidth="140.0" text="DueDate" />
+                        <TableColumn fx:id="StatusCol" prefWidth="140.71428571428572" resizable="false" text="Status" />
                      </columns>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
                   </TableView>
                </children>
             </Pane>
             <Pane fx:id="displayUsersPane" prefHeight="435.0" prefWidth="985.0" visible="false">
                <children>
-                  <TableView fx:id="tableViewUsers" prefHeight="435.0" prefWidth="985.0">
+                  <TableView fx:id="tableViewUsers" prefHeight="435.0" prefWidth="985.0" stylesheets="@table.css">
                     <columns>
                       <TableColumn fx:id="fullName" prefWidth="197.0" text="Full Name" />
                       <TableColumn fx:id="userName" prefWidth="197.0" text="User Name" />
@@ -122,6 +126,9 @@
                         <TableColumn fx:id="balance" prefWidth="197.0" text="Balance" />
                         <TableColumn fx:id="state" prefWidth="197.0" text="State" />
                     </columns>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
                   </TableView>
                </children>
             </Pane>
@@ -161,7 +168,7 @@
                      </font>
                   </Label>
                </children></Pane>
-            <Pane layoutX="96.0" layoutY="10.0" prefHeight="125.0" prefWidth="200.0" styleClass="myPane">
+            <Pane layoutX="96.0" layoutY="10.0" onMouseClicked="#displayUsers" prefHeight="125.0" prefWidth="200.0" styleClass="myPane">
                <children>
                   <ImageView fitHeight="75.0" fitWidth="66.0" layoutX="13.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true" styleClass="myPane">
                      <image>
@@ -169,7 +176,7 @@
                      </image>
                   </ImageView>
                   <Label layoutX="106.0" layoutY="32.0" prefHeight="34.0" prefWidth="94.0" styleClass="label-number" stylesheets="@style.css" text="Number of User" />
-                  <Label fx:id="numOfUserLabel" alignment="CENTER" layoutX="162.0" layoutY="57.0" prefHeight="34.0" prefWidth="22.0" styleClass="stat-number" stylesheets="@style.css">
+                  <Label fx:id="numOfUserLabel" alignment="CENTER" layoutX="152.0" layoutY="57.0" prefHeight="51.0" prefWidth="32.0" styleClass="stat-number" stylesheets="@style.css">
                      <font>
                         <Font size="18.0" />
                      </font>

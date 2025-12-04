@@ -43,7 +43,6 @@ public class HelloApplication extends Application {
         repo.addLoan(l2);
         userService.checkAndUpdateOverdue(user);
         userService.checkAndUpdateOverdue(user1);
-
     }
 
     public static void main(String[] args) {
