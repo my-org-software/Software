@@ -212,7 +212,7 @@ public class AdminService {
     }
 
     public boolean deleteUser(User user) {
-        if (user == null) {
+        if (user == null) {//
             return false;
         }else{
             List<Person> persons = repo.getPersons();
