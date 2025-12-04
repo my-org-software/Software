@@ -259,6 +259,22 @@ public class AdminController {
     @FXML
     private ComboBox<Category> typeCombo;
 
+    @FXML
+    private Pane displayUsersPane;
+    @FXML
+    private TableView<User> tableViewUsers;
+
+    @FXML
+    private TableColumn<User, String> fullName;
+    @FXML
+    private TableColumn<User, String> userName;
+    @FXML
+    private TableColumn<User, String> email;
+    @FXML
+    private TableColumn<User, String> balance;
+    @FXML
+    private TableColumn<User, String> state;
+
     /**
      * Initializes the admin dashboard table by configuring all table columns.
      * <p>
@@ -283,16 +299,16 @@ public class AdminController {
      */
     public void initialize() {  //set columns of the table view in amin page --> dashboard
 
+        fullName.setCellValueFactory(new PropertyValueFactory<>("fullName"));
+        userName.setCellValueFactory(new PropertyValueFactory<>("userName"));
+        email.setCellValueFactory(new PropertyValueFactory<>("email"));
+        balance.setCellValueFactory(new PropertyValueFactory<>("balance"));
+        state.setCellValueFactory(new PropertyValueFactory<>("state"));
+
         typeCombo.getItems().addAll(Category.Book, Category.CD);
         numOfUserLabel.setText(Integer.toString((int) repo.getPersons().stream()
                 .filter(p -> p instanceof User)
                 .count()));
-
-        /*labelTotaleBook.setText("Books :"+adminService.getAllItems().stream()
-                .filter(item -> item instanceof Book)
-                .count());
-        labelTotaleCD.setText("CD :"+adminService.getAllItems().stream().filter(item -> item instanceof CD).count());
-        labelNumOfBorrowItem.setText(adminService.getNumberOfBorrowedItems());*/
         setNumberOfItems();
         TypeCol.setCellValueFactory(new PropertyValueFactory<>("category"));
         ISBCol.setCellValueFactory(new PropertyValueFactory<>("isbn"));
@@ -353,7 +369,6 @@ public class AdminController {
      */
     public void SetTableViewBooks() {
         ObservableList<Item> observableBooks = FXCollections.observableArrayList(adminService.getAllItems());
-        System.out.println("Book List -> " + adminService.getAllItems().size() + "\n");
         tableViewBooks.setItems(observableBooks);
     }
 
@@ -411,9 +426,8 @@ public class AdminController {
      */
     @FXML
     public void displayFormAddItem(MouseEvent event) throws IOException {
+        resetAdminPage();
         formAddItem.setVisible(true);
-        editItemPane.setVisible(false);
-        dashboardPane.setVisible(false);
         InfoTxt_Add.setText("");
         this.title.clear();
         this.isbn.clear();
@@ -541,9 +555,8 @@ public class AdminController {
      * </ul>
      */
     public void setEditPaneDefult() {
+        resetAdminPage();
         editItemPane.setVisible(true);
-        formAddItem.setVisible(false);
-        dashboardPane.setVisible(false);
         emptyIsbn.setText("");
         udePaneBook.setVisible(false);
         uedBtnsPane.setVisible(false);
@@ -975,10 +988,10 @@ public class AdminController {
      */
     @FXML
     public void setDashboardPane(MouseEvent event) throws IOException {
+        resetAdminPage();
         dashboardPane.setVisible(true);
         SetTableViewBooks();
-        formAddItem.setVisible(false);
-        editItemPane.setVisible(false);
+
     }
 
 
@@ -1014,6 +1027,27 @@ public class AdminController {
                 .count());
         labelTotaleCD.setText("CDs :" + adminService.getAllItems().stream().filter(item -> item instanceof CD).count());
         labelNumOfBorrowItem.setText(adminService.getNumberOfBorrowedItems());
+    }
+
+    public void resetAdminPage(){
+        formAddItem.setVisible(false);
+        editItemPane.setVisible(false);
+        dashboardPane.setVisible(false);
+        displayUsersPane.setVisible(false);
+
+    }
+
+    @FXML
+    public void displayUsers(ActionEvent event) throws IOException {
+        try {
+            resetAdminPage();
+            displayUsersPane.setVisible(true);
+            ObservableList<User> observableItem =
+                    FXCollections.observableArrayList(adminService.getUsers());
+            tableViewUsers.setItems(observableItem);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
     }
 
 }

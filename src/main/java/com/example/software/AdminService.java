@@ -92,6 +92,9 @@ public class AdminService {
     public int getUserCount() {
         return repo.getUsers().size();
     }
+    public List<User> getUsers() {
+        return repo.getUsers();
+    }
 
     /**
      * Returns the total number of books in the system.
