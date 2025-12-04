@@ -65,7 +65,6 @@ public class UserService {
      * @param user the user whose loans should be checked
      */
     public void checkAndUpdateOverdue(User user) {
-
         LocalDate now = LocalDate.now();
         for (Loan loan : getUserLoans(user)) {
             if (now.isAfter(loan.getItem().getDueDate())) {
@@ -107,10 +106,29 @@ public class UserService {
     }
 
     public boolean payFine(String isbn) {
-
         boolean b=repo.removeLoan(isbn);
         return b;
     }
+
+    public void applyFine(User user) {
+        user.setBalance(0);
+        List<Loan>l=overDueLoans(user);
+        FineService fineService = new FineService();
+        for (Loan loan : l) {
+            if (loan.getItem() instanceof Book) {
+                fineService.setStrategy(new BookFineStrategy());
+                double fine=fineService.computeFine(loan);
+                user.setBalance(user.getBalance()+fine);
+            } else if (loan.getItem() instanceof CD) {
+                fineService.setStrategy(new CDFineStrategy());
+                double fine=fineService.computeFine(loan);
+                user.setBalance(user.getBalance()+fine);
+            }
+        }
+        System.out.println("\n***********************************************\n"+user.getBalance()+"\n*****************************************");
+
+    }
+
 
 
 }

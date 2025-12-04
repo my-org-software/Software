@@ -192,17 +192,16 @@ public class UserController {
                 Loan selectedLoan = tableLoans.getSelectionModel().getSelectedItem();
                 if (selectedLoan != null) {
                     tableViewItem.refresh();
-                    boolean result=userService.payLoan(selectedLoan.getIsbn());
-                    if(result){
+                    boolean result = userService.payLoan(selectedLoan.getIsbn());
+                    if (result) {
                         setLoans();
                         setTableLoans();
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
                         alert.setTitle("Item returned");
                         alert.setHeaderText(null);
-                        alert.setContentText("Item "+selectedLoan.getTitle()+" returned successfully.");
+                        alert.setContentText("Item " + selectedLoan.getTitle() + " returned successfully.");
                         alert.showAndWait();
-                    }
-                    else{
+                    } else {
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(Alert.AlertType.ERROR);
                         alert.setTitle("Something went wrong");
                         alert.setHeaderText(null);
@@ -217,10 +216,27 @@ public class UserController {
             if (event.getClickCount() == 2) {
                 Loan selectedLoan = tableFines.getSelectionModel().getSelectedItem();
                 if (selectedLoan != null) {
-                    boolean result=userService.payFine(selectedLoan.getIsbn());
-
-                }else {
-
+                    setTableFines();
+                    tableFines.refresh();
+                    boolean result = userService.payFine(selectedLoan.getIsbn());
+                    if (result) {
+                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                        alert.setTitle("Payment Successful");
+                        alert.setHeaderText(null);
+                        alert.setContentText("The fine for this item: '"+selectedLoan.getItem().getTitle() +"' has been paid successfully.");
+                        alert.showAndWait();
+                        setTableLoans();
+                        /*tableLoans.refresh();
+                        tableViewItem.refresh();
+                        tableFines.refresh();*/
+                        refreshAllTables();
+                    }
+                } else {
+                    javafx.scene.control.Alert alert = new javafx.scene.control.Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Something went wrong");
+                    alert.setHeaderText(null);
+                    alert.setContentText("The item was not returned! Please try again.");
+                    alert.showAndWait();
                 }
             }
         });
@@ -235,12 +251,12 @@ public class UserController {
                 if (newV == null || newV.isEmpty()) return true;
                 String lower = newV.toLowerCase().trim();
                 boolean matchTitle = item.getTitle() != null && item.getTitle().toLowerCase().contains(lower);
-                boolean matchIsbn  = item.getIsbn()  != null && item.getIsbn().toLowerCase().contains(lower);
-                boolean matchAuthor = false , matchArtist = false;
-                if(item instanceof Book b) {
-                     matchAuthor = b.getAuthor() != null && b.getAuthor().toLowerCase().contains(lower);
-                }else {
-                     matchArtist = ((CD)item).getArtist() != null && ((CD)item).getArtist().toLowerCase().contains(lower);
+                boolean matchIsbn = item.getIsbn() != null && item.getIsbn().toLowerCase().contains(lower);
+                boolean matchAuthor = false, matchArtist = false;
+                if (item instanceof Book b) {
+                    matchAuthor = b.getAuthor() != null && b.getAuthor().toLowerCase().contains(lower);
+                } else {
+                    matchArtist = ((CD) item).getArtist() != null && ((CD) item).getArtist().toLowerCase().contains(lower);
                 }
                 return matchTitle || matchIsbn || matchAuthor || matchArtist;
             });
@@ -248,8 +264,6 @@ public class UserController {
         SortedList<Item> sorted = new SortedList<>(filtered);
         sorted.comparatorProperty().bind(tableViewItem.comparatorProperty());
         tableViewItem.setItems(sorted);
-
-
 
 
     }
@@ -306,6 +320,7 @@ public class UserController {
      */
     @FXML
     public void setVisibaleTableViewItemPane(ActionEvent event) throws IOException {
+        setLabelMsgsgFine();
         tableViewItem.setVisible(true);
         tableLoans.setVisible(false);
         tableFines.setVisible(false);
@@ -344,6 +359,7 @@ public class UserController {
      * Populates and refreshes the loans table.
      */
     public void setTableLoans() {
+        setLoans();
         ObservableList<Loan> observableLoans = FXCollections.observableArrayList(loans);
         tableLoans.setItems(observableLoans);
         tableLoans.refresh();
@@ -356,11 +372,17 @@ public class UserController {
      * </p>
      */
     public void setTableFines() {
-        userService.checkAndUpdateOverdue(this.user);
         List<Loan> l1 = userService.overDueLoans(this.user);
+        userService.applyFine(this.user);
         ObservableList<Loan> observableLoans = FXCollections.observableArrayList(l1);
         tableFines.setItems(observableLoans);
         tableFines.refresh();
+    }
+    public void refreshAllTables() {
+        tableLoans.refresh();
+        tableFines.refresh();
+        tableViewItem.refresh();
+
     }
 
     @FXML
@@ -375,6 +397,7 @@ public class UserController {
             labelMsgFine.setText("You currently have overdue items. Please return them before borrowing new ones.");
 
         } else {
+            tableViewItem.setDisable(false);
             labelMsgFine.setText("");
         }
 
@@ -394,7 +417,7 @@ public class UserController {
 
                 if (loan.getOverdue()) {
                     setDisable(true);
-                    setStyle("-fx-opacity: 0.4; -fx-background-color: #ff3333;");
+                    setStyle("-fx-opacity: 0.4; -fx-background-color: #e6e6e6;");
                 } else {
                     setDisable(false);
                     setStyle("");
@@ -402,8 +425,6 @@ public class UserController {
             }
         });
     }
-
-
 
 
 }

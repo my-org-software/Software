@@ -107,7 +107,6 @@ public class LoginApplication  {
                 repo.librarian.addObserver(notifier);
                 repo.librarian.checkOverdue(repo.getLoans());
                 */
-
             } else {
                 throw new IllegalStateException("Unknown user type: " + p.getType());
             }
