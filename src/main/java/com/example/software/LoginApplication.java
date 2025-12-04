@@ -101,7 +101,8 @@ public class LoginApplication  {
                 controller.setLabelMsgsgFine();
 
                 //***** Mohammed Dont Delete This*******
-                /* This For Sending Real Email
+                 //This For Sending Real Email
+                /*
                 EmailNotifier notifier = new EmailNotifier();
                 repo.librarian.addObserver(notifier);
                 repo.librarian.checkOverdue(repo.getLoans());
