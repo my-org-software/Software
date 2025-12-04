@@ -29,7 +29,6 @@ import java.util.List;
 public class LoginApplication  {
     /** Singleton repository instance for accessing library data. */
     private Repository repo = Repository.getInstance();
-
     /** Password input field from the login UI. */
     @FXML
     private PasswordField passward;
@@ -42,23 +41,6 @@ public class LoginApplication  {
     @FXML
     private Label errorLabel;
 
-    /** List of all persons in the system. */
-    private List<Person> PersonList = new ArrayList<>();
-
-    /** Static list of all books in the library. */
-    public static List<Book> bookList = new ArrayList<>();
-
-    /** List of all loans in the system. */
-    public List<Loan> loans = new ArrayList<>();
-
-    /** Observable list of loans for UI binding. */
-    public ObservableList<Loan> observableLoans = FXCollections.observableArrayList();
-
-    /** Currently logged-in admin. */
-    private Admin LoggedAdmin = null;
-
-    /** Currently logged-in user. */
-    private User Loggeduser = null;
 
     /**
      * Handles login button click from the UI.

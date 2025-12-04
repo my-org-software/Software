@@ -41,6 +41,7 @@ public class Loan {
         this.returned = false;// ما بتلزمنا  !!!!!!!!!
         this.overdue = false;
         item.borrow();
+        user.setStatus(UserStatus.ACTIVE);
 
     }
 

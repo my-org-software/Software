@@ -1,5 +1,6 @@
 package com.example.software;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -90,10 +91,18 @@ public class AdminService {
      * @return the number of users
      */
     public int getUserCount() {
-        return repo.getUsers().size();
+        return getUsers().size();
     }
+
     public List<User> getUsers() {
-        return repo.getUsers();
+        List<Person> p = repo.getPersons();
+        List<User> us = new ArrayList<>();
+        for (Person p1 : p) {
+            if (p1 instanceof User) {
+                us.add((User) p1);
+            }
+        }
+        return us;
     }
 
     /**
@@ -175,17 +184,6 @@ public class AdminService {
         return repo.searchCD(isbn);
     }
 
-    /**
-     * Retrieves all books that are currently borrowed.
-     *
-     * @return a {@link List} of borrowed {@link Book} objects
-     */
-    public List<Book> getBorrowedBooks() {
-        return repo.getBooks()
-                .stream()
-                .filter(Book::isBorrowed)
-                .collect(Collectors.toList());
-    }
 
 
     public List<Item> getBorrowedItems() {
@@ -199,4 +197,11 @@ public class AdminService {
         return getBorrowedItems().size() + "";
     }
 
+    public List<Loan> getLoans() {
+        return repo.getLoans();
+    }
+
+    public void setStatusUsers(){
+
+    }
 }

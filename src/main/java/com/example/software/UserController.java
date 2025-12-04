@@ -125,7 +125,6 @@ public class UserController {
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
-        //colAuother.setCellValueFactory(new PropertyValueFactory<>("author"));
         colAuother.setCellValueFactory(cell -> {
             Item item = cell.getValue();
             if (item instanceof Book) {

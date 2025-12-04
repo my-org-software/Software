@@ -303,7 +303,7 @@ public class AdminController {
         userName.setCellValueFactory(new PropertyValueFactory<>("userName"));
         email.setCellValueFactory(new PropertyValueFactory<>("email"));
         balance.setCellValueFactory(new PropertyValueFactory<>("balance"));
-        state.setCellValueFactory(new PropertyValueFactory<>("state"));
+        state.setCellValueFactory(new PropertyValueFactory<>("Status"));
 
         typeCombo.getItems().addAll(Category.Book, Category.CD);
         numOfUserLabel.setText(Integer.toString((int) repo.getPersons().stream()
@@ -338,8 +338,6 @@ public class AdminController {
                 return new SimpleObjectProperty<>(null);
             }
         });
-
-
     }
 
     /**
@@ -1012,15 +1010,6 @@ public class AdminController {
         tableViewBooks.setItems(observableItem);//**
     }
 
-    @FXML
-    public void printItem() {
-        List<Item> items = repo.getItems();
-        for (Item item : items) {
-            System.out.println(item.toString());
-        }
-
-    }
-
     public void setNumberOfItems() {
         labelTotaleBook.setText("Books :" + adminService.getAllItems().stream()
                 .filter(item -> item instanceof Book)
@@ -1039,15 +1028,17 @@ public class AdminController {
 
     @FXML
     public void displayUsers(ActionEvent event) throws IOException {
-        try {
-            resetAdminPage();
-            displayUsersPane.setVisible(true);
-            ObservableList<User> observableItem =
-                    FXCollections.observableArrayList(adminService.getUsers());
-            tableViewUsers.setItems(observableItem);
-        }catch (Exception e){
-            e.printStackTrace();
+        resetAdminPage();
+        List<User>users = adminService.getUsers();
+        ObservableList<User> observableUsers = FXCollections.observableArrayList(users);
+        tableViewUsers.setItems(observableUsers);
+        displayUsersPane.setVisible(true);
+        List<Loan> loans = adminService.getLoans();
+        for (Loan loan : loans) {
+            System.out.println("*************************************************\nTitle : "+loan.getItem().getTitle()+"\t Status of User : "+loan.getUser().getStatus());
+
         }
+
     }
 
 }

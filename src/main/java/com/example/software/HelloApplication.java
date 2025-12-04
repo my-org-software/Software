@@ -10,6 +10,7 @@ import java.time.LocalDate;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
+        UserService userService = new UserService();
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("login-page3.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1200, 650);
         String css = this.getClass().getResource("application.css").toExternalForm();
@@ -28,11 +29,8 @@ public class HelloApplication extends Application {
         Loan l = new Loan(user, b);
         Loan l1 = new Loan(user, b1);
         Loan l2 = new Loan(user, b2);
-
         l.getItem().setDueDate(LocalDate.now().minusDays(3));
-        //l.getItem().setDueDate(LocalDate.now());
         l1.getItem().setDueDate(LocalDate.now().minusDays(3));
-        //l1.getItem().setDueDate(LocalDate.now());
         Repository repo = Repository.getInstance();
         repo.addPerson(user);
         repo.addPerson(admin);
@@ -42,8 +40,9 @@ public class HelloApplication extends Application {
         repo.addBook(b2);
         repo.addLoan(l);
         repo.addLoan(l1);
-        repo.addLoan(l2);//
-
+        repo.addLoan(l2);
+        userService.checkAndUpdateOverdue(user);
+        userService.checkAndUpdateOverdue(user1);
 
     }
 

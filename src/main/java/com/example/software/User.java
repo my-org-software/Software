@@ -21,7 +21,7 @@ public class User extends Person {
     public User(String fullName, String userName, String password,String email ,Type type) {
         super(fullName, userName, password,email ,Type.user);
         this.balance = 0;
-        status = UserStatus.ACTIVE;
+        status = UserStatus.INACTIVE;
     }
 
     /**

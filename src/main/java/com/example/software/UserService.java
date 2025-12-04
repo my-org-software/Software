@@ -72,6 +72,7 @@ public class UserService {
                 user.setStatus(UserStatus.BLOCKED);
             }
         }
+        applyFine(user);
     }
 
     /**
@@ -91,16 +92,10 @@ public class UserService {
         if(!l.isEmpty()){
             user.setStatus(UserStatus.BLOCKED);
         }
-        return l;
-    }
-
-    public Item  getItem(String isbn) {
-        for (Item item : repo.getItems()) {
-            if (item.getIsbn().equals(isbn)) {
-                return item;
-            }
+        else {
+            user.setStatus(UserStatus.ACTIVE);
         }
-        return null;
+        return l;
     }
 
     public boolean payLoan(String isbn) {
@@ -128,8 +123,18 @@ public class UserService {
                 user.setBalance(user.getBalance()+fine);
             }
         }
-        System.out.println("\n***********************************************\n"+user.getBalance()+"\n*****************************************");
+    }
 
+    public void updateUserStatus(User user) {
+        List<Loan> loans = getUserLoans(user);
+        List<Loan> loansOverDue = overDueLoans(user);
+        if(!loansOverDue.isEmpty()){
+            user.setStatus(UserStatus.BLOCKED);
+        } else if (!loans.isEmpty()) {
+            user.setStatus(UserStatus.ACTIVE);
+        }else  {
+            user.setStatus(UserStatus.INACTIVE);
+        }
     }
 
 
