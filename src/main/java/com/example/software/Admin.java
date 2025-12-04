@@ -24,7 +24,7 @@ public class Admin extends Person {
      * This may be used when setting fields later through setters or deserialization.
      */
     public Admin() {
-        super(null, null, null, null);
+        super(null, null, null, null,Type.admin);
     }
 }
 

@@ -69,6 +69,7 @@ public class UserService {
         for (Loan loan : getUserLoans(user)) {
             if (now.isAfter(loan.getItem().getDueDate())) {
                 loan.setOverdue(true);
+                user.setStatus(UserStatus.BLOCKED);
             }
         }
     }
@@ -87,6 +88,9 @@ public class UserService {
                 l.add(loan);
             }
         }
+        if(!l.isEmpty()){
+            user.setStatus(UserStatus.BLOCKED);
+        }
         return l;
     }
 
@@ -100,7 +104,6 @@ public class UserService {
     }
 
     public boolean payLoan(String isbn) {
-
         boolean b=repo.removeLoan(isbn);
         return b;
     }

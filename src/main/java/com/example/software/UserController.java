@@ -387,8 +387,8 @@ public class UserController {
     @FXML
     public void setLabelMsgsgFine() {
         userService.checkAndUpdateOverdue(this.user);
-        List<Loan> l1 = userService.overDueLoans(this.user);
-        if (!l1.isEmpty()) {
+        //List<Loan> l1 = userService.overDueLoans(this.user);
+        if (this.user.getStatus()==UserStatus.BLOCKED) {
             tableViewItem.setDisable(true);
             labelMsgFine.setText("You currently have overdue items. Please return them before borrowing new ones.");
 
@@ -411,7 +411,7 @@ public class UserController {
                     return;
                 }
 
-                if (loan.getOverdue()) {
+                if (loan.getUser().getStatus()==UserStatus.BLOCKED) {
                     setDisable(true);
                     setStyle("-fx-opacity: 0.4; -fx-background-color: #e6e6e6;");
                 } else {

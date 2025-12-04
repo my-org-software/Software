@@ -9,6 +9,7 @@ package com.example.software;
  */
 public class User extends Person {
     private double balance;
+    private UserStatus status;
     /**
      * Constructs a new user with the specified details.
      *
@@ -20,6 +21,7 @@ public class User extends Person {
     public User(String fullName, String userName, String password,String email ,Type type) {
         super(fullName, userName, password,email ,Type.user);
         this.balance = 0;
+        status = UserStatus.ACTIVE;
     }
 
     /**
@@ -36,6 +38,13 @@ public class User extends Person {
     }
     public void setBalance(double balance) {
         this.balance = balance;
+    }
+
+    public UserStatus getStatus() {
+        return status;
+    }
+    public void setStatus(UserStatus status) {
+        this.status = status;
     }
 
 }
