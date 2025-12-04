@@ -96,9 +96,16 @@ public class LoginApplication  {
                 root = loader.load();
                 UserController controller = loader.getController();
                 controller.setCurrentUser((User) p);
-                controller.setLibraryTableView();
+                //controller.setLibraryTableView();
                 controller.setLoans();
-                controller.setLabelMsgsgFine();;
+                controller.setLabelMsgsgFine();
+
+                //***** Mohammed Dont Delete This*******
+                /* This For Sending Real Email
+                EmailNotifier notifier = new EmailNotifier();
+                repo.librarian.addObserver(notifier);
+                repo.librarian.checkOverdue(repo.getLoans());
+                */
 
             } else {
                 throw new IllegalStateException("Unknown user type: " + p.getType());

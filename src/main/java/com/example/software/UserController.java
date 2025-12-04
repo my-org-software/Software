@@ -3,6 +3,8 @@ package com.example.software;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -52,6 +54,8 @@ public class UserController {
     private TableView<Loan> loanTable;
     @FXML
     private Label labelName;
+    @FXML
+    private TextField searchField;
     @FXML
     private Button logOutAdmin;
     @FXML
@@ -220,6 +224,32 @@ public class UserController {
                 }
             }
         });
+
+
+        //Setting a listener for searchfield (searching in library table By ISBN Or Title Or Author Or Artist)
+        ObservableList<Item> observableList =
+                FXCollections.observableArrayList(userService.getLibraryItems());
+        FilteredList<Item> filtered = new FilteredList<>(observableList, p -> true);
+        searchField.textProperty().addListener((obs, oldV, newV) -> {
+            filtered.setPredicate(item -> {
+                if (newV == null || newV.isEmpty()) return true;
+                String lower = newV.toLowerCase().trim();
+                boolean matchTitle = item.getTitle() != null && item.getTitle().toLowerCase().contains(lower);
+                boolean matchIsbn  = item.getIsbn()  != null && item.getIsbn().toLowerCase().contains(lower);
+                boolean matchAuthor = false , matchArtist = false;
+                if(item instanceof Book b) {
+                     matchAuthor = b.getAuthor() != null && b.getAuthor().toLowerCase().contains(lower);
+                }else {
+                     matchArtist = ((CD)item).getArtist() != null && ((CD)item).getArtist().toLowerCase().contains(lower);
+                }
+                return matchTitle || matchIsbn || matchAuthor || matchArtist;
+            });
+        });
+        SortedList<Item> sorted = new SortedList<>(filtered);
+        sorted.comparatorProperty().bind(tableViewItem.comparatorProperty());
+        tableViewItem.setItems(sorted);
+
+
 
 
     }

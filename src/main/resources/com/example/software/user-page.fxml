@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.UserController">
+<AnchorPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.software.UserController">
    <children>
       <Pane layoutX="5.0" layoutY="5.0" prefHeight="60.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
          <children>
@@ -26,7 +26,7 @@
       </Pane>
       <Pane layoutX="5.0" layoutY="70.0" prefHeight="570.0" prefWidth="1190.0" styleClass="myPane" stylesheets="@user.css">
          <children>
-            <TextField layoutX="17.0" layoutY="15.0" prefHeight="25.0" prefWidth="800.0" styleClass="category-btn" />
+            <TextField fx:id="searchField" layoutX="17.0" layoutY="15.0" prefHeight="25.0" prefWidth="800.0" styleClass="category-btn" />
             <Pane layoutX="880.0" layoutY="15.0" prefHeight="25.0" prefWidth="225.0" styleClass="pane-btn">
                <children>
                   <Button mnemonicParsing="false" prefHeight="24.0" prefWidth="120.0" styleClass="category-btn" text="Book" />

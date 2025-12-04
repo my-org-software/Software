@@ -16,12 +16,12 @@ public class EmailSender {
     /**
      * The email address used as the sender.
      */
-    private final String senderEmail = "YOUR_EMAIL@gmail.com";
+    private final String senderEmail = "malek2tester@gmail.com";
 
     /**
      * The application password for the sender email.
      */
-    private final String appPassword = "YOUR_APP_PASSWORD";
+    private final String appPassword = "dcew zmvq sqyl fzvb";
 
     /**
      * Sends an email to a specified recipient.
