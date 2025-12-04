@@ -104,6 +104,8 @@ public class UserService {
     }
 
     public boolean payFine(String isbn) {
+        //serach item
+        //user//!!!
         boolean b = repo.removeLoan(isbn);
         return b;
     }
