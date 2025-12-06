@@ -188,12 +188,26 @@ public class UserController {
                         alert.setContentText("Would you like us to notify you by email once it is returned by the other user?");
                         Optional<ButtonType> result1 = alert.showAndWait();
                         if (result1.isPresent() && result1.get() == ButtonType.OK) {
-                            userService.addReturnedItems(user, selectedItem);
+                            if(userService.searchLoan(selectedItem.getIsbn(),user)){
+                                javafx.scene.control.Alert a = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                                a.setTitle("Book Already Borrowed");
+                                a.setHeaderText(null);
+                                a.setContentText("You Already Borrowed This Book: " + selectedItem.getTitle());
+                                a.showAndWait();
+                            }else {
+                                javafx.scene.control.Alert a = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+                                a.setTitle("Return Notification Scheduled");
+                                a.setHeaderText(null);
+                                a.setContentText("You will receive an email notification once this Item is returned and becomes available for borrowing.");
+                                a.showAndWait();
+                                userService.addUserToWaitingList(user, selectedItem);
+                            }
+
                         }
                     }
                 }
             }
-            userService.printAllReturnedItems(user);
+            userService.printAllWaitingUsers(user);
         });
 
         tableLoans.setOnMouseClicked(event -> {
@@ -210,6 +224,7 @@ public class UserController {
                         alert.setHeaderText(null);
                         alert.setContentText("Item " + selectedLoan.getTitle() + " returned successfully.");
                         alert.showAndWait();
+                        userService.checkItemInWaitingList(selectedLoan.getItem());
                     } else {
                         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(Alert.AlertType.ERROR);
                         alert.setTitle("Something went wrong");
@@ -235,6 +250,7 @@ public class UserController {
                         setTableLoans();
                         setTableFines();
                         refreshAllTables();
+                        userService.checkItemInWaitingList(selectedLoan.getItem());
                     }
                 } else {
                     javafx.scene.control.Alert alert = new javafx.scene.control.Alert(Alert.AlertType.ERROR);

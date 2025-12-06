@@ -1,4 +1,5 @@
 package com.example.software;
+import io.github.cdimascio.dotenv.Dotenv;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -20,8 +21,8 @@ public class HelloApplication extends Application {
         stage.setScene(scene);
         stage.show();
         User user = new User("Malek", "user", "123", "s12323343@stu.najah.edu",Type.user);
-        user.setEmail("s12323343@stu.najah.edu");
-        User user1 = new User("yamen", "yam", "123","yam@gmail" ,Type.user);
+        //user.setEmail("s12323343@stu.najah.edu");
+        User user1 = new User("khatib", "kh", "123","s12241358@stu.najah.edu" ,Type.user);
         Admin admin = new Admin("Khatib", "mo", "123","mo@gmail.com" ,Type.admin);
         Book b = new Book("cpp", "mo", "1");
         Book b1 = new Book("java", "mo", "2");

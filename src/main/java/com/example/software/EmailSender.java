@@ -1,5 +1,5 @@
 package com.example.software;
-
+import io.github.cdimascio.dotenv.Dotenv;
 import jakarta.mail.*;
 import jakarta.mail.internet.*;
 import java.util.Properties;
@@ -12,16 +12,18 @@ import java.util.Properties;
  * </p>
  */
 public class EmailSender {
-
+    Dotenv dotenv = Dotenv.configure()
+            .directory("src/main/resources")
+            .load();
     /**
      * The email address used as the sender.
      */
-    private final String senderEmail = "malek2tester@gmail.com";
+    private final String senderEmail = dotenv.get("EMAIL");;
 
     /**
      * The application password for the sender email.
      */
-    private final String appPassword = "dcew zmvq sqyl fzvb";
+    private final String appPassword = dotenv.get("PASSWORD");
 
     /**
      * Sends an email to a specified recipient.

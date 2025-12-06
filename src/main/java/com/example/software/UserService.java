@@ -5,7 +5,9 @@ import javafx.collections.ObservableList;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Service class to handle user operations such as borrowing items, checking loans, and managing overdue items.
@@ -104,8 +106,6 @@ public class UserService {
     }
 
     public boolean payFine(String isbn) {
-        //serach item
-        //user//!!!
         boolean b = repo.removeLoan(isbn);
         return b;
     }
@@ -140,15 +140,42 @@ public class UserService {
         }
     }
 
-    public void addReturnedItems(User user,Item item) {
-        repo.addReturnedItems(user, item);
+    public void addUserToWaitingList(User user, Item item) {
+        repo.addToWaitingList(user, item);
     }
 
-    public void printAllReturnedItems(User user) {
-        repo.displayAllReturnedItems(user);
+    public void printAllWaitingUsers(User user) {
+        repo.printWaitingList(user);
     }
 
+    public void removeUserFromWaitingList(User user) {
+        repo.removeFromWaitingList(user);
+    }
 
+    public void checkItemInWaitingList(Item item) {
+        HashMap<User, Item> waitingList = repo.getWaitingList();
+        User foundUser = null;
+        for (Map.Entry<User, Item> entry : waitingList.entrySet()) {
+            if (entry.getValue().equals(item)) {
+                foundUser = entry.getKey();
+                break;
+            }
+        }
+        if (foundUser != null) {
+            String message = "The book: "+item.getTitle()+" you wanted to borrow has now been returned. You may proceed to borrow it if you'd like.";
+            EmailNotifier notifier = new EmailNotifier();
+            notifier.notify(foundUser, message);
+            waitingList.remove(foundUser);
+
+        }
+    }
+
+    public boolean searchLoan(String isbn,User user) {
+        if(repo.searchLoan(isbn).getUser().equals(user)){
+            return true;
+        }
+        return false;
+    }
 
 
 }

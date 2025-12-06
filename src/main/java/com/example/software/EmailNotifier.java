@@ -9,6 +9,7 @@ package com.example.software;
  */
 class EmailNotifier implements Observer {
 
+
     /**
      * The email sender instance used to send notifications.
      */
@@ -30,5 +31,9 @@ class EmailNotifier implements Observer {
     public void notify(User user, String message) {
         emailSender.sendEmail(user.getEmail(), "Library Notification", message);
         System.out.println("Email sent successfully");
+    }
+
+    public void notify(User user,Item item) {
+        emailSender.sendEmail(user.getEmail(), "Library Notification","Good news! The book: "+item.getTitle()+" you were waiting for has just been returned. Feel free to borrow it anytime.");
     }
 }

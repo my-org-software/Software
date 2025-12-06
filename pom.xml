@@ -32,6 +32,15 @@
             <artifactId>javafx-fxml</artifactId>
             <version>22.0.1</version>
         </dependency>
+        <dependency>
+
+            <groupId>io.github.cdimascio</groupId>
+            <artifactId>java-dotenv</artifactId>
+            <version>5.0.0</version> <!-- Use the latest version -->
+        </dependency>
+
+
+
 
         <dependency>
             <groupId>org.eclipse.angus</groupId>
@@ -72,7 +81,6 @@
             <groupId>com.example</groupId>
             <artifactId>Software</artifactId>
             <version>1.0-SNAPSHOT</version>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 

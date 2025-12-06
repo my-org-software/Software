@@ -14,16 +14,23 @@ import java.util.stream.Collectors;
  * </p>
  */
 public class Repository {
-    private final HashMap<User,Item> returnedItems=new HashMap<>();
+    private final HashMap<User,Item> waitingList =new HashMap<>();
 
-    public void addReturnedItems(User user,Item item) {
-        returnedItems.put(user,item);
+    public HashMap<User,Item> getWaitingList() {
+        return waitingList;
     }
 
-    public void displayAllReturnedItems(User user) {
-        for(User user1:returnedItems.keySet()) {
+    public void addToWaitingList(User user, Item item) {
+        waitingList.put(user, item);
+    }
+
+    public void printWaitingList(User user) {
+        for(User user1:waitingList.keySet()) {
             System.out.println(user1.getFullName());
         }
+    }
+    public void removeFromWaitingList(User user) {
+        waitingList.remove(user);
     }
 
     /**

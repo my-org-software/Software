@@ -7,6 +7,7 @@ module com.example.software {
     requires javafx.graphics;
     requires javafx.base;
     requires jakarta.mail;
+    requires java.dotenv;
 
     opens com.example.software to javafx.fxml;
     exports com.example.software;
