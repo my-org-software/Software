@@ -55,6 +55,7 @@ public class LoginApplication  {
     void onClickLogin(MouseEvent event) {
         String username = userName.getText().trim();
         String password = passward.getText().trim();
+        AuthService  authService = new AuthService();
         if (username.isEmpty() || password.isEmpty()) {
             errorLabel.setText("Please fill all the fields");
             return;
@@ -81,7 +82,6 @@ public class LoginApplication  {
                 //controller.setLibraryTableView();
                 controller.setLoans();
                 controller.setLabelMsgsgFine();
-
                 //***** Mohammed Dont Delete This*******
                  //This For Sending Real Email
                 /*
