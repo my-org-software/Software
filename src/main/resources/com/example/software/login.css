@@ -79,7 +79,7 @@
 
 .username-label {
     -fx-font-size: 14px;
-    -fx-text-fill: #A78D78;
+    -fx-text-fill: black;
     -fx-background-color: transparent;
 
     -fx-border-color: #A78D78;

@@ -30,7 +30,7 @@
                </image>
             </ImageView>
             <Label layoutX="75.0" layoutY="335.0" prefHeight="30.0" prefWidth="136.0" styleClass="noAccountLabel" text="Don't have an account ?" />
-            <Button fx:id="signUp" alignment="CENTER" contentDisplay="CENTER" layoutX="210.0" layoutY="335.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="66.0" styleClass="signUpBtn" stylesheets="@login.css" text="Sign Up" />
+            <Button fx:id="signUp" alignment="CENTER" contentDisplay="CENTER" layoutX="210.0" layoutY="335.0" mnemonicParsing="false" onMouseClicked="#onClickSignup" prefHeight="30.0" prefWidth="66.0" styleClass="signUpBtn" stylesheets="@login.css" text="Sign Up" />
             <Pane layoutX="400.0" prefHeight="400.0" prefWidth="400.0">
                <children>
                   <ImageView fitHeight="400.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">

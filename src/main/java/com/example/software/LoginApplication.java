@@ -26,18 +26,26 @@ import java.util.List;
  * and loads the appropriate user interface pages.
  * </p>
  */
-public class LoginApplication  {
-    /** Singleton repository instance for accessing library data. */
+public class LoginApplication {
+    /**
+     * Singleton repository instance for accessing library data.
+     */
     private Repository repo = Repository.getInstance();
-    /** Password input field from the login UI. */
+    /**
+     * Password input field from the login UI.
+     */
     @FXML
     private PasswordField passward;
 
-    /** Username input field from the login UI. */
+    /**
+     * Username input field from the login UI.
+     */
     @FXML
     private TextField userName;
 
-    /** Label to display error messages on the login UI. */
+    /**
+     * Label to display error messages on the login UI.
+     */
     @FXML
     private Label errorLabel;
 
@@ -55,13 +63,9 @@ public class LoginApplication  {
     void onClickLogin(MouseEvent event) {
         String username = userName.getText().trim();
         String password = passward.getText().trim();
-        AuthService  authService = new AuthService();
-        if (username.isEmpty() || password.isEmpty()) {
-            errorLabel.setText("Please fill all the fields");
-            return;
-        }
+        AuthService authService = new AuthService();
+        Person p = authService.login(username, password);
         try {
-            Person p = repo.checkPerson(username, password);
             if (p == null) {
                 errorLabel.setText("Username or password is incorrect");
                 return;
@@ -82,16 +86,36 @@ public class LoginApplication  {
                 //controller.setLibraryTableView();
                 controller.setLoans();
                 controller.setLabelMsgsgFine();
-                //***** Mohammed Dont Delete This*******
-                 //This For Sending Real Email
-                /*
-                EmailNotifier notifier = new EmailNotifier();
+                //***** Mohammed Dont Delete This******* لازم تعدلها اول ما يشغل البرنامج
+                //This For Sending Real Email
+/*                EmailNotifier notifier = new EmailNotifier();
                 repo.librarian.addObserver(notifier);
-                repo.librarian.checkOverdue(repo.getLoans());
-                */
+                repo.librarian.checkOverdue(repo.getLoans());*/
             } else {
                 throw new IllegalStateException("Unknown user type: " + p.getType());
             }
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root);
+            String css1 = this.getClass().getResource("application.css").toExternalForm();
+            String css2 = this.getClass().getResource("login.css").toExternalForm();
+            String css3 = this.getClass().getResource("style.css").toExternalForm();
+            scene.getStylesheets().addAll(css1, css2, css3);
+            stage.setResizable(false);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            errorLabel.setText("Failed to load the page. Please try again.");
+        }
+    }
+
+    @FXML
+    public void onClickSignup(MouseEvent event) throws IOException {
+        try {
+            FXMLLoader loader;
+            Parent root;
+            loader = new FXMLLoader(getClass().getResource("register-page.fxml"));
+            root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = new Scene(root);
             String css1 = this.getClass().getResource("application.css").toExternalForm();

@@ -12,10 +12,6 @@ public class AuthService {
 
     public boolean register(String fullName, String username, String password, String email) {
         if (fullName == null || username == null || password == null) return false;
-
-        if (username.trim().isEmpty() || password.length() < 4) return false;
-
-
         boolean exists = repo.getPersons().stream()
                 .anyMatch(p -> username.trim().equalsIgnoreCase(p.getUserName()));
         if (exists) return false;
