@@ -162,7 +162,7 @@ public class UserService {
             }
         }
         if (foundUser != null) {
-            String message = "The book: "+item.getTitle()+" you wanted to borrow has now been returned. You may proceed to borrow it if you'd like.";
+            String message = "The book: " + item.getTitle() + " you wanted to borrow has now been returned. You may proceed to borrow it if you'd like.";
             EmailNotifier notifier = new EmailNotifier();
             notifier.notify(foundUser, message);
             waitingList.remove(foundUser);
@@ -170,8 +170,8 @@ public class UserService {
         }
     }
 
-    public boolean searchLoan(String isbn,User user) {
-        if(repo.searchLoan(isbn).getUser().equals(user)){
+    public boolean searchLoan(String isbn, User user) {
+        if (repo.searchLoan(isbn).getUser().equals(user)) {
             return true;
         }
         return false;

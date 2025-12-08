@@ -50,10 +50,10 @@ public class Fine {
      * @param issueDate   the date the fine was issued
      * @param paid        the payment status of the fine
      */
-    public Fine(User user, double amount,Book book, String daysOverdue, LocalDate issueDate, boolean paid) {
+    public Fine(User user, double amount, Book book, String daysOverdue, LocalDate issueDate, boolean paid) {
         this.user = user;
         this.amount = amount;
-        this.book=book;
+        this.book = book;
         this.daysOverdue = daysOverdue;
         this.issueDate = issueDate;
         this.paid = paid;
@@ -87,12 +87,16 @@ public class Fine {
      *
      * @return the fine amount as a double
      */
-    public double getAmount() { return amount; }
+    public double getAmount() {
+        return amount;
+    }
 
     /**
      * Returns the user associated with this fine.
      *
      * @return the {@link User} who owes the fine
      */
-    public User getUser() { return user; }
+    public User getUser() {
+        return user;
+    }
 }
