@@ -84,7 +84,7 @@ public class LoginApplication {
                 UserController controller = loader.getController();
                 controller.setCurrentUser((User) p);
                 //controller.setLibraryTableView();
-                controller.setLoans();
+                controller.setLoans();//
                 controller.setLabelMsgsgFine();
                 //***** Mohammed Dont Delete This******* لازم تعدلها اول ما يشغل البرنامج
                 //This For Sending Real Email
