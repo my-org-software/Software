@@ -16,7 +16,7 @@ public class AuthService {
                 .anyMatch(p -> username.trim().equalsIgnoreCase(p.getUserName()));
         if (exists) return false;
 
-        User user = new User(fullName, username.trim(), password.trim(), email, Type.user);
+        User user = new User(fullName, username.trim(), password.trim(), email);
         repo.addPerson(user);
         return true;
     }

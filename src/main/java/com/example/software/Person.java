@@ -1,19 +1,5 @@
 package com.example.software;
 
-import javax.print.DocFlavor;
-import java.util.ResourceBundle;
-
-/**
- * Enum representing the type of a person in the library system.
- */
-enum Type {
-    /** Administrator type with full privileges. */
-    admin,
-
-    /** Regular user type with limited privileges. */
-    user,
-}
-
 /**
  * Abstract class representing a person in the library system.
  * <p>

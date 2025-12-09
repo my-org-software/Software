@@ -16,9 +16,8 @@ public class User extends Person {
      * @param fullName the full name of the user
      * @param userName the username for login
      * @param password the password for login
-     * @param type     the type of person (always {@link Type#user})
      */
-    public User(String fullName, String userName, String password,String email ,Type type) {
+    public User(String fullName, String userName, String password,String email) {
         super(fullName, userName, password,email ,Type.user);
         this.balance = 0;
         status = UserStatus.INACTIVE;
