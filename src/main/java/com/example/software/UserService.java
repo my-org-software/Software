@@ -16,12 +16,16 @@ public class UserService {
     /**
      * Singleton repository instance for accessing users, books, and loans.
      */
-    private final Repository repo = Repository.getInstance();
+    private final Repository repo;
 
     /**
      * Fine service for computing fines (currently unused, but available for future use).
      */
     private final FineService fineService = new FineService();
+
+    public UserService(Repository repo) {
+        this.repo = repo;
+    }
 
 
     /**
@@ -142,10 +146,6 @@ public class UserService {
 
     public void addUserToWaitingList(User user, Item item) {
         repo.addToWaitingList(user, item);
-    }
-
-    public void printAllWaitingUsers(User user) {
-        repo.printWaitingList(user);
     }
 
     public void removeUserFromWaitingList(User user) {

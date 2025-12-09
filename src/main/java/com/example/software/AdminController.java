@@ -23,15 +23,11 @@ import java.util.List;
 import java.util.Optional;
 
 public class AdminController {
-    /**
-     * Reference to the main repository (singleton pattern) that stores users, items, and system data.
-     */
-    private Repository repo = Repository.getInstance();
 
     /**
      * Service layer used for handling admin-related operations.
      */
-    private AdminService adminService = new AdminService();
+    private AdminService adminService = new AdminService(AppContext.repo);
 
     /**
      * The currently logged-in admin user.
@@ -309,7 +305,7 @@ public class AdminController {
         state.setCellValueFactory(new PropertyValueFactory<>("Status"));
 
         typeCombo.getItems().addAll(Category.Book, Category.CD);
-        numOfUserLabel.setText(Integer.toString((int) repo.getPersons().stream()
+        numOfUserLabel.setText(Integer.toString((int) AppContext.repo.getPersons().stream()
                 .filter(p -> p instanceof User)
                 .count()));
         setNumberOfItems();
@@ -358,7 +354,7 @@ public class AdminController {
                         alert1.setContentText("The User: " + user.getFullName() + " has been successfully removed");
                         alert1.showAndWait();
                         adminService.deleteUser(user);
-                        numOfUserLabel.setText(Integer.toString((int) repo.getPersons().stream()
+                        numOfUserLabel.setText(Integer.toString((int) AppContext.repo.getPersons().stream()
                                 .filter(p -> p instanceof User)
                                 .count()));
                         setTableUsers();

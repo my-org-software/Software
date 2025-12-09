@@ -38,7 +38,7 @@ public class UserController {
     /**
      * Service for user operations like borrowing items and checking loans.
      */
-    private UserService userService = new UserService();
+    private UserService userService = new UserService(AppContext.repo);
 
     /**
      * List of loans for the current user.
@@ -207,7 +207,6 @@ public class UserController {
                     }
                 }
             }
-            userService.printAllWaitingUsers(user);
         });
 
         tableLoans.setOnMouseClicked(event -> {

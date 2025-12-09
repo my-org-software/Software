@@ -30,7 +30,7 @@ public class LoginApplication {
     /**
      * Singleton repository instance for accessing library data.
      */
-    private Repository repo = Repository.getInstance();
+    private final Repository repo = AppContext.repo;
     /**
      * Password input field from the login UI.
      */

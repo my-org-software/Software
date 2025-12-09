@@ -1,7 +1,7 @@
 package com.example.software;
 
 public class AuthService {
-    private Repository repo = Repository.getInstance();
+    private final Repository repo=AppContext.repo ;
 
 
     public Person login(String username, String password) {

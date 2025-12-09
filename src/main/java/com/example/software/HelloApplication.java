@@ -1,5 +1,4 @@
 package com.example.software;
-import io.github.cdimascio.dotenv.Dotenv;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -11,7 +10,7 @@ import java.time.LocalDate;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        UserService userService = new UserService();
+        UserService userService = new UserService(AppContext.repo);
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("login-page3.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1200, 650);
         String css = this.getClass().getResource("application.css").toExternalForm();
@@ -32,16 +31,15 @@ public class HelloApplication extends Application {
         Loan l2 = new Loan(user, b2);
         l.getItem().setDueDate(LocalDate.now().minusDays(3));
         l1.getItem().setDueDate(LocalDate.now().minusDays(3));
-        Repository repo = Repository.getInstance();
-        repo.addPerson(user);
-        repo.addPerson(admin);
-        repo.addPerson(user1);
-        repo.addBook(b);
-        repo.addBook(b1);
-        repo.addBook(b2);
-        repo.addLoan(l);
-        repo.addLoan(l1);
-        repo.addLoan(l2);
+        AppContext.repo.addPerson(user);
+        AppContext.repo.addPerson(admin);
+        AppContext.repo.addPerson(user1);
+        AppContext.repo.addBook(b);
+        AppContext.repo.addBook(b1);
+        AppContext.repo.addBook(b2);
+        AppContext.repo.addLoan(l);
+        AppContext.repo.addLoan(l1);
+        AppContext.repo.addLoan(l2);
         userService.checkAndUpdateOverdue(user);
         userService.checkAndUpdateOverdue(user1);
     }

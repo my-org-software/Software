@@ -15,7 +15,11 @@ public class AdminService {
     /**
      * Reference to the main repository containing all users and items.
      */
-    private final Repository repo = Repository.getInstance();
+    private final Repository repo ;
+
+    public AdminService(Repository repo) {
+        this.repo=repo;
+    }
 
     /**
      * Adds a new book to the repository.
