@@ -408,8 +408,11 @@ public class AdminController {
      * whenever books are added, removed, or modified.
      * </p>
      */
+
+    ObservableList<Item> observableBooks = FXCollections.observableArrayList(adminService.getAllItems());
+
     public void SetTableViewBooks() {
-        ObservableList<Item> observableBooks = FXCollections.observableArrayList(adminService.getAllItems());
+        observableBooks.setAll(adminService.getAllItems());
         tableViewBooks.setItems(observableBooks);
     }
     public void setTableUsers() {
@@ -895,6 +898,7 @@ public class AdminController {
                             successAlert.setHeaderText(null);
                             successAlert.setContentText("The book was updated successfully!");
                             successAlert.showAndWait();
+                            SetTableViewBooks();
                         } else if ("NO_CHANGES".equals(updateResult)) {
                             Alert noChangeAlert = new Alert(Alert.AlertType.INFORMATION);
                             noChangeAlert.setTitle("No Changes");
@@ -1039,7 +1043,6 @@ public class AdminController {
         resetAdminPage();
         dashboardPane.setVisible(true);
         SetTableViewBooks();
-
     }
 
 
