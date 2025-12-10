@@ -18,13 +18,7 @@ public class Admin extends Person {//git
     public Admin(String fullName, String userName, String password,String email) {
         super(fullName, userName, password,email ,Type.admin);
     }
-    /**
-     * Default constructor that initializes an {@code Admin} with null fields.
-     * This may be used when setting fields later through setters or deserialization.
-     */
-    public Admin() {
-        super(null, null, null, null,Type.admin);
-    }
+
 }
 
 
