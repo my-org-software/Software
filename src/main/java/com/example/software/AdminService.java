@@ -145,6 +145,7 @@ public class AdminService {
         locatedBook.setTitle(newTitle);
         locatedBook.setAuthor(newAuthor);
         locatedBook.setIsbn(newIsbn);
+
         return "SUCCESS";
     }
 
