@@ -1,23 +1,15 @@
 package com.example.software;
-
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 /**
  * Controller class for handling the login functionality of the library application.
@@ -63,7 +55,7 @@ public class LoginApplication {
     void onClickLogin(MouseEvent event) {
         String username = userName.getText().trim();
         String password = passward.getText().trim();
-        AuthService authService = new AuthService();
+        AuthService authService = new AuthService(AppContext.repo);
         Person p = authService.login(username, password);
         try {
             if (p == null) {
