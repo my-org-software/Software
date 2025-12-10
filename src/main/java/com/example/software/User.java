@@ -23,15 +23,6 @@ public class User extends Person {
         status = UserStatus.INACTIVE;
     }
 
-    /**
-     * Constructs an empty user with null fields.
-     * Type is set to {@link Type#user}.
-     */
-    public User() {
-        super(null, null, null, null,Type.user);
-        balance = 0;
-    }
-
     public double getBalance() {
         return balance;
     }
