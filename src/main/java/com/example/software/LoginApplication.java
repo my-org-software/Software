@@ -74,6 +74,7 @@ public class LoginApplication {
                 loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
                 root = loader.load();
                 UserController controller = loader.getController();
+                controller.setupLoanRowFactory();
                 controller.setCurrentUser((User) p);
                 //controller.setLibraryTableView();
                 controller.setLoans();//

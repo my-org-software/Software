@@ -119,8 +119,7 @@ public class UserController {
      * </p>
      */
     public void initialize() {
-        setupLoanRowFactory();
-
+        /*setupLoanRowFactory();*/
 
         colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
         colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
@@ -424,7 +423,7 @@ public class UserController {
 
     }
 
-    private void setupLoanRowFactory() {
+    public void setupLoanRowFactory() {
         tableLoans.setRowFactory(tv -> new TableRow<Loan>() {
             @Override
             protected void updateItem(Loan loan, boolean empty) {
