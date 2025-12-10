@@ -13,16 +13,6 @@ enum Status {
 }
 
 /**
- * Represents the category of a library {@link Item}.
- */
-enum Category {
-    /** The item is a book. */
-    Book,
-    /** The item is a CD. */
-    CD,
-}
-
-/**
  * Abstract class representing a generic item in the library.
  * <p>
  * Provides common properties and methods for books, CDs, or any other borrowable items.
