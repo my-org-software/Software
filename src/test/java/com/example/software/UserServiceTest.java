@@ -18,10 +18,8 @@ public class UserServiceTest {
 
     @BeforeEach
     public void setup() {
-        // إنشاء mock للRepository
         repoMock = mock(Repository.class);
 
-        // إنشاء UserService مع mock
         userService = new UserService(repoMock);
 
         user = new User("Ali", "Hassan", "ali123", "al@gmail");
@@ -30,20 +28,14 @@ public class UserServiceTest {
 
     @Test
     public void testBorrowItem_Success() {
-        // إعداد الحالة: الكتاب غير مستعار
         book.setStatus(Status.Not_borrowed);
-
         boolean result = userService.borrowItem(user, book);
-
         assertTrue(result);
-
-        // التأكد من أن repo.addLoan تم استدعاؤه مرة واحدة
         verify(repoMock, times(1)).addLoan(any(Loan.class));
     }
 
     @Test
     public void testGetUserLoans() {
-        // إعداد قائمة Loans في repo mock
         Loan loan1 = new Loan(user, book);
         List<Loan> loans = new ArrayList<>();
         loans.add(loan1);
@@ -58,7 +50,6 @@ public class UserServiceTest {
 
     @Test
     public void testCheckItemInWaitingList() {
-        // إعداد waiting list
         HashMap<User, Item> waitingList = new HashMap<>();
         waitingList.put(user, book);
 
@@ -66,7 +57,6 @@ public class UserServiceTest {
 
         userService.checkItemInWaitingList(book);
 
-        // التأكد من أن المستخدم أزيل من waiting list
         assertFalse(waitingList.containsKey(user));
     }
 }
