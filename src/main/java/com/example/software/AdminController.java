@@ -409,11 +409,11 @@ public class AdminController {
      * </p>
      */
 
-    ObservableList<Item> observableBooks = FXCollections.observableArrayList(adminService.getAllItems());
+    private ObservableList<Item> observableItems = FXCollections.observableArrayList(adminService.getAllItems());
 
     public void SetTableViewBooks() {
-        observableBooks.setAll(adminService.getAllItems());
-        tableViewBooks.setItems(observableBooks);
+        observableItems.setAll(adminService.getAllItems());
+        tableViewBooks.setItems(observableItems);
     }
     public void setTableUsers() {
         ObservableList<User> observableUser= FXCollections.observableArrayList(adminService.getUsers());
