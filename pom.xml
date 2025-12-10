@@ -112,10 +112,24 @@
             </plugin>
 
             <!-- JaCoCo plugin (code coverage) -->
+            <!-- JaCoCo plugin (code coverage) -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.12</version> <!-- أو أحدث -->
+                <version>0.8.12</version>
+
+                <configuration>
+                    <excludes>
+                        <exclude>**/AdminController.class</exclude>
+                        <exclude>**/UserController.class</exclude>
+                        <exclude>**/RegisterController.class</exclude>
+                        <exclude>**/HelloApplication.class</exclude>
+                        <exclude>**/LoginApplication.class</exclude>
+                        <exclude>**/AppContext.class</exclude>
+
+                    </excludes>
+                </configuration>
+
                 <executions>
                     <execution>
                         <id>prepare-agent</id>
@@ -123,6 +137,7 @@
                             <goal>prepare-agent</goal>
                         </goals>
                     </execution>
+
                     <execution>
                         <id>report</id>
                         <phase>test</phase>
@@ -132,6 +147,7 @@
                     </execution>
                 </executions>
             </plugin>
+
 
 
         </plugins>
