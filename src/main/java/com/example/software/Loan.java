@@ -114,11 +114,11 @@ public class Loan {
         this.returned = returned;
     }
 
-    /**
+/*    *//**
      * Returns a string representation of the loan details.
      *
      * @return a formatted string containing user, item, borrow date, due date, return status, and overdue days
-     */
+     *//*
     @Override
     public String toString() {
         return "Loan Details {" +
@@ -129,7 +129,7 @@ public class Loan {
                 "\n  Returned: " + (returned ? "Yes" : "No") +
                 "\n  Overdue Days: " + getRemiringLoan() +
                 "\n}";
-    }
+    }*/
 
     /**
      * Returns the title of the borrowed item.

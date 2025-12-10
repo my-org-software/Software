@@ -14,7 +14,7 @@ public class UserServiceTest {
     private Repository repoMock;
     private UserService userService;
     private User user;
-    private Book book;//
+    private Book book;
 
     @BeforeEach
     public void setup() {

@@ -1,6 +1,4 @@
 package com.example.software;
-
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -9,12 +7,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-
 import java.io.IOException;
-import java.util.Optional;
-
 public class RegisterController {
-    private final AuthService authService = new AuthService();
+    private final AuthService authService = new AuthService(AppContext.repo);
 
     @FXML
     private TextField fullNameField;
