@@ -14,7 +14,7 @@ public class Admin extends Person {
      * @param fullName the full name of the admin
      * @param userName the username used for authentication
      * @param password the password used for authentication
-     * @param type     the type/category of the user (inherited from {@link Person})
+
      */
     public Admin(String fullName, String userName, String password,String email) {
         super(fullName, userName, password,email ,Type.admin);
