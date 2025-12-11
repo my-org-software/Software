@@ -45,6 +45,8 @@ public class Loan {
 
     }
 
+
+
     /**
      * Sets whether the loan is overdue.
      *
@@ -204,4 +206,6 @@ public class Loan {
         }
         return ""+fineService.computeFine(this);
     }
+
+
 }
