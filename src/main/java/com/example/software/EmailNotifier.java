@@ -33,7 +33,7 @@ class EmailNotifier implements Observer {
         System.out.println("Email sent successfully");
     }
 
-    public void notify(User user,Item item) {
+/*    public void notify(User user,Item item) {
         emailSender.sendEmail(user.getEmail(), "Library Notification","Good news! The book: "+item.getTitle()+" you were waiting for has just been returned. Feel free to borrow it anytime.");
-    }
+    }*/
 }
