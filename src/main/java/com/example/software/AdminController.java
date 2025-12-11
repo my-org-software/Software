@@ -177,7 +177,7 @@ public class AdminController {
     @FXML
     private TextField isbnCD;
 
-    private static final String CD_NOT_FOUND="CD Not Found";
+    private static final String CD_NOT_FOUND = "CD Not Found";
 
     private ObservableList<Item> observableItems =
             FXCollections.observableArrayList(adminService.getAllItems());
@@ -533,16 +533,13 @@ public class AdminController {
     @FXML
     public void updateItemBtnClick(MouseEvent event) {
         event.consume();
-        try {
-            Category type = typeCombo.getValue();
-            if (type == Category.BOOK) {
-                updateBook();
-            } else if (type == Category.CD) {
-                updateCd();
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+        Category type = typeCombo.getValue();
+        if (type == Category.BOOK) {
+            updateBook();
+        } else if (type == Category.CD) {
+            updateCd();
         }
+
     }
 
     private void updateBook() {

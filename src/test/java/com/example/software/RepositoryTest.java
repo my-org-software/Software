@@ -68,22 +68,6 @@ import static org.junit.jupiter.api.Assertions.*;
         assertEquals("1", repo.getBooks().get(0).getIsbn());
     }
 
-/*
-    @Test
-    void addCD_ShouldAddSuccessfully() {
-
-        User user = new User("John", "Doe","123","jo@gmail.com");
-
-        Book book = new Book("Test Book", "Author", "123");
-        CD cd = new CD("Test CD", "Artist", "456");
-        repo.addUser(user);
-        repo.addBook(book);
-        repo.addCD(cd);
-
-        assertEquals(1, repo.getCDs().size());
-        assertEquals("2", repo.getCDs().get(0).getIsbn());
-    }
-*/
 
     @Test
     void searchBook_ShouldReturnCorrectBook() {
