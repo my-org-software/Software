@@ -69,7 +69,7 @@ public class LoginApplication {
                 root = loader.load();
                 AdminController controller = loader.getController();
                 controller.setCurrentAdmin((Admin) p);
-                controller.SetTableViewBooks();
+                controller.setTableViewBooks();
             } else if (p.getType() == Type.user) {
                 loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
                 root = loader.load();

@@ -273,7 +273,9 @@ public class AdminController {
     @FXML
     private Label labelMsg;
 
+    private static final String THIS_ACTION_CANNOT_BE_UNDONE ="This action cannot be undone.";
 
+    private static final String DELETE_CONFIRMATION ="Delete Confirmation";
     /**
      * Initializes the admin dashboard table by configuring all table columns.
      * <p>
@@ -296,7 +298,7 @@ public class AdminController {
      * This method is automatically invoked by JavaFX after the FXML components are loaded.
      * </p>
      */
-    public void initialize() {  //set columns of the table view in amin page --> dashboard
+    public void initialize() {
 
         fullName.setCellValueFactory(new PropertyValueFactory<>("fullName"));
         userName.setCellValueFactory(new PropertyValueFactory<>("userName"));
@@ -338,14 +340,15 @@ public class AdminController {
             }
         });
         tableViewUsers.setOnMouseClicked(mouseEvent ->  {
+
             if (mouseEvent.getClickCount() == 2) {
                 User user = tableViewUsers.getSelectionModel().getSelectedItem();
                 Alert alert;
                 if (user.getStatus().equals(UserStatus.INACTIVE)) {
                     alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle("Delete Confirmation");
+                    alert.setTitle(DELETE_CONFIRMATION);
                     alert.setHeaderText("Are you sure you want to delete this User?");
-                    alert.setContentText("This action cannot be undone.");
+                    alert.setContentText(THIS_ACTION_CANNOT_BE_UNDONE);
                     Optional<ButtonType> result = alert.showAndWait();
                     if (result.isPresent() && result.get() == ButtonType.OK) {
                         javafx.scene.control.Alert alert1 = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
@@ -411,7 +414,7 @@ public class AdminController {
 
     private ObservableList<Item> observableItems = FXCollections.observableArrayList(adminService.getAllItems());
 
-    public void SetTableViewBooks() {
+    public void setTableViewBooks() {
         observableItems.setAll(adminService.getAllItems());
         tableViewBooks.setItems(observableItems);
     }
@@ -788,9 +791,9 @@ public class AdminController {
             if (typeCombo.getValue() == Category.Book) {
                 if (LocatedBook != null) {
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle("Delete Confirmation");
+                    alert.setTitle(DELETE_CONFIRMATION);
                     alert.setHeaderText("Are you sure you want to delete this book?");
-                    alert.setContentText("This action cannot be undone.");
+                    alert.setContentText(THIS_ACTION_CANNOT_BE_UNDONE);
                     Optional<ButtonType> result = alert.showAndWait();
 
                     if (result.isPresent() && result.get() == ButtonType.OK) {
@@ -811,9 +814,9 @@ public class AdminController {
             } else if (typeCombo.getValue()==Category.CD) {
                 if (LocatedCD != null) {
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle("Delete Confirmation");
+                    alert.setTitle(DELETE_CONFIRMATION);
                     alert.setHeaderText("Are you sure you want to delete this cd?");
-                    alert.setContentText("This action cannot be undone.");
+                    alert.setContentText(THIS_ACTION_CANNOT_BE_UNDONE);
                     Optional<ButtonType> result = alert.showAndWait();
 
                     if (result.isPresent() && result.get() == ButtonType.OK) {
@@ -898,7 +901,7 @@ public class AdminController {
                             successAlert.setHeaderText(null);
                             successAlert.setContentText("The book was updated successfully!");
                             successAlert.showAndWait();
-                            SetTableViewBooks();
+                            setTableViewBooks();
                         } else if ("NO_CHANGES".equals(updateResult)) {
                             Alert noChangeAlert = new Alert(Alert.AlertType.INFORMATION);
                             noChangeAlert.setTitle("No Changes");
@@ -1031,7 +1034,7 @@ public class AdminController {
     /**
      * Displays the dashboard pane and hides other UI sections.
      * <p>
-     * This method also refreshes the book table view by calling {@link #SetTableViewBooks()}.
+     * This method also refreshes the book table view by calling {@link #setTableViewBooks()}.
      * </p>
      *
      * @param event the mouse event triggered when the user selects the dashboard
@@ -1042,7 +1045,7 @@ public class AdminController {
         labelMsg.setText("Welcome To Dashboard");
         resetAdminPage();
         dashboardPane.setVisible(true);
-        SetTableViewBooks();
+        setTableViewBooks();
     }
 
 
@@ -1080,7 +1083,7 @@ public class AdminController {
     }
 
     @FXML
-    public void displayUsers(MouseEvent event) throws IOException {
+    public void displayUsers(MouseEvent event) {
         labelMsg.setText("Unregistered Users");
         resetAdminPage();
         List<User>users = adminService.getUsers();
