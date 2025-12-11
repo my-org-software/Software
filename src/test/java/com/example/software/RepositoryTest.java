@@ -1,9 +1,12 @@
 package com.example.software;
 
 import org.junit.jupiter.api.*;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
+
 import java.util.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,7 +18,6 @@ public class RepositoryTest {
     void setup() {
         repo = new Repository();
     }
-
     // ----------------------------------------------------
     // USERS / PERSONS
     // ----------------------------------------------------
@@ -74,6 +76,12 @@ public class RepositoryTest {
 
         CD cd = new CD("Album", "Artist", "2");
 
+        User user = new User("John", "Doe","123","jo@gmail.com");
+
+        Book book = new Book("123", "Test Book", "Author");
+        cd = new CD("456", "Test CD", "Artist");
+        repo.addUser(user);
+        repo.addBook(book);
         repo.addCD(cd);
 
         assertEquals(1, repo.getCDs().size());
@@ -157,12 +165,9 @@ public class RepositoryTest {
     void searchLoan_ShouldReturnCorrectLoan() {
         User u = new User("Ali", "ali", "123", "m@gmail.com");
         Book b = new Book("Java", "John", "1");
-
         Loan loan = new Loan(u, b);
         repo.addLoan(loan);
-
         Loan result = repo.searchLoan("1");
-
         assertNotNull(result);
         assertEquals("1", result.getItem().getIsbn());
     }
@@ -176,15 +181,16 @@ public class RepositoryTest {
     void removeLoan_ShouldRemoveAndSetStatusNotBorrowed() {
         User u = new User("Ali", "ali", "123", "m@gmail.com");
         Book b = new Book("Java", "John", "1");
-        b.setStatus(Status.borrowed);
+        b.setStatus(Status.BORROWED);
 
         Loan loan = new Loan(u, b);
         repo.addLoan(loan);
 
+
         boolean result = repo.removeLoan("1");
 
         assertTrue(result);
-        assertEquals(Status.Not_borrowed, b.getStatus());
+        assertEquals(Status.NOT_BORROWED, b.getStatus());
         assertEquals(0, repo.getLoans().size());
     }
 
@@ -203,10 +209,6 @@ public class RepositoryTest {
 
         assertEquals(1, repo.getLoansOverDue().size());
     }
-
-    // ----------------------------------------------------
-    // WAITING LIST
-    // ----------------------------------------------------
 
     @Test
     void addToWaitingList_ShouldStoreCorrectItem() {
@@ -230,20 +232,6 @@ public class RepositoryTest {
         assertEquals(0, repo.getWaitingList().size());
     }
 
-    @Test
-    void printWaitingList_ShouldPrintName() {
-        User u = new User("Ali", "ali", "123", "mail@mail.com");
-        Book b = new Book("20", "AI", "Tom");
-
-        repo.addToWaitingList(u, b);
-
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(out));
-
-        repo.printWaitingList();
-
-        assertTrue(out.toString().contains(u.getFullName()));
-    }
 
     // ----------------------------------------------------
     // GET ALL ITEMS

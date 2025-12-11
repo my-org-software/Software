@@ -411,19 +411,22 @@ class AdminServiceTest {
     // =====================================================================
 
     @Test
-    void getBorrowedItems_ShouldReturnOnlyBorrowedItems() {
-        Book b1 = new Book("T1", "A1", "111");
-        b1.setStatus(Status.borrowed);
+
+    void getBorrowedItems_ShouldReturnOnlyBorrowed() {
+        Book book1 = new Book("Title1", "Author1", "111");
+        book1.setStatus(Status.BORROWED);
+        Book book2 = new Book("Title2", "Author2", "222");
+        book2.setStatus(Status.NOT_BORROWED);
 
         Book b2 = new Book("T2", "A2", "222");
-        b2.setStatus(Status.Not_borrowed);
+        b2.setStatus(Status.NOT_BORROWED);
 
-        when(repoMock.getItems()).thenReturn(List.of(b1, b2));
+        when(repoMock.getItems()).thenReturn(List.of(book1, b2));
 
         List<Item> result = adminService.getBorrowedItems();
 
         assertEquals(1, result.size());
-        assertEquals(b1, result.get(0));
+        assertEquals(book1, result.get(0));
 
         assertEquals("1", adminService.getNumberOfBorrowedItems());
     }

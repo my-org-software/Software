@@ -16,7 +16,7 @@ public class Book extends Item{
     /**
      * Constructs a new Book with the specified title, author, and ISBN.
      * <p>
-     * Sets the category to {@link Category#Book}.
+     * Sets the category to {@link Category#BOOK}.
      * </p>
      *
      * @param title  the title of the book
@@ -26,7 +26,7 @@ public class Book extends Item{
     public Book(String title, String author, String isbn) {
         super(title, isbn);
         this.author = author;
-        this.category = Category.Book;
+        category = Category.BOOK;
     }
 
 
@@ -55,19 +55,5 @@ public class Book extends Item{
      */
     public void setAuthor(String author) { this.author = author; }
 
-
-/*    *//**
-     * Returns a string representation of the book.
-     *
-     * @return a string containing title, author, and due days
-     *//*
-    @Override
-    public String toString() {
-        return "Book{" +
-                "title='" + getTitle() + '\'' +
-                ", author='" + author + '\'' +
-                ", dueDays=" + getDueDays() +
-                '}';
-    }*/
 
 }

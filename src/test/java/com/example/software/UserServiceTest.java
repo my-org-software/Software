@@ -11,7 +11,7 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class UserServiceTest {
+class UserServiceTest {
 
     private Repository repoMock;
     private UserService userService;
@@ -36,8 +36,9 @@ public class UserServiceTest {
     // -------------------------------------------------------------
     @Test
     void borrowItem_ShouldReturnTrue_WhenItemIsAvailable() {
-        Book book = new Book("123", "Java", "John");
-        book.setStatus(Status.Not_borrowed);
+
+        Book book = new Book("123", "Java Programming", "John Doe");
+        book.setStatus(Status.NOT_BORROWED);
 
         boolean result = userService.borrowItem(user, book);
 
@@ -46,8 +47,9 @@ public class UserServiceTest {
 
     @Test
     void borrowItem_ShouldSaveLoan_WhenItemIsAvailable() {
-        Book book = new Book("123", "Java", "John");
-        book.setStatus(Status.Not_borrowed);
+
+        Book book = new Book("123", "Java Programming", "John Doe");
+        book.setStatus(Status.NOT_BORROWED);
 
         ArgumentCaptor<Loan> captor = ArgumentCaptor.forClass(Loan.class);
 
@@ -62,8 +64,8 @@ public class UserServiceTest {
 
     @Test
     void borrowItem_ShouldReturnFalse_WhenItemIsAlreadyBorrowed() {
-        Book book = new Book("123", "Java", "John");
-        book.setStatus(Status.borrowed);
+        Book book = new Book("123", "Java Programming", "John Doe");
+        book.setStatus(Status.BORROWED);
 
         boolean result = userService.borrowItem(user, book);
 
@@ -97,15 +99,10 @@ public class UserServiceTest {
 
         assertNotSame(repoMock.getItems(), list);
     }
-
-    // -------------------------------------------------------------
-    // checkAndUpdateOverdue()
-    // -------------------------------------------------------------
     @Test
     void checkAndUpdateOverdue_ShouldNotMarkLoan_WhenNotOverdue() {
         Book book = new Book("1", "A", "X");
         Loan loan = new Loan(user, book);
-        // نضبط الـ dueDate بعد إنشاء الـ Loan (لأن الconstructor قد يغيرها)
         book.setDueDate(LocalDate.now().plusDays(3));
 
         doReturn(new ArrayList<>(List.of(loan))).when(userService).getUserLoans(user);
@@ -285,10 +282,6 @@ public class UserServiceTest {
 
         assertFalse(map.containsKey(user));
     }
-
-    // -------------------------------------------------------------
-    // searchLoan()
-    // -------------------------------------------------------------
     @Test
     void searchLoan_ShouldReturnTrue_WhenLoanBelongsToUser() {
         Loan loan = new Loan(user, new Book("1", "A", "X"));

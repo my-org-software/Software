@@ -64,24 +64,22 @@ public class LoginApplication {
             }
             FXMLLoader loader;
             Parent root;
-            if (p.getType() == Type.admin) {
+            if (p.getType() == Type.ADMIN) {
                 loader = new FXMLLoader(getClass().getResource("admin-page.fxml"));
                 root = loader.load();
                 AdminController controller = loader.getController();
-                controller.setCurrentAdmin((Admin) p);
                 controller.setTableViewBooks();
-            } else if (p.getType() == Type.user) {
+            } else if (p.getType() == Type.USER) {
                 loader = new FXMLLoader(getClass().getResource("user-page.fxml"));
                 root = loader.load();
                 UserController controller = loader.getController();
                 controller.setupLoanRowFactory();
                 controller.setCurrentUser((User) p);
-                //controller.setLibraryTableView();
                 controller.setLoans();//
                 controller.setLabelMsgsgFine();
                 //***** Mohammed Dont Delete This******* لازم تعدلها اول ما يشغل البرنامج
                 //This For Sending Real Email
-/*                EmailNotifier notifier = new EmailNotifier();
+ /*               EmailNotifier notifier = new EmailNotifier();
                 repo.librarian.addObserver(notifier);
                 repo.librarian.checkOverdue(repo.getLoans());*/
             } else {

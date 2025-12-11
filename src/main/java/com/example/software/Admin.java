@@ -16,7 +16,7 @@ public class Admin extends Person {
      * @param password the password used for authentication
      */
     public Admin(String fullName, String userName, String password,String email) {
-        super(fullName, userName, password,email ,Type.admin);
+        super(fullName, userName, password,email ,Type.ADMIN);
     }
 
 }

@@ -6,10 +6,10 @@ import org.mockito.Mockito;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class UserTest {
+class UserTest {
 
     @Test
-    public void testUserBalanceAndStatus() {
+    void testUserBalanceAndStatus() {
         User user = new User("Mohammad Ali", "mohammad", "1234", "mohammad@example.com");
         assertEquals(0.0, user.getBalance());
         assertEquals(UserStatus.INACTIVE, user.getStatus());
@@ -20,7 +20,7 @@ public class UserTest {
     }
 
     @Test
-    public void testUserWithNotificationService() {
+    void testUserWithNotificationService() {
         EmailNotifier notificationService = Mockito.mock(EmailNotifier.class);
         User user = new User("Mohammad Ali", "mohammad", "1234", "mohammad@example.com");
         user.setStatus(UserStatus.ACTIVE);

@@ -9,6 +9,6 @@ class AdminTest {
         Admin admin = new Admin("Admin", "admin", "password", "email@gm.com");
         assertNotNull(admin);
         assertEquals("admin", admin.getUserName());
-        assertEquals(Type.admin, admin.getType());
+        assertEquals(Type.ADMIN, admin.getType());
     }
 }

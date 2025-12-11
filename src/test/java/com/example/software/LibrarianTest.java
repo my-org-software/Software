@@ -10,7 +10,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class LibrarianTest {
+ class LibrarianTest {
 
     @Test
     void addObserver_ShouldAddObserverToList() {

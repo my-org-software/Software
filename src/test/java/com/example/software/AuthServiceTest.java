@@ -3,10 +3,10 @@ import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.Arrays;
-public class AuthServiceTest {
+class AuthServiceTest {
 
     @Test
-    public void testLoginSuccess() {
+     void testLoginSuccess() {
         Repository mockRepo = mock(Repository.class);
         AuthService authService = new AuthService(mockRepo);
 
@@ -21,7 +21,7 @@ public class AuthServiceTest {
     }
 
     @Test
-    public void testLoginWithNullValues() {
+     void testLoginWithNullValues() {
         Repository mockRepo = mock(Repository.class);
         AuthService authService = new AuthService(mockRepo);
 
@@ -31,7 +31,7 @@ public class AuthServiceTest {
     }
 
     @Test
-    public void testRegisterSuccess() {
+     void testRegisterSuccess() {
         Repository mockRepo = mock(Repository.class);
         AuthService authService = new AuthService(mockRepo);
 
@@ -44,7 +44,7 @@ public class AuthServiceTest {
     }
 
     @Test
-    public void testRegisterFailsIfUserExists() {
+     void testRegisterFailsIfUserExists() {
         Repository mockRepo = mock(Repository.class);
         AuthService authService = new AuthService(mockRepo);
 
@@ -58,7 +58,7 @@ public class AuthServiceTest {
     }
 
     @Test
-    public void testRegisterFailsIfNullValues() {
+     void testRegisterFailsIfNullValues() {
         Repository mockRepo = mock(Repository.class);
         AuthService authService = new AuthService(mockRepo);
 

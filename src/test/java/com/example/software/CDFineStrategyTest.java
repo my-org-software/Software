@@ -4,10 +4,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class CDFineStrategyTest {
+ class CDFineStrategyTest {
 
     @Test
-    public void testNoOverdueLoan() {
+     void testNoOverdueLoan() {
         Loan mockLoan = mock(Loan.class);
         when(mockLoan.getOverdue()).thenReturn(false);
 
@@ -18,7 +18,7 @@ public class CDFineStrategyTest {
     }
 
     @Test
-    public void testOverdueLoanWithCD() {
+     void testOverdueLoanWithCD() {
         Loan mockLoan = mock(Loan.class);
         CD mockCD = mock(CD.class);
 
@@ -32,7 +32,7 @@ public class CDFineStrategyTest {
     }
 
     @Test
-    public void testOverdueLoanWithNonCDItem() {
+     void testOverdueLoanWithNonCDItem() {
         Loan mockLoan = mock(Loan.class);
         Item mockBook = mock(Item.class); // مش CD
 

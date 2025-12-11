@@ -7,7 +7,7 @@ enum Category {
     /**
      * The item is a book.
      */
-    Book,
+    BOOK,
     /**
      * The item is a CD.
      */

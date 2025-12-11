@@ -46,19 +46,17 @@
 }
 
 
-
-/* تأثير عند الضغط (pressed) */
 .signUpBtn:pressed {
     -fx-scale-x: 0.95;
     -fx-scale-y: 0.95;
 }
 
 .noAccountLabel {
-    -fx-font-size: 12px;                     /* حجم الخط صغير */
-    -fx-font-weight: normal;                 /* سماكة عادية */
-    -fx-font-family: "Segoe UI", sans-serif; /* خط عصري */
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+    -fx-font-family: "Segoe UI", sans-serif;
     -fx-text-fill: #291coe;
-    -fx-alignment: center;                   /* توسيط النص */
+    -fx-alignment: center;
 }
 .noAccountLabel:hover {
     -fx-text-fill: #a78d78;
@@ -88,27 +86,6 @@
     -fx-background-radius: 8;
 }
 
-/*
-.custom-btn {
-    -fx-background-color: transparent;
-    -fx-text-fill: #666666;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-padding: 6 12;
-
-    -fx-border-color: transparent transparent transparent #A78D78;
-    -fx-border-width: 0 5px 0 0;
-    -fx-border-radius: 0;
-}*/
-
-/* عند الضغط */
-/*
-.custom-btn:pressed {
-    -fx-text-fill: #A78D78;
-}
-*/
-/*******************************************************/
-
 .my-button {
     -fx-text-fill: gray;
     -fx-border-width: 0 5px 2px 0;
@@ -122,10 +99,9 @@
 
 
 .my-button:focused {
-   /* -fx-text-fill: #837061FF;
-    -fx-border-color: transparent #A78D78 #666 transparent;*/
-    -fx-text-fill: white;                  /* النص أبيض */
-    -fx-background-color: #A78D78;         /* الخلفية A78D78 */
+    -fx-border-color: transparent #A78D78 #666 transparent;
+    -fx-text-fill: white;
+    -fx-background-color: #A78D78;
     -fx-border-color: #A78D78 #A78D78 #A78D78 #A78D78;
 }
 

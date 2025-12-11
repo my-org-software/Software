@@ -1,8 +1,5 @@
 package com.example.software;
-
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Service class that handles administrative operations related to books and users.
@@ -15,10 +12,10 @@ public class AdminService {
     /**
      * Reference to the main repository containing all users and items.
      */
-    private final Repository repo ;
+    private final Repository repo;
 
     public AdminService(Repository repo) {
-        this.repo=repo;
+        this.repo = repo;
     }
 
     public boolean addBook(String title, String author, String isbn) {
@@ -91,15 +88,12 @@ public class AdminService {
     }
 
     public List<User> getUsers() {
-        List<Person> p = repo.getPersons();
-        List<User> us = new ArrayList<>();
-        for (Person p1 : p) {
-            if (p1 instanceof User) {
-                us.add((User) p1);
-            }
-        }
-        return us;
+        return repo.getPersons().stream()
+                .filter(User.class::isInstance)
+                .map(User.class::cast)
+                .toList();
     }
+
 
     /**
      * Returns the total number of books in the system.
@@ -182,13 +176,13 @@ public class AdminService {
     }
 
 
-
     public List<Item> getBorrowedItems() {
         return repo.getItems()
                 .stream()
                 .filter(Item::isBorrowed)
-                .collect(Collectors.toList());
+                .toList();
     }
+
 
     public String getNumberOfBorrowedItems() {
         return getBorrowedItems().size() + "";
@@ -211,13 +205,13 @@ public class AdminService {
     public boolean deleteUser(User user) {
         if (user == null) {//
             return false;
-        }else{
+        } else {
             List<Person> persons = repo.getPersons();
             User u = searchUser(user);
             if (u != null) {
                 persons.remove(u);
                 return true;
-            }else {
+            } else {
                 return false;
             }
         }

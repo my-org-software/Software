@@ -46,7 +46,7 @@
                         <Button fx:id="cdBtn" layoutX="125.0" mnemonicParsing="false" onMouseClicked="#cdBtnClick" prefHeight="25.0" prefWidth="125.0" styleClass="category-btn" text="CD" />
                      </children>
                   </Pane>
-                  <Label fx:id="InfoTxt_Add" alignment="CENTER" layoutX="303.0" layoutY="326.0" prefHeight="17.0" prefWidth="248.0" textAlignment="CENTER" />
+                  <Label fx:id="infoTxtAdd" alignment="CENTER" layoutX="303.0" layoutY="326.0" prefHeight="17.0" prefWidth="248.0" textAlignment="CENTER" />
                   <Label alignment="CENTER" layoutX="300.0" prefHeight="44.0" prefWidth="250.0" styleClass="category-btn" stylesheets="@user.css" text="Creat Book\CD">
                      <font>
                         <Font size="23.0" />
@@ -102,13 +102,13 @@
                <children>
                   <TableView fx:id="tableViewBooks" prefHeight="435.0" prefWidth="985.0" stylesheets="@table.css">
                      <columns>
-                        <TableColumn fx:id="TypeCol" prefWidth="140.71428571428572" resizable="false" text="Type" />
-                        <TableColumn fx:id="ISBCol" prefWidth="140.71428571428572" resizable="false" text="ISB" />
-                        <TableColumn fx:id="TitleCol" prefWidth="140.71428571428572" resizable="false" text="Titile" />
-                        <TableColumn fx:id="AuthorCol" prefWidth="140.71428571428572" resizable="false" text="Author" />
-                        <TableColumn fx:id="ArtistCol" prefWidth="140.71428571428572" text="Artist" />
-                        <TableColumn fx:id="DueDateCol" prefWidth="140.0" text="DueDate" />
-                        <TableColumn fx:id="StatusCol" prefWidth="140.71428571428572" resizable="false" text="Status" />
+                        <TableColumn fx:id="typeColumn" prefWidth="140.71428571428572" resizable="false" text="Type" />
+                        <TableColumn fx:id="isbnColumn" prefWidth="140.71428571428572" resizable="false" text="ISB" />
+                        <TableColumn fx:id="titleColumn" prefWidth="140.71428571428572" resizable="false" text="Titile" />
+                        <TableColumn fx:id="authorColumn" prefWidth="140.71428571428572" resizable="false" text="Author" />
+                        <TableColumn fx:id="artistColumn" prefWidth="140.71428571428572" text="Artist" />
+                        <TableColumn fx:id="dueDateColumn" prefWidth="140.0" text="DueDate" />
+                        <TableColumn fx:id="statusTableColumn" prefWidth="140.71428571428572" resizable="false" text="Status" />
                      </columns>
                      <cursor>
                         <Cursor fx:constant="HAND" />
