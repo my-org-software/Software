@@ -14,7 +14,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
@@ -23,8 +27,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
-import javafx.scene.control.*;
 
 /**
  * Controller class for the user interface in the library system.
@@ -109,24 +111,44 @@ public class UserController {
     @FXML
     private TableColumn<Loan, String> dueDateLoan;
     @FXML
-    private TableColumn<Loan, String> fine;//
-    
-    private static final String TITLE = "title";
+    private TableColumn<Loan, String> fine;
 
+    @FXML
+    private Label labelMsgFine;
+
+    private static final String TITLE = "title";
     private static final String DUE_DATE = "dueDate";
     private static final String ISBN = "isbn";
 
     /**
      * Initializes the controller after FXML loading.
      * <p>
-     * Sets up table columns, handles double-click on items for borrowing, and connects with the {@link UserService}.
+     * Sets up table columns, handlers, filtering and row factories.
      * </p>
      */
     public void initialize() {
+        setUpItemColumns();
+        setUpLoansTableColumns();
+        setUpFinesTableColumns();
+
+        configureItemTableActions();
+        configureLoanTableActions();
+        configureFineTableActions();
+
+        setUpSearchFilter();
+        setupLoanRowFactory();
+    }
+
+    // ------------------------------------------------------------------------
+    //  Setup: Columns
+    // ------------------------------------------------------------------------
+
+    private void setUpItemColumns() {
         colTitile.setCellValueFactory(new PropertyValueFactory<>(TITLE));
         colISB.setCellValueFactory(new PropertyValueFactory<>(ISBN));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDueDate.setCellValueFactory(new PropertyValueFactory<>(DUE_DATE));
+
         colAuother.setCellValueFactory(cell -> {
             Item item = cell.getValue();
             if (item instanceof Book book) {
@@ -135,6 +157,7 @@ public class UserController {
             }
             return new SimpleStringProperty("");
         });
+
         colArtist.setCellValueFactory(cell -> {
             Item item = cell.getValue();
             if (item instanceof CD cd) {
@@ -145,148 +168,250 @@ public class UserController {
         });
 
         colType.setCellValueFactory(new PropertyValueFactory<>("category"));
+    }
 
+    private void setUpLoansTableColumns() {
         colIsbLoan.setCellValueFactory(new PropertyValueFactory<>(ISBN));
         colTitleLoan.setCellValueFactory(new PropertyValueFactory<>(TITLE));
         colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
         colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>(DUE_DATE));
         colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
         colRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));
+    }
 
+    private void setUpFinesTableColumns() {
         typeLoan.setCellValueFactory(new PropertyValueFactory<>("type"));
         titleLoan.setCellValueFactory(new PropertyValueFactory<>(TITLE));
         dueDateLoan.setCellValueFactory(new PropertyValueFactory<>(DUE_DATE));
         fine.setCellValueFactory(new PropertyValueFactory<>("fine"));
+    }
 
+    // ------------------------------------------------------------------------
+    //  Setup: Table Actions
+    // ------------------------------------------------------------------------
 
+    private void configureItemTableActions() {
         tableViewItem.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) {
-                Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
-                if (selectedItem != null) {
-                    boolean result = userService.borrowItem(user, selectedItem);
-                    if (result) {
-                        setLoans();
-                        setTableLoans();
-                        tableViewItem.refresh();
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-                        alert.setTitle("Book Borrowed");
-                        alert.setHeaderText(null);
-                        alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
-                        alert.showAndWait();
-                    } else {
-                        javafx.scene.control.Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                        alert.setTitle("Item Already Borrowed");
-                        alert.setHeaderText("This item is currently borrowed.");
-                        alert.setContentText("Would you like us to notify you by email once it is returned by the other user?");
-                        Optional<ButtonType> result1 = alert.showAndWait();
-                        if (result1.isPresent() && result1.get() == ButtonType.OK) {
-                            if(userService.searchLoan(selectedItem.getIsbn(),user)){
-                                javafx.scene.control.Alert a = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-                                a.setTitle("Book Already Borrowed");
-                                a.setHeaderText(null);
-                                a.setContentText("You Already Borrowed This Book: " + selectedItem.getTitle());
-                                a.showAndWait();
-                            }else {
-                                javafx.scene.control.Alert a = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-                                a.setTitle("Return Notification Scheduled");
-                                a.setHeaderText(null);
-                                a.setContentText("You will receive an email notification once this Item is returned and becomes available for borrowing.");
-                                a.showAndWait();
-                                userService.addUserToWaitingList(user, selectedItem);
-                            }
-
-                        }
-                    }
-                }
+            if (event.getClickCount() != 2) {
+                return;
             }
+            Item selectedItem = tableViewItem.getSelectionModel().getSelectedItem();
+            handleItemDoubleClick(selectedItem);
         });
+    }
 
+    private void configureLoanTableActions() {
         tableLoans.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) {
-                Loan selectedLoan = tableLoans.getSelectionModel().getSelectedItem();
-                if (selectedLoan != null) {
-                    tableViewItem.refresh();
-                    boolean result = userService.payLoan(selectedLoan.getIsbn());
-                    if (result) {
-                        setLoans();
-                        setTableLoans();
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-                        alert.setTitle("Item returned");
-                        alert.setHeaderText(null);
-                        alert.setContentText("Item " + selectedLoan.getTitle() + " returned successfully.");
-                        alert.showAndWait();
-                        userService.checkItemInWaitingList(selectedLoan.getItem());
-                    } else {
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(Alert.AlertType.ERROR);
-                        alert.setTitle("Something went wrong");
-                        alert.setHeaderText(null);
-                        alert.setContentText("The item was not returned !");
-                        alert.showAndWait();
-                    }
-                }
+            if (event.getClickCount() != 2) {
+                return;
             }
+            Loan selectedLoan = tableLoans.getSelectionModel().getSelectedItem();
+            handleLoanDoubleClick(selectedLoan);
         });
+    }
 
+    private void configureFineTableActions() {
         tableFines.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) {
-                Loan selectedLoan = tableFines.getSelectionModel().getSelectedItem();
-                if (selectedLoan != null) {
-                    boolean result = userService.payFine(selectedLoan.getIsbn());
-                    if (result) {
-                        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-                        alert.setTitle("Payment Successful");
-                        alert.setHeaderText(null);
-                        alert.setContentText("The fine for this item: '"+selectedLoan.getItem().getTitle() +"' has been paid successfully.");
-                        alert.showAndWait();
-                        setTableLoans();
-                        setTableFines();
-                        refreshAllTables();
-                        userService.checkItemInWaitingList(selectedLoan.getItem());
-                    }
-                } else {
-                    javafx.scene.control.Alert alert = new javafx.scene.control.Alert(Alert.AlertType.ERROR);
-                    alert.setTitle("Something went wrong");
-                    alert.setHeaderText(null);
-                    alert.setContentText("The item was not returned! Please try again.");
-                    alert.showAndWait();
-                }
+            if (event.getClickCount() != 2) {
+                return;
             }
+            Loan selectedLoan = tableFines.getSelectionModel().getSelectedItem();
+            handleFineDoubleClick(selectedLoan);
         });
+    }
 
+    // ------------------------------------------------------------------------
+    //  Handlers: Item table
+    // ------------------------------------------------------------------------
 
+    private void handleItemDoubleClick(Item selectedItem) {
+        if (selectedItem == null) {
+            return;
+        }
+
+        boolean result = userService.borrowItem(user, selectedItem);
+        if (result) {
+            handleSuccessfulBorrow(selectedItem);
+        } else {
+            handleBorrowConflict(selectedItem);
+        }
+    }
+
+    private void handleSuccessfulBorrow(Item selectedItem) {
+        setLoans();
+        setTableLoans();
+        tableViewItem.refresh();
+
+        showInfoAlert(
+                "Book Borrowed",
+                "You have borrowed \"" + selectedItem.getTitle() + "\" successfully!"
+        );
+    }
+
+    private void handleBorrowConflict(Item selectedItem) {
+        Alert alert = showConfirmationAlert(
+                "Item Already Borrowed",
+                "This item is currently borrowed.",
+                "Would you like us to notify you by email once it is returned by the other user?"
+        );
+
+        Optional<ButtonType> result1 = alert.showAndWait();
+        if (result1.isPresent() && result1.get() == ButtonType.OK) {
+            processWaitingListForItem(selectedItem);
+        }
+    }
+
+    private void processWaitingListForItem(Item selectedItem) {
+        if (userService.searchLoan(selectedItem.getIsbn(), user)) {
+            showInfoAlert(
+                    "Book Already Borrowed",
+                    "You Already Borrowed This Book: " + selectedItem.getTitle()
+            );
+        } else {
+            showInfoAlert(
+                    "Return Notification Scheduled",
+                    "You will receive an email notification once this Item is returned and becomes available for borrowing."
+            );
+            userService.addUserToWaitingList(user, selectedItem);
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    //  Handlers: Loans table
+    // ------------------------------------------------------------------------
+
+    private void handleLoanDoubleClick(Loan selectedLoan) {
+        if (selectedLoan == null) {
+            return;
+        }
+
+        tableViewItem.refresh();
+        boolean result = userService.payLoan(selectedLoan.getIsbn());
+
+        if (result) {
+            handleSuccessfulReturn(selectedLoan);
+        } else {
+            showErrorAlert(
+                    "Something went wrong",
+                    "The item was not returned !"
+            );
+        }
+    }
+
+    private void handleSuccessfulReturn(Loan selectedLoan) {
+        setLoans();
+        setTableLoans();
+
+        showInfoAlert(
+                "Item returned",
+                "Item " + selectedLoan.getTitle() + " returned successfully."
+        );
+
+        userService.checkItemInWaitingList(selectedLoan.getItem());
+    }
+
+    // ------------------------------------------------------------------------
+    //  Handlers: Fines table
+    // ------------------------------------------------------------------------
+
+    private void handleFineDoubleClick(Loan selectedLoan) {
+        if (selectedLoan == null) {
+            showErrorAlert(
+                    "Something went wrong",
+                    "The item was not returned! Please try again."
+            );
+            return;
+        }
+
+        boolean result = userService.payFine(selectedLoan.getIsbn());
+        if (result) {
+            handleSuccessfulFinePayment(selectedLoan);
+        }
+    }
+
+    private void handleSuccessfulFinePayment(Loan selectedLoan) {
+        showInfoAlert(
+                "Payment Successful",
+                "The fine for this item: '" + selectedLoan.getItem().getTitle() + "' has been paid successfully."
+        );
+
+        setTableLoans();
+        setTableFines();
+        refreshAllTables();
+        userService.checkItemInWaitingList(selectedLoan.getItem());
+    }
+
+    // ------------------------------------------------------------------------
+    //  Setup: Search & Filter
+    // ------------------------------------------------------------------------
+
+    private void setUpSearchFilter() {
         ObservableList<Item> observableList =
                 FXCollections.observableArrayList(userService.getLibraryItems());
         FilteredList<Item> filtered = new FilteredList<>(observableList, p -> true);
 
-        searchField.textProperty().addListener((obs, oldV, newV) -> {
-            filtered.setPredicate(item -> {
-                if (newV == null || newV.isEmpty()) return true;
-
-                String lower = newV.toLowerCase().trim();
-
-                boolean matchTitle = item.getTitle() != null && item.getTitle().toLowerCase().contains(lower);
-                boolean matchIsbn = item.getIsbn() != null && item.getIsbn().toLowerCase().contains(lower);
-
-                // إعلان كل متغير Boolean في سطر مستقل
-                boolean matchAuthor = false;
-                boolean matchArtist = false;
-
-                if (item instanceof Book b) {
-                    matchAuthor = b.getAuthor() != null && b.getAuthor().toLowerCase().contains(lower);
-                } else if (item instanceof CD cd) {  // استخدام pattern matching بدل cast
-                    matchArtist = cd.getArtist() != null && cd.getArtist().toLowerCase().contains(lower);
-                }
-
-                return matchTitle || matchIsbn || matchAuthor || matchArtist;
-            });
-        });
+        searchField.textProperty().addListener((obs, oldV, newV) ->
+                filtered.setPredicate(item -> matchesSearchFilter(item, newV))
+        );
 
         SortedList<Item> sorted = new SortedList<>(filtered);
         sorted.comparatorProperty().bind(tableViewItem.comparatorProperty());
         tableViewItem.setItems(sorted);
-
-
     }
+
+    private boolean matchesSearchFilter(Item item, String filterText) {
+        if (filterText == null || filterText.isEmpty()) {
+            return true;
+        }
+
+        String lower = filterText.toLowerCase().trim();
+
+        boolean matchTitle = item.getTitle() != null && item.getTitle().toLowerCase().contains(lower);
+        boolean matchIsbn = item.getIsbn() != null && item.getIsbn().toLowerCase().contains(lower);
+
+        boolean matchAuthor = false;
+        boolean matchArtist = false;
+
+        if (item instanceof Book b) {
+            matchAuthor = b.getAuthor() != null && b.getAuthor().toLowerCase().contains(lower);
+        } else if (item instanceof CD cd) {
+            matchArtist = cd.getArtist() != null && cd.getArtist().toLowerCase().contains(lower);
+        }
+
+        return matchTitle || matchIsbn || matchAuthor || matchArtist;
+    }
+
+    // ------------------------------------------------------------------------
+    //  Alerts helpers
+    // ------------------------------------------------------------------------
+
+    private void showInfoAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    private void showErrorAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    private Alert showConfirmationAlert(String title, String header, String content) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        return alert;
+    }
+
+    // ------------------------------------------------------------------------
+    //  Existing methods (unchanged logic)
+    // ------------------------------------------------------------------------
 
     /**
      * Logs out the current user and loads the login page.
@@ -390,28 +515,23 @@ public class UserController {
         tableFines.setItems(observableLoans);
         tableFines.refresh();
     }
+
     public void refreshAllTables() {
         tableLoans.refresh();
         tableFines.refresh();
         tableViewItem.refresh();
-
     }
-
-    @FXML
-    private Label labelMsgFine;
 
     @FXML
     public void setLabelMsgsgFine() {
         userService.checkAndUpdateOverdue(this.user);
-        if (this.user.getStatus()==UserStatus.BLOCKED) {
+        if (this.user.getStatus() == UserStatus.BLOCKED) {
             tableViewItem.setDisable(true);
             labelMsgFine.setText("You currently have overdue items. Please return them before borrowing new ones.");
-
         } else {
             tableViewItem.setDisable(false);
             labelMsgFine.setText("");
         }
-
     }
 
     public void setupLoanRowFactory() {
@@ -426,7 +546,7 @@ public class UserController {
                     return;
                 }
 
-                if (loan.getUser().getStatus()==UserStatus.BLOCKED) {
+                if (loan.getUser().getStatus() == UserStatus.BLOCKED) {
                     setDisable(true);
                     setStyle("-fx-opacity: 0.4; -fx-background-color: #e6e6e6;");
                 } else {
@@ -436,6 +556,4 @@ public class UserController {
             }
         });
     }
-
-
 }
