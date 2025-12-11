@@ -241,7 +241,6 @@ public class AdminController {
         });
     }
 
-    // ---------------------- TABLE HELPERS ----------------------
 
     public void setTableViewBooks() {
         observableItems.setAll(adminService.getAllItems());
@@ -253,8 +252,6 @@ public class AdminController {
                 FXCollections.observableArrayList(adminService.getUsers());
         tableViewUsers.setItems(observableUser);
     }
-
-    // ---------------------- NAVIGATION / DASHBOARD ----------------------
 
     public void logOut(MouseEvent event) {
         try {
