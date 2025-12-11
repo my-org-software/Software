@@ -109,7 +109,7 @@ public class UserController {
     @FXML
     private TableColumn<Loan, String> dueDateLoan;
     @FXML
-    private TableColumn<Loan, String> fine;
+    private TableColumn<Loan, String> fine;//
 
 
     /**
