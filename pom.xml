@@ -22,7 +22,7 @@
         <exclude>**/AppContext*.class</exclude>    </properties>
 
     <dependencies>
-        <!-- JavaFX dependencies -->
+        <!-- JavaFX dependencies-->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
