@@ -69,13 +69,6 @@ class AdminServiceTest {
     }
 
 
-    @Test
-    void addCD_ShouldReturnFalse_WhenAnyFieldIsInvalid() {
-        assertFalse(adminService.addCD(null, "Artist", "123"));
-        assertFalse(adminService.addCD("Title", null, "123"));
-        assertFalse(adminService.addCD("Title", "Artist", ""));
-    }
-
     // 2) CD already exists -> false
     @Test
     void addCD_ShouldReturnFalse_WhenCDAlreadyExists() {

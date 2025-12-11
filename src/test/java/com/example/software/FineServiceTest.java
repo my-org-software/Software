@@ -37,7 +37,7 @@ class FineServiceTest {
 
     @Test
     void computeFine_withoutSettingStrategy_throwsNullPointer() {
-        FineService s = new FineService(); // بدون setStrategy => يجب ان يرمِ NPE
+        FineService s = new FineService();
         Loan loan = mock(Loan.class);
 
         assertThrows(NullPointerException.class, () -> s.computeFine(loan));
