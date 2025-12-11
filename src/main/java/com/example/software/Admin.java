@@ -7,7 +7,7 @@ package com.example.software;
  * Admin users typically have elevated permissions within the system.
  * </p>
  */
-public class Admin extends Person {//git
+public class Admin extends Person {
     /**
      * Creates a new {@code Admin} with the specified personal and account details.
      *
