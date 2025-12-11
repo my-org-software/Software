@@ -1,10 +1,11 @@
 package com.example.software;
 public class CD extends Item {
     private String artist;
-    public CD(String title, String artist,String isbn) {
+
+    public CD(String title, String artist, String isbn) {
         super(title, isbn);
         this.artist = artist;
-        category=Category.CD;
+        this.category = Category.CD;
     }
     @Override
     public int getBorrowDuration() {
@@ -12,11 +13,7 @@ public class CD extends Item {
     }
 
 
+    public String getArtist() { return artist; }
+    public void setArtist(String artist) { this.artist = artist; }
 
-    public String getArtist(){
-        return artist;
-    }
-    public void setArtist(String artist){
-        this.artist = artist;
-    }
 }

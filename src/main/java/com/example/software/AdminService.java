@@ -21,15 +21,6 @@ public class AdminService {
         this.repo=repo;
     }
 
-    /**
-     * Adds a new book to the repository.
-     *
-     * @param title  the title of the book
-     * @param author the author of the book
-     * @param isbn   the ISBN identifier of the book
-     * @return {@code true} if the book was successfully added; {@code false} if
-     * any parameter is null/empty or a book with the same ISBN already exists
-     */
     public boolean addBook(String title, String author, String isbn) {
         if (title == null || author == null || isbn == null ||
                 title.isEmpty() || author.isEmpty() || isbn.isEmpty()) {
@@ -44,16 +35,17 @@ public class AdminService {
     }
 
     public boolean addCD(String title, String artist, String isbn) {
-        if (title == null || artist == null || isbn == null || title.isEmpty() || artist.isEmpty() || isbn.isEmpty()) {
+        if (title == null || artist == null || isbn == null ||
+                title.isEmpty() || artist.isEmpty() || isbn.isEmpty()) {
             return false;
         }
         if (repo.searchCD(isbn) != null) {
             return false;
         }
+
         CD cd = new CD(title, artist, isbn);
         repo.addCD(cd);
         return true;
-
     }
 
     /**
