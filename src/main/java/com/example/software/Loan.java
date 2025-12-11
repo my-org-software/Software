@@ -116,23 +116,6 @@ public class Loan {
         this.returned = returned;
     }
 
-/*    *//**
-     * Returns a string representation of the loan details.
-     *
-     * @return a formatted string containing user, item, borrow date, due date, return status, and overdue days
-     *//*
-    @Override
-    public String toString() {
-        return "Loan Details {" +
-                "\n  User: " + (user != null ? user.getFullName() : "Unknown") +
-                "\n  Item: " + (item != null ? item.getTitle() : "Unknown") +
-                "\n  Borrow Date: " + getBorrowDate() +
-                "\n  Due Date: " + getDueDate() +
-                "\n  Returned: " + (returned ? "Yes" : "No") +
-                "\n  Overdue Days: " + getRemiringLoan() +
-                "\n}";
-    }*/
-
     /**
      * Returns the title of the borrowed item.
      *

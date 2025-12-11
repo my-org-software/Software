@@ -30,10 +30,5 @@ class EmailNotifier implements Observer {
     @Override
     public void notify(User user, String message) {
         emailSender.sendEmail(user.getEmail(), "Library Notification", message);
-        System.out.println("Email sent successfully");
     }
-
-/*    public void notify(User user,Item item) {11
-        emailSender.sendEmail(user.getEmail(), "Library Notification","Good news! The book: "+item.getTitle()+" you were waiting for has just been returned. Feel free to borrow it anytime.");
-    }*/
 }

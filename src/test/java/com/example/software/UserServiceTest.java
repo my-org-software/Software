@@ -37,7 +37,7 @@ public class UserServiceTest {
     @Test
     void borrowItem_ShouldReturnTrue_WhenItemIsAvailable() {
         Book book = new Book("123", "Java Programming", "John Doe");
-        book.setStatus(Status.Not_borrowed);
+        book.setStatus(Status.NOT_BORROWED);
 
         boolean result = userService.borrowItem(user, book);
 
@@ -47,7 +47,7 @@ public class UserServiceTest {
     @Test
     void borrowItem_ShouldSaveLoan_WhenItemIsAvailable() {
         Book book = new Book("123", "Java Programming", "John Doe");
-        book.setStatus(Status.Not_borrowed);
+        book.setStatus(Status.NOT_BORROWED);
 
         ArgumentCaptor<Loan> captor = ArgumentCaptor.forClass(Loan.class);
 
@@ -63,7 +63,7 @@ public class UserServiceTest {
     @Test
     void borrowItem_ShouldReturnFalse_WhenItemIsAlreadyBorrowed() {
         Book book = new Book("123", "Java Programming", "John Doe");
-        book.setStatus(Status.borrowed);
+        book.setStatus(Status.BORROWED);
 
         boolean result = userService.borrowItem(user, book);
 

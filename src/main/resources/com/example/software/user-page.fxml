@@ -60,7 +60,7 @@
                         <TableColumn fx:id="colTitleLoan" prefWidth="198.3" resizable="false" text="Titile" />
                         <TableColumn fx:id="colDueDateLoan" prefWidth="198.3" text="DueDate" />
                         <TableColumn fx:id="colBorrowDateLoan" prefWidth="198.3" text="Borrow Date" />
-                        <TableColumn fx:id="ColRemiringLoan" prefWidth="198.3" text="Remiring" />
+                        <TableColumn fx:id="colRemiringLoan" prefWidth="198.3" text="Remiring" />
                      </columns>
                   </TableView>
                   <TableView fx:id="tableFines" prefHeight="460.0" prefWidth="1190.0" stylesheets="@table.css" visible="false">

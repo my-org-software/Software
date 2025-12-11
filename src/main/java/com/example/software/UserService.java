@@ -36,7 +36,7 @@ public class UserService {
      * @return true if the borrow is successful; false if the item is already borrowed
      */
     public boolean borrowItem(User user, Item item) {
-        if (item.getStatus() == Status.Not_borrowed) {
+        if (item.getStatus() == Status.NOT_BORROWED) {
             Loan loan = new Loan(user, item);
             repo.addLoan(loan);
             return true;
@@ -50,7 +50,7 @@ public class UserService {
      * @param user the user to get loans for
      * @return an ArrayList of loans for the given user
      */
-    public ArrayList<Loan> getUserLoans(User user) {
+    public List<Loan> getUserLoans(User user) {
         ArrayList<Loan> loans = new ArrayList<>();
         for (Loan loan : repo.getLoans()) {
             if (loan.getUser().equals(user)) {
@@ -105,20 +105,18 @@ public class UserService {
     }
 
     public boolean payLoan(String isbn) {
-        boolean b = repo.removeLoan(isbn);
-        return b;
+        return repo.removeLoan(isbn);
     }
 
+
     public boolean payFine(String isbn) {
-        boolean b = repo.removeLoan(isbn);
-        return b;
+        return repo.removeLoan(isbn);
     }
 
     public void applyFine(User user) {
         user.setBalance(0);
         List<Loan> l = overDueLoans(user);
         updateUserStatus(user);
-        FineService fineService = new FineService();
         for (Loan loan : l) {
             if (loan.getItem() instanceof Book) {
                 fineService.setStrategy(new BookFineStrategy());
@@ -153,7 +151,7 @@ public class UserService {
     }
 
     public void checkItemInWaitingList(Item item) {
-        HashMap<User, Item> waitingList = repo.getWaitingList();
+        Map<User, Item> waitingList = repo.getWaitingList();
         User foundUser = null;
         for (Map.Entry<User, Item> entry : waitingList.entrySet()) {
             if (entry.getValue().equals(item)) {
@@ -171,10 +169,7 @@ public class UserService {
     }
 
     public boolean searchLoan(String isbn, User user) {
-        if (repo.searchLoan(isbn).getUser().equals(user)) {
-            return true;
-        }
-        return false;
+        return repo.searchLoan(isbn).getUser().equals(user);
     }
 
 

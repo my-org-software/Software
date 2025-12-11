@@ -3,6 +3,7 @@ package com.example.software;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -14,7 +15,7 @@ public class Repository {
     private final List<Loan> loans = new ArrayList<>();
     private final List<Loan> loansOverDue = new ArrayList<>();
     private final List<Person> persons = new ArrayList<>();
-    private Librarian librarian;
+    Librarian librarian;
 
     // ------------------ Constructor ------------------
     public Repository() {
@@ -50,16 +51,16 @@ public class Repository {
 
     public List<Book> getBooks() {
         return items.stream()
-                .filter(item -> item instanceof Book)
-                .map(item -> (Book) item)
-                .collect(Collectors.toList());
+                .filter(Book.class::isInstance)
+                .map(Book.class::cast)
+                .toList();
     }
 
     public List<CD> getCDs() {
         return items.stream()
-                .filter(item -> item instanceof CD)
-                .map(item -> (CD) item)
-                .collect(Collectors.toList());
+                .filter(CD.class::isInstance)
+                .map(CD.class::cast)
+                .toList();
     }
 
     public List<Item> getItems() {
@@ -109,7 +110,7 @@ public class Repository {
     public boolean removeLoan(String isbn) {
         Loan loan = searchLoan(isbn);
         if (loan != null) {
-            loan.getItem().setStatus(Status.Not_borrowed);
+            loan.getItem().setStatus(Status.NOT_BORROWED);
             loans.remove(loan);
             return true;
         }
@@ -146,13 +147,7 @@ public class Repository {
         waitingList.remove(user);
     }
 
-    public HashMap<User, Item> getWaitingList() {
+    public Map<User, Item> getWaitingList() {
         return waitingList;
-    }
-
-    public void printWaitingList() {
-        for (User user : waitingList.keySet()) {
-            System.out.println(user.getFullName());
-        }
     }
 }

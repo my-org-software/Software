@@ -57,7 +57,7 @@ public class LoanTest {
         loan.setOverdue(true);
 
         when(mockBook.getDueDate()).thenReturn(LocalDate.now().minusDays(1));
-        when(mockBook.getCategory()).thenReturn(Category.Book);
+        when(mockBook.getCategory()).thenReturn(Category.BOOK);
 
         String fine = loan.getFine();
         assertNotNull(fine);

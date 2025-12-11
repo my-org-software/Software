@@ -9,11 +9,11 @@ enum Status {
     /**
      * Item is currently not borrowed.
      */
-    Not_borrowed,
+    NOT_BORROWED,
     /**
      * Item is currently borrowed.
      */
-    borrowed
+    BORROWED
 }
 
 /**
@@ -48,16 +48,16 @@ public abstract class Item {
     /**
      * Constructs a new Item with a title and ISBN.
      * <p>
-     * Initializes the status to {@link Status#Not_borrowed}.
+     * Initializes the status to {@link Status#NOT_BORROWED}.
      * </p>
      *
      * @param title the title of the item
      * @param isbn  the ISBN of the item
      */
-    public Item(String title, String isbn) {
+    protected  Item(String title, String isbn) {
         this.isbn = isbn;
         this.title = title;
-        this.status = Status.Not_borrowed;
+        this.status = Status.NOT_BORROWED;
     }
 
     /**
@@ -91,7 +91,7 @@ public abstract class Item {
      * Marks the item as borrowed and sets the due date based on borrow duration.
      */
     public void borrow() {
-        this.status = Status.borrowed;
+        this.status = Status.BORROWED;
         this.dueDate = LocalDate.now().plusDays(getBorrowDuration());
     }
 
@@ -110,14 +110,14 @@ public abstract class Item {
      * @param borrowed whether the item is borrowed (always sets status to borrow)
      */
     public void setBorrowed(boolean borrowed) {
-        this.status = Status.borrowed;
+        this.status = Status.BORROWED;
     }
 
     /**
      * Marks the item as returned and clears the due date.
      */
     public void returnItem() {
-        this.status = Status.Not_borrowed;
+        this.status = Status.NOT_BORROWED;
         this.dueDate = null;
     }
 
@@ -145,7 +145,7 @@ public abstract class Item {
      * @return {@code true} if borrowed, {@code false} otherwise
      */
     public boolean isBorrowed() {
-        return this.status == Status.borrowed;
+        return this.status == Status.BORROWED;
     }
 
     /**

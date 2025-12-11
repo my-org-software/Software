@@ -132,9 +132,9 @@ class AdminServiceTest {
     @Test
     void getBorrowedItems_ShouldReturnOnlyBorrowed() {
         Book book1 = new Book("Title1", "Author1", "111");
-        book1.setStatus(Status.borrowed);
+        book1.setStatus(Status.BORROWED);
         Book book2 = new Book("Title2", "Author2", "222");
-        book2.setStatus(Status.Not_borrowed);
+        book2.setStatus(Status.NOT_BORROWED);
 
         List<Item> items = new ArrayList<>();
         items.add(book1);

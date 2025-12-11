@@ -18,7 +18,7 @@ public class EmailSender {
     /**
      * The email address used as the sender.
      */
-    private final String senderEmail = dotenv.get("EMAIL");;
+    private final String senderEmail = dotenv.get("EMAIL");
 
     /**
      * The application password for the sender email.
@@ -60,7 +60,6 @@ public class EmailSender {
             message.setText(body);
 
             Transport.send(message);
-            System.out.println("Email sent successfully!");
 
         } catch (MessagingException e) {
             e.printStackTrace();

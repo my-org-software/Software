@@ -2,8 +2,8 @@ package com.example.software;
 
 public enum Type {
     /** Administrator type with full privileges. */
-    admin,
+    ADMIN,
 
     /** Regular user type with limited privileges. */
-    user,
+    USER,
 }

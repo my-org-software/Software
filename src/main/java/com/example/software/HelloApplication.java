@@ -20,7 +20,6 @@ public class HelloApplication extends Application {
         stage.setScene(scene);
         stage.show();
         User user = new User("Malek", "user", "123", "s12323343@stu.najah.edu");
-        //user.setEmail("s12323343@stu.najah.edu");
         User user1 = new User("khatib", "kh", "123","s12241358@stu.najah.edu");
         Admin admin = new Admin("Khatib", "mo", "123","mo@gmail.com");
         Book b = new Book("cpp", "mo", "1");

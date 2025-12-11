@@ -43,7 +43,7 @@ public class UserController {
     /**
      * List of loans for the current user.
      */
-    private ArrayList<Loan> loans = new ArrayList<>();
+    private List<Loan> loans = new ArrayList<>();
 
     /**
      * The currently logged-in user.
@@ -86,7 +86,7 @@ public class UserController {
     private TableColumn<Item, String> colType;
 
     @FXML
-    private TableColumn<Item, String> ColRemiringLoan;
+    private TableColumn<Item, String> colRemiringLoan;
 
     @FXML
     private TableColumn<Item, String> colBorrowDateLoan;
@@ -110,7 +110,11 @@ public class UserController {
     private TableColumn<Loan, String> dueDateLoan;
     @FXML
     private TableColumn<Loan, String> fine;//
+    
+    private static final String TITLE = "title";
 
+    private static final String DUE_DATE = "dueDate";
+    private static final String ISBN = "isbn";
 
     /**
      * Initializes the controller after FXML loading.
@@ -119,45 +123,39 @@ public class UserController {
      * </p>
      */
     public void initialize() {
-        /*setupLoanRowFactory();*/
-
-        colTitile.setCellValueFactory(new PropertyValueFactory<>("title"));
-        colISB.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+        colTitile.setCellValueFactory(new PropertyValueFactory<>(TITLE));
+        colISB.setCellValueFactory(new PropertyValueFactory<>(ISBN));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
-        colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+        colDueDate.setCellValueFactory(new PropertyValueFactory<>(DUE_DATE));
         colAuother.setCellValueFactory(cell -> {
             Item item = cell.getValue();
-            if (item instanceof Book) {
-                Book book = (Book) item;
-                String a = book.getAuthor(); // أو اسم الـ getter الصحيح في Book
+            if (item instanceof Book book) {
+                String a = book.getAuthor();
                 return new SimpleStringProperty(a == null ? "" : a);
             }
-            // for CDs or other Item types return empty
             return new SimpleStringProperty("");
         });
-
         colArtist.setCellValueFactory(cell -> {
             Item item = cell.getValue();
-            if (item instanceof CD) {
-                CD cd = (CD) item;
-                String a = cd.getArtist(); // أو اسم الـ getter الصحيح في Book
+            if (item instanceof CD cd) {
+                String a = cd.getArtist();
                 return new SimpleStringProperty(a == null ? "" : a);
             }
-            // for CDs or other Item types return empty
             return new SimpleStringProperty("");
         });
+
         colType.setCellValueFactory(new PropertyValueFactory<>("category"));
 
-        colIsbLoan.setCellValueFactory(new PropertyValueFactory<>("isbn"));
-        colTitleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
+        colIsbLoan.setCellValueFactory(new PropertyValueFactory<>(ISBN));
+        colTitleLoan.setCellValueFactory(new PropertyValueFactory<>(TITLE));
         colTypeLoan.setCellValueFactory(new PropertyValueFactory<>("category"));
-        colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+        colDueDateLoan.setCellValueFactory(new PropertyValueFactory<>(DUE_DATE));
         colBorrowDateLoan.setCellValueFactory(new PropertyValueFactory<>("borrowDate"));
-        ColRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));
+        colRemiringLoan.setCellValueFactory(new PropertyValueFactory<>("remiringLoan"));
 
         typeLoan.setCellValueFactory(new PropertyValueFactory<>("type"));
-        titleLoan.setCellValueFactory(new PropertyValueFactory<>("title"));
-        dueDateLoan.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
+        titleLoan.setCellValueFactory(new PropertyValueFactory<>(TITLE));
+        dueDateLoan.setCellValueFactory(new PropertyValueFactory<>(DUE_DATE));
         fine.setCellValueFactory(new PropertyValueFactory<>("fine"));
 
 
@@ -176,11 +174,6 @@ public class UserController {
                         alert.setContentText("You have borrowed \"" + selectedItem.getTitle() + "\" successfully!");
                         alert.showAndWait();
                     } else {
-                        /*javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
-                        alert.setTitle("Already Borrowed");
-                        alert.setHeaderText(null);
-                        alert.setContentText("This Item is already borrowed!");
-                        alert.showAndWait();*/
                         javafx.scene.control.Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                         alert.setTitle("Item Already Borrowed");
                         alert.setHeaderText("This item is currently borrowed.");
@@ -261,39 +254,38 @@ public class UserController {
         });
 
 
-        //Setting a listener for searchfield (searching in library table By ISBN Or Title Or Author Or Artist)
         ObservableList<Item> observableList =
                 FXCollections.observableArrayList(userService.getLibraryItems());
         FilteredList<Item> filtered = new FilteredList<>(observableList, p -> true);
+
         searchField.textProperty().addListener((obs, oldV, newV) -> {
             filtered.setPredicate(item -> {
                 if (newV == null || newV.isEmpty()) return true;
+
                 String lower = newV.toLowerCase().trim();
+
                 boolean matchTitle = item.getTitle() != null && item.getTitle().toLowerCase().contains(lower);
                 boolean matchIsbn = item.getIsbn() != null && item.getIsbn().toLowerCase().contains(lower);
-                boolean matchAuthor = false, matchArtist = false;
+
+                // إعلان كل متغير Boolean في سطر مستقل
+                boolean matchAuthor = false;
+                boolean matchArtist = false;
+
                 if (item instanceof Book b) {
                     matchAuthor = b.getAuthor() != null && b.getAuthor().toLowerCase().contains(lower);
-                } else {
-                    matchArtist = ((CD) item).getArtist() != null && ((CD) item).getArtist().toLowerCase().contains(lower);
+                } else if (item instanceof CD cd) {  // استخدام pattern matching بدل cast
+                    matchArtist = cd.getArtist() != null && cd.getArtist().toLowerCase().contains(lower);
                 }
+
                 return matchTitle || matchIsbn || matchAuthor || matchArtist;
             });
         });
+
         SortedList<Item> sorted = new SortedList<>(filtered);
         sorted.comparatorProperty().bind(tableViewItem.comparatorProperty());
         tableViewItem.setItems(sorted);
 
 
-    }
-
-
-    /**
-     * Populates the library table with all available items.
-     */
-    public void setLibraryTableView() {
-        ObservableList<Item> observableBooks = FXCollections.observableArrayList(userService.getLibraryItems());
-        tableViewItem.setItems(observableBooks);
     }
 
     /**
@@ -338,7 +330,7 @@ public class UserController {
      * Shows the items table and hides loans and fines tables.
      */
     @FXML
-    public void setVisibaleTableViewItemPane(ActionEvent event) throws IOException {
+    public void setVisibaleTableViewItemPane(ActionEvent event){
         setLabelMsgsgFine();
         tableViewItem.setVisible(true);
         tableLoans.setVisible(false);
@@ -349,7 +341,7 @@ public class UserController {
      * Shows the loans table and hides items and fines tables.
      */
     @FXML
-    public void setVisibaleTableViewLoanPane(ActionEvent event) throws IOException {
+    public void setVisibaleTableViewLoanPane(ActionEvent event) {
         tableViewItem.setVisible(false);
         tableLoans.setVisible(true);
         tableFines.setVisible(false);
@@ -360,7 +352,7 @@ public class UserController {
      * Shows the fines table and hides items and loans tables.
      */
     @FXML
-    public void setVisibaleTableViewFinesPane(ActionEvent event) throws IOException {
+    public void setVisibaleTableViewFinesPane(ActionEvent event) {
         setTableFines();
         tableViewItem.setVisible(false);
         tableLoans.setVisible(false);
@@ -411,7 +403,6 @@ public class UserController {
     @FXML
     public void setLabelMsgsgFine() {
         userService.checkAndUpdateOverdue(this.user);
-        //List<Loan> l1 = userService.overDueLoans(this.user);
         if (this.user.getStatus()==UserStatus.BLOCKED) {
             tableViewItem.setDisable(true);
             labelMsgFine.setText("You currently have overdue items. Please return them before borrowing new ones.");

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.HashMap;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -93,7 +94,7 @@ class RepositoryTest {
         boolean removed = repo.removeLoan(book.getIsbn());
         assertTrue(removed, "Loan should be removed successfully");
         assertFalse(repo.getLoans().contains(loan), "Repository should not contain removed loan");
-        assertEquals(Status.Not_borrowed, book.getStatus(), "Book status should be Not_borrowed after removal");
+        assertEquals(Status.NOT_BORROWED, book.getStatus(), "Book status should be Not_borrowed after removal");
     }
 
     @Test
@@ -108,7 +109,7 @@ class RepositoryTest {
     @Test
     void addToWaitingList_ShouldAddUserToWaitingList() {
         repo.addToWaitingList(user, book);
-        HashMap<User, Item> waitingList = repo.getWaitingList();
+        Map<User, Item> waitingList = repo.getWaitingList();
         assertTrue(waitingList.containsKey(user), "Waiting list should contain the user");
         assertEquals(book, waitingList.get(user), "Waiting list should map to the correct item");
     }

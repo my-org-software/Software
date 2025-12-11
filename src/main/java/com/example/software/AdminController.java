@@ -29,10 +29,6 @@ public class AdminController {
      */
     private AdminService adminService = new AdminService(AppContext.repo);
 
-    /**
-     * The currently logged-in admin user.
-     */
-    private Admin admin;
 
 // ---------------------- FXML UI ELEMENTS ----------------------
 
@@ -172,7 +168,7 @@ public class AdminController {
      * Label used to display information or status messages after adding an item.
      */
     @FXML
-    private Label InfoTxt_Add;
+    private Label infoTxtAdd;
 
     /**
      * Pane containing UI components related to updating book information.
@@ -198,43 +194,43 @@ public class AdminController {
      * Table column displaying the item category (Book or CD).
      */
     @FXML
-    private TableColumn<Item, Category> TypeCol;
+    private TableColumn<Item, Category> typeColumn;
 
     /**
      * Table column displaying the ISBN of items.
      */
     @FXML
-    private TableColumn<Item, String> ISBCol;
+    private TableColumn<Item, String> isbnColumn;
 
     /**
      * Table column displaying the title of items.
      */
     @FXML
-    private TableColumn<Item, String> TitleCol;
+    private TableColumn<Item, String> titleColumn;
 
     /**
      * Table column displaying the author of books.
      */
     @FXML
-    private TableColumn<Item, String> AuthorCol;
+    private TableColumn<Item, String> authorColumn;
 
     /**
      * Table column displaying the availability status of each item.
      */
     @FXML
-    private TableColumn<Item, Status> StatusCol;
+    private TableColumn<Item, Status> statusTableColumn;
 
     /**
      * Table column displaying the artist name for CDs.
      */
     @FXML
-    private TableColumn<Item, String> ArtistCol;
+    private TableColumn<Item, String> artistColumn;
 
     /**
      * Table column displaying the due date for borrowed items.
      */
     @FXML
-    private TableColumn<Item, LocalDate> DueDateCol;
+    private TableColumn<Item, LocalDate> dueDateColumn;
 
     /**
      * Table view displaying all items (books and CDs).
@@ -245,8 +241,8 @@ public class AdminController {
     /**
      * Holds the currently selected book when performing search or edit operations.
      */
-    private Book LocatedBook = null;
-    private CD LocatedCD = null;
+    private Book locatedBook = null;
+    private CD locatedCD = null;
 
 
     @FXML
@@ -273,9 +269,10 @@ public class AdminController {
     @FXML
     private Label labelMsg;
 
-    private static final String THIS_ACTION_CANNOT_BE_UNDONE ="This action cannot be undone.";
+    private static final String THIS_ACTION_CANNOT_BE_UNDONE = "This action cannot be undone.";
 
-    private static final String DELETE_CONFIRMATION ="Delete Confirmation";
+    private static final String DELETE_CONFIRMATION = "Delete Confirmation";
+    private static final String BOOK_NOT_FOUND = "Book Not Found";
     /**
      * Initializes the admin dashboard table by configuring all table columns.
      * <p>
@@ -306,24 +303,24 @@ public class AdminController {
         balance.setCellValueFactory(new PropertyValueFactory<>("balance"));
         state.setCellValueFactory(new PropertyValueFactory<>("Status"));
 
-        typeCombo.getItems().addAll(Category.Book, Category.CD);
+        typeCombo.getItems().addAll(Category.BOOK, Category.CD);
         numOfUserLabel.setText(Integer.toString((int) AppContext.repo.getPersons().stream()
-                .filter(p -> p instanceof User)
+                .filter(User.class::isInstance)
                 .count()));
         setNumberOfItems();
-        TypeCol.setCellValueFactory(new PropertyValueFactory<>("category"));
-        ISBCol.setCellValueFactory(new PropertyValueFactory<>("isbn"));
-        TitleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
-        AuthorCol.setCellValueFactory(cellData -> { //here we specify that if the item is a book then get the author
+        typeColumn.setCellValueFactory(new PropertyValueFactory<>("category"));
+        isbnColumn.setCellValueFactory(new PropertyValueFactory<>("isbn"));
+        titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
+        authorColumn.setCellValueFactory(cellData -> { //here we specify that if the item is a book then get the author
             Item item = cellData.getValue();
             if (item instanceof Book book) {
                 return new SimpleStringProperty(book.getAuthor());
             }                                                                                       //we do this because java gives an error when the item
             return new SimpleStringProperty("");
         });
-        StatusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
+        statusTableColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        ArtistCol.setCellValueFactory(cellData -> {//here we specify that if the item is a CD then get the Artist
+        artistColumn.setCellValueFactory(cellData -> {//here we specify that if the item is a CD then get the Artist
             Item item = cellData.getValue();
             if (item instanceof CD cd) {
                 return new SimpleStringProperty(cd.getArtist());
@@ -331,15 +328,15 @@ public class AdminController {
             return new SimpleStringProperty("");
         });
 
-        DueDateCol.setCellValueFactory(cellData -> {
+        dueDateColumn.setCellValueFactory(cellData -> {
             Item item = cellData.getValue();
-            if (Status.borrowed.equals(item.getStatus())) {
+            if (Status.BORROWED.equals(item.getStatus())) {
                 return new SimpleObjectProperty<>(item.getDueDate());
             } else {
                 return new SimpleObjectProperty<>(null);
             }
         });
-        tableViewUsers.setOnMouseClicked(mouseEvent ->  {
+        tableViewUsers.setOnMouseClicked(mouseEvent -> {
 
             if (mouseEvent.getClickCount() == 2) {
                 User user = tableViewUsers.getSelectionModel().getSelectedItem();
@@ -358,11 +355,11 @@ public class AdminController {
                         alert1.showAndWait();
                         adminService.deleteUser(user);
                         numOfUserLabel.setText(Integer.toString((int) AppContext.repo.getPersons().stream()
-                                .filter(p -> p instanceof User)
+                                .filter(User.class::isInstance)
                                 .count()));
                         setTableUsers();
                     }
-                } else if(user.getStatus().equals(UserStatus.ACTIVE)) {
+                } else if (user.getStatus().equals(UserStatus.ACTIVE)) {
                     javafx.scene.control.Alert ale = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
                     ale.setTitle("Deletion Failed");
                     ale.setHeaderText(null);
@@ -374,7 +371,7 @@ public class AdminController {
                     ale.setHeaderText(null);
                     ale.setContentText("Unable to delete the user. They still have active fines.");
                     ale.showAndWait();
-                }else {
+                } else {
                     javafx.scene.control.Alert ale = new javafx.scene.control.Alert(Alert.AlertType.ERROR);
                     ale.setTitle("An error occurred");
                     ale.setHeaderText(null);
@@ -386,21 +383,6 @@ public class AdminController {
 
     }
 
-    /**
-     * Sets the currently logged-in admin user and updates the UI accordingly.
-     * <p>
-     * When an admin is provided, the method updates the welcome label
-     * to display the admin's full name. If {@code admin} is null, the label is left unchanged.
-     * </p>
-     *
-     * @param admin the {@link Admin} object representing the active logged-in user
-     */
-    public void setCurrentAdmin(Admin admin) {
-        this.admin = admin;
-        if (admin != null) {
-            labelName.setText("Welcome, " + admin.getFullName());
-        }
-    }
 
     /**
      * Loads all books from the admin service and displays them in the table view.
@@ -418,8 +400,9 @@ public class AdminController {
         observableItems.setAll(adminService.getAllItems());
         tableViewBooks.setItems(observableItems);
     }
+
     public void setTableUsers() {
-        ObservableList<User> observableUser= FXCollections.observableArrayList(adminService.getUsers());
+        ObservableList<User> observableUser = FXCollections.observableArrayList(adminService.getUsers());
         tableViewUsers.setItems(observableUser);
     }
 
@@ -429,7 +412,6 @@ public class AdminController {
      * This method performs the following actions:
      * </p>
      * <ul>
-     *   <li>Clears the current admin session by calling {@link #setCurrentAdmin(Admin)} with {@code null}.</li>
      *   <li>Loads the login FXML page and applies required CSS stylesheets.</li>
      *   <li>Replaces the current window scene with the login screen.</li>
      * </ul>
@@ -442,7 +424,6 @@ public class AdminController {
      * @throws IOException if the login FXML file cannot be loaded
      */
     public void logOut(MouseEvent event) throws IOException {
-        setCurrentAdmin(null);
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("login-page3.fxml"));
             Parent root = loader.load();
@@ -480,7 +461,7 @@ public class AdminController {
         labelMsg.setText("Add Item");
         resetAdminPage();
         formAddItem.setVisible(true);
-        InfoTxt_Add.setText("");
+        infoTxtAdd.setText("");
         this.title.clear();
         this.isbn.clear();
         this.author.clear();
@@ -507,21 +488,21 @@ public class AdminController {
      */
     @FXML
     public void addBook(MouseEvent event) throws IOException {
-        String title = this.title.getText();
-        String isbn = this.isbn.getText();
-        String author = this.author.getText();
+        String titleText = this.title.getText();
+        String isbnText = this.isbn.getText();
+        String authorText = this.author.getText();
 
-        boolean success = adminService.addBook(title, isbn, author);
+        boolean success = adminService.addBook(titleText, isbnText, authorText);
         if (success) {
-            InfoTxt_Add.setTextFill(Color.GREEN);
-            InfoTxt_Add.setText("Book Added");
+            infoTxtAdd.setTextFill(Color.GREEN);
+            infoTxtAdd.setText("Book Added");
             this.title.clear();
             this.author.clear();
             this.isbn.clear();
             setNumberOfItems();
         } else {
-            InfoTxt_Add.setTextFill(Color.RED);
-            InfoTxt_Add.setText("Invalid data or ISBN exists");
+            infoTxtAdd.setTextFill(Color.RED);
+            infoTxtAdd.setText("Invalid data or ISBN exists");
         }
     }
 
@@ -531,24 +512,23 @@ public class AdminController {
     private TextField isbnCD;
 
 
-    public void addCD(MouseEvent event) throws IOException {
-        String title = this.titleCd.getText();
-        String isbnCD = this.isbnCD.getText();
-        String artist = this.artist.getText();
+    public void addCD(MouseEvent event) {
+        String titleCdText = this.titleCd.getText();
+        String isbnCDText = this.isbnCD.getText();
+        String artistText = this.artist.getText();
 
-        boolean success = adminService.addCD(title, artist, isbnCD);
+        boolean success = adminService.addCD(titleCdText, artistText, isbnCDText);
         if (success) {
-            InfoTxt_Add.setTextFill(Color.GREEN);
-            InfoTxt_Add.setText("CD Added");
+            infoTxtAdd.setTextFill(Color.GREEN);
+            infoTxtAdd.setText("CD Added");
             this.titleCd.clear();
             this.isbnCD.clear();
             this.artist.clear();
             setNumberOfItems();
         } else {
-            InfoTxt_Add.setTextFill(Color.RED);
-            InfoTxt_Add.setText("Invalid data or ISBN exists");
+            infoTxtAdd.setTextFill(Color.RED);
+            infoTxtAdd.setText("Invalid data or ISBN exists");
         }
-
     }
 
     /**
@@ -618,153 +598,61 @@ public class AdminController {
     }
 
 
-    /**
-     * Handles the selection or search of a book by its ISBN.
-     * <p>
-     * This method performs the following actions:
-     * </p>
-     * <ul>
-     *   <li>Hides any currently displayed edit panes.</li>
-     *   <li>Validates that the ISBN input field is not empty; if empty, displays an error message.</li>
-     *   <li>Searches for a book using the {@link AdminService}.</li>
-     *   <li>If the book is found, displays its information in the edit pane and shows update/delete buttons.</li>
-     *   <li>If the book is not found, displays a message indicating it is unavailable.</li>
-     * </ul>
-     *
-     * <p>
-     * This method also sets the appropriate text color for messages:
-     * red for errors and green for success.
-     * </p>
-     *
-     * @param event the action event triggered when the user searches for a book
-     * @throws IOException      if there is an error handling the FXML or input operations
-     * @throws RuntimeException wraps any unexpected exceptions encountered during search
-     */
     @FXML
-    private void onItemBookSelected(ActionEvent event) throws IOException {
-        try {
-            hidePane();
-            String isbnInput = searchTextField.getText();
-
-            if (isbnInput.isEmpty()) {
-                emptyIsbn.setText("Please Enter Book ID");
-                emptyIsbn.setTextFill(Color.RED);
-                udePaneCD.setVisible(false);
-                udePaneBook.setVisible(false);
-                uedBtnsPane.setVisible(false);
-                return;
-            }
-            LocatedBook = adminService.findBookByIsbn(isbnInput);
-            if (LocatedBook != null) {
+    public void editInfoItem(ActionEvent event) {
+        hidePane();
+        String searchIsbnItem = searchTextField.getText();
+        Category typeSelected = typeCombo.getValue();
+        if (searchIsbnItem.isEmpty()) {
+            emptyIsbn.setText("Please Enter Item ISBN");
+            emptyIsbn.setTextFill(Color.RED);
+            udePaneCD.setVisible(false);
+            udePaneBook.setVisible(false);
+            uedBtnsPane.setVisible(false);
+        } else if (typeSelected == null) {
+            emptyIsbn.setText("Please Select Item Category");
+            emptyIsbn.setTextFill(Color.RED);
+            udePaneCD.setVisible(false);
+            udePaneBook.setVisible(false);
+            uedBtnsPane.setVisible(false);
+        } else if (typeSelected == Category.BOOK) {
+            locatedBook = adminService.findBookByIsbn(searchIsbnItem);
+            if (locatedBook != null) {
                 emptyIsbn.setText("Book Information");
                 emptyIsbn.setTextFill(Color.GREEN);
                 udePaneBook.setVisible(true);
                 udePaneCD.setVisible(false);
                 uedBtnsPane.setVisible(true);
 
-                eduTitleBook.setText(LocatedBook.getTitle());
-                eduAuthorBook.setText(LocatedBook.getAuthor());
-                eduIsbnBook.setText(LocatedBook.getIsbn());
+                eduTitleBook.setText(locatedBook.getTitle());
+                eduAuthorBook.setText(locatedBook.getAuthor());
+                eduIsbnBook.setText(locatedBook.getIsbn());
             } else {
                 emptyIsbn.setText("This book is not available");
                 emptyIsbn.setTextFill(Color.RED);
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException("Error: \n****\n" + e.getMessage());
-        }
-    }
-
-    @FXML
-    public void editInfoItem(ActionEvent event) throws IOException {
-        try {
-            hidePane();
-            String searchIsbnItem = searchTextField.getText();
-            Category typeSelected = typeCombo.getValue();
-            if (searchIsbnItem.isEmpty()) {
-                emptyIsbn.setText("Please Enter Item ISBN");
-                emptyIsbn.setTextFill(Color.RED);
-                udePaneCD.setVisible(false);
-                udePaneBook.setVisible(false);
-                uedBtnsPane.setVisible(false);
-            } else if (typeSelected == null) {
-                emptyIsbn.setText("Please Select Item Category");
-                emptyIsbn.setTextFill(Color.RED);
-                udePaneCD.setVisible(false);
-                udePaneBook.setVisible(false);
-                uedBtnsPane.setVisible(false);
-            } else if (typeSelected == Category.Book) {
-                LocatedBook = adminService.findBookByIsbn(searchIsbnItem);
-                if (LocatedBook != null) {
-                    emptyIsbn.setText("Book Information");
-                    emptyIsbn.setTextFill(Color.GREEN);
-                    udePaneBook.setVisible(true);
-                    udePaneCD.setVisible(false);
-                    uedBtnsPane.setVisible(true);
-
-                    eduTitleBook.setText(LocatedBook.getTitle());
-                    eduAuthorBook.setText(LocatedBook.getAuthor());
-                    eduIsbnBook.setText(LocatedBook.getIsbn());
-                } else {
-                    emptyIsbn.setText("This book is not available");
-                    emptyIsbn.setTextFill(Color.RED);
-                }
-            } else if (typeSelected == Category.CD) {
-                LocatedCD = adminService.findCDByIsbn(searchIsbnItem);
-                if (LocatedCD != null) {
-                    emptyIsbn.setText("CD Information");
-                    emptyIsbn.setTextFill(Color.GREEN);
-
-                    udePaneBook.setVisible(false);
-                    udePaneCD.setVisible(true);
-                    uedBtnsPane.setVisible(true);
-
-                    eduTitleCD.setText(LocatedCD.getTitle());
-                    eduIsbnCD.setText(LocatedCD.getIsbn());
-                    eduArtistCd.setText(LocatedCD.getArtist());
-                } else {
-                    emptyIsbn.setText("This CD is not available");
-                    emptyIsbn.setTextFill(Color.RED);
-                }
-            } else {
-                emptyIsbn.setText("Something went wrong !!");
-                emptyIsbn.setTextFill(Color.RED);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-
-    @FXML
-    private void onItemCDSelected(ActionEvent event) throws IOException {
-        try {
-            String isbnInput = searchTextField.getText();
-            hidePane();
-            if (isbnInput.isEmpty()) {
-                emptyIsbn.setText("Please Enter CD ID");
-                udePaneCD.setVisible(false);
-                udePaneBook.setVisible(false);
-                uedBtnsPane.setVisible(false);
-            }
-            CD cd = adminService.findCDByIsbn(isbnInput);
-            if (cd != null) {
+        } else if (typeSelected == Category.CD) {
+            locatedCD = adminService.findCDByIsbn(searchIsbnItem);
+            if (locatedCD != null) {
                 emptyIsbn.setText("CD Information");
                 emptyIsbn.setTextFill(Color.GREEN);
+
                 udePaneBook.setVisible(false);
                 udePaneCD.setVisible(true);
                 uedBtnsPane.setVisible(true);
 
-                eduTitleCD.setText(cd.getTitle());
-                eduArtistCd.setText(cd.getArtist());
-                eduIsbnCD.setText(cd.getIsbn());
+                eduTitleCD.setText(locatedCD.getTitle());
+                eduIsbnCD.setText(locatedCD.getIsbn());
+                eduArtistCd.setText(locatedCD.getArtist());
             } else {
                 emptyIsbn.setText("This CD is not available");
                 emptyIsbn.setTextFill(Color.RED);
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } else {
+            emptyIsbn.setText("Something went wrong !!");
+            emptyIsbn.setTextFill(Color.RED);
         }
+
     }
 
 
@@ -778,62 +666,53 @@ public class AdminController {
      *   <li>If a book is selected, displays a confirmation dialog to the user.</li>
      *   <li>If the user confirms, calls {@link AdminService#deleteBook(String)} to remove the book.</li>
      *   <li>Updates the displayed book count using {@link # setLabelNumBookCd(int)}.</li>
-     *   <li>If no book is selected, shows an error message indicating "Book Not Found".</li>
+     *   <li>If no book is selected, shows an error message indicating BOOK_NOT_FOUND.</li>
      *   <li>Resets the edit pane to its default state after the operation.</li>
      * </ul>
      *
      * @param event the mouse event triggered when the user clicks the delete button
-     * @throws IOException reserved for future use in case of FXML or file operations
      */
     @FXML
-    public void deleteItem(MouseEvent event) throws IOException {
-        try {
-            if (typeCombo.getValue() == Category.Book) {
-                if (LocatedBook != null) {
-                    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle(DELETE_CONFIRMATION);
-                    alert.setHeaderText("Are you sure you want to delete this book?");
-                    alert.setContentText(THIS_ACTION_CANNOT_BE_UNDONE);
-                    Optional<ButtonType> result = alert.showAndWait();
+    public void deleteItem(MouseEvent event) {
+        if (typeCombo.getValue() == Category.BOOK) {
+            if (locatedBook != null) {
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle(DELETE_CONFIRMATION);
+                alert.setHeaderText("Are you sure you want to delete this book?");
+                alert.setContentText(THIS_ACTION_CANNOT_BE_UNDONE);
+                Optional<ButtonType> result = alert.showAndWait();
 
-                    if (result.isPresent() && result.get() == ButtonType.OK) {
-                        boolean success = adminService.deleteBook(LocatedBook.getIsbn());
-                        if (success) {
-                            setNumberOfItems();
-                        } else {
-                            throw new RuntimeException("Delete Book Failed");
-                        }
-                    } else {
-                        setEditPaneDefult();
+                if (result.isPresent() && result.get() == ButtonType.OK) {
+                    boolean success = adminService.deleteBook(locatedBook.getIsbn());
+                    if (success) {
+                        setNumberOfItems();
                     }
                 } else {
-                    emptyIsbn.setText("Book Not Found");
-                    emptyIsbn.setTextFill(Color.RED);
-                }
-                setEditPaneDefult();
-            } else if (typeCombo.getValue()==Category.CD) {
-                if (LocatedCD != null) {
-                    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle(DELETE_CONFIRMATION);
-                    alert.setHeaderText("Are you sure you want to delete this cd?");
-                    alert.setContentText(THIS_ACTION_CANNOT_BE_UNDONE);
-                    Optional<ButtonType> result = alert.showAndWait();
-
-                    if (result.isPresent() && result.get() == ButtonType.OK) {
-                        boolean success = adminService.deleteCD(LocatedCD.getIsbn());
-                        if (success) {
-                            setNumberOfItems();
-                        } else {
-                            throw new RuntimeException("Delete Book Failed");
-                        }
-                    } else {
-                        setEditPaneDefult();
-                    }
                     setEditPaneDefult();
                 }
+            } else {
+                emptyIsbn.setText(BOOK_NOT_FOUND);
+                emptyIsbn.setTextFill(Color.RED);
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+            setEditPaneDefult();
+        } else if (typeCombo.getValue() == Category.CD) {
+            if (locatedCD != null) {
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle(DELETE_CONFIRMATION);
+                alert.setHeaderText("Are you sure you want to delete this cd?");
+                alert.setContentText(THIS_ACTION_CANNOT_BE_UNDONE);
+                Optional<ButtonType> result = alert.showAndWait();
+
+                if (result.isPresent() && result.get() == ButtonType.OK) {
+                    boolean success = adminService.deleteCD(locatedCD.getIsbn());
+                    if (success) {
+                        setNumberOfItems();
+                    }
+                } else {
+                    setEditPaneDefult();
+                }
+                setEditPaneDefult();
+            }
         }
     }
 
@@ -867,18 +746,18 @@ public class AdminController {
     @FXML
     public void updateItemBtnClick(MouseEvent event) throws IOException {
         try {
-            if (typeCombo.getValue() == Category.Book) {
+            if (typeCombo.getValue() == Category.BOOK) {
                 String newTitle = eduTitleBook.getText();
                 String newAuthor = eduAuthorBook.getText();
                 String newIsbn = eduIsbnBook.getText();
-                if (LocatedBook != null) {
+                if (locatedBook != null) {
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                     alert.setTitle("Update Book");
                     alert.setHeaderText("Confirm Update");
 
                     String oldBookDetails = String.format(
                             "Title: %s\tAuthor: %s\tISBN: %s\t",
-                            LocatedBook.getTitle(), LocatedBook.getAuthor(), LocatedBook.getIsbn()
+                            locatedBook.getTitle(), locatedBook.getAuthor(), locatedBook.getIsbn()
                     );
                     String newBookDetails = String.format(
                             "Title: %s\tAuthor: %s\tISBN: %s\t",
@@ -894,7 +773,7 @@ public class AdminController {
 
                     Optional<ButtonType> result = alert.showAndWait();
                     if (result.isPresent() && result.get() == yesButton) {
-                        String updateResult = adminService.updateBook(LocatedBook, newTitle, newAuthor, newIsbn);
+                        String updateResult = adminService.updateBook(locatedBook, newTitle, newAuthor, newIsbn);
                         if ("SUCCESS".equals(updateResult)) {
                             Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
                             successAlert.setTitle("Update Successful");
@@ -909,7 +788,7 @@ public class AdminController {
                             noChangeAlert.setContentText("You did not make any changes!");
                             noChangeAlert.showAndWait();
                         } else if ("NOT_FOUND".equals(updateResult)) {
-                            emptyIsbn.setText("Book Not Found");
+                            emptyIsbn.setText(BOOK_NOT_FOUND);
                             emptyIsbn.setTextFill(Color.RED);
                         }
                     } else if (result.isPresent() && result.get() == noButton) {
@@ -922,7 +801,7 @@ public class AdminController {
 
                     setEditPaneDefult();
                 } else {
-                    emptyIsbn.setText("Book Not Found");
+                    emptyIsbn.setText(BOOK_NOT_FOUND);
                     emptyIsbn.setTextFill(Color.RED);
                 }
             } else if (typeCombo.getValue() == Category.CD) {
@@ -930,14 +809,14 @@ public class AdminController {
                 String newArtist = eduArtistCd.getText();
                 String newTitleCd = eduTitleCD.getText();
 
-                if (LocatedCD != null) {
+                if (locatedCD != null) {
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                     alert.setTitle("Update CD");
                     alert.setHeaderText("Confirm Update");
 
                     String oldCDDetails = String.format(
                             "Title: %s\tArtist: %s\tISBN: %s\t",
-                            LocatedCD.getTitle(), LocatedCD.getArtist(), LocatedCD.getIsbn()
+                            locatedCD.getTitle(), locatedCD.getArtist(), locatedCD.getIsbn()
                     );
                     String newCDkDetails = String.format(
                             "Title: %s\tArtist: %s\tISBN: %s\t",
@@ -953,7 +832,7 @@ public class AdminController {
 
                     Optional<ButtonType> result = alert.showAndWait();
                     if (result.isPresent() && result.get() == yesButton) {
-                        String updateResult = adminService.updateCD(LocatedCD, newTitleCd, newArtist, newIsbnCd);
+                        String updateResult = adminService.updateCD(locatedCD, newTitleCd, newArtist, newIsbnCd);
                         if ("SUCCESS".equals(updateResult)) {
                             Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
                             successAlert.setTitle("Update Successful");
@@ -967,7 +846,7 @@ public class AdminController {
                             noChangeAlert.setContentText("You did not make any changes!");
                             noChangeAlert.showAndWait();
                         } else if ("NOT_FOUND".equals(updateResult)) {
-                            emptyIsbn.setText("Book Not Found");
+                            emptyIsbn.setText(BOOK_NOT_FOUND);
                             emptyIsbn.setTextFill(Color.RED);
                         }
                     } else if (result.isPresent() && result.get() == noButton) {
@@ -1068,13 +947,13 @@ public class AdminController {
 
     public void setNumberOfItems() {
         labelTotaleBook.setText("Books :" + adminService.getAllItems().stream()
-                .filter(item -> item instanceof Book)
+                .filter(Book.class::isInstance)
                 .count());
-        labelTotaleCD.setText("CDs :" + adminService.getAllItems().stream().filter(item -> item instanceof CD).count());
+        labelTotaleCD.setText("CDs :" + adminService.getAllItems().stream().filter(CD.class::isInstance).count());
         labelNumOfBorrowItem.setText(adminService.getNumberOfBorrowedItems());
     }
 
-    public void resetAdminPage(){
+    public void resetAdminPage() {
         formAddItem.setVisible(false);
         editItemPane.setVisible(false);
         dashboardPane.setVisible(false);
@@ -1086,14 +965,9 @@ public class AdminController {
     public void displayUsers(MouseEvent event) {
         labelMsg.setText("Unregistered Users");
         resetAdminPage();
-        List<User>users = adminService.getUsers();
+        List<User> users = adminService.getUsers();
         ObservableList<User> observableUsers = FXCollections.observableArrayList(users);
         tableViewUsers.setItems(observableUsers);
         displayUsersPane.setVisible(true);
     }
-
-
-
-
-
 }
