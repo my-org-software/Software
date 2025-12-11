@@ -39,23 +39,6 @@ public class Book extends Item{
         return 28;
     }
 
-    /**
-     * Calculates the fine for overdue days for this book.
-     *
-     * @param overDueDays the number of days the book is overdue
-     * @return the fine amount (10 per overdue day)
-     */
-
-    /**
-     * Returns the total number of days before a book is due.
-     *
-     * @return the due days (28 days)
-     */
-    @Override
-    public int getDueDays() {
-        return 28;
-    }
-
 
     /**
      * Returns the author of the book.
@@ -76,11 +59,11 @@ public class Book extends Item{
     }
 
 
-    /**
+/*    *//**
      * Returns a string representation of the book.
      *
      * @return a string containing title, author, and due days
-     */
+     *//*
     @Override
     public String toString() {
         return "Book{" +
@@ -88,6 +71,6 @@ public class Book extends Item{
                 ", author='" + author + '\'' +
                 ", dueDays=" + getDueDays() +
                 '}';
-    }
+    }*/
 
 }

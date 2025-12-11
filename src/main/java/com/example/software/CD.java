@@ -11,10 +11,7 @@ public class CD extends Item {
         return 7;
     }
 
-    @Override
-    public int getDueDays() {
-        return 7;
-    }
+
 
     public String getArtist(){
         return artist;

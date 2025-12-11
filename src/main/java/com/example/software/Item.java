@@ -6,9 +6,13 @@ import java.time.LocalDate;
  * Represents the borrowing status of an {@link Item}.
  */
 enum Status {
-    /** Item is currently not borrowed. */
+    /**
+     * Item is currently not borrowed.
+     */
     Not_borrowed,
-    /** Item is currently borrowed. */
+    /**
+     * Item is currently borrowed.
+     */
     borrowed
 }
 
@@ -20,15 +24,25 @@ enum Status {
  * </p>
  */
 public abstract class Item {
-    /** Title of the item. */
+    /**
+     * Title of the item.
+     */
     protected String title;
-    /** Borrowing status of the item. */
+    /**
+     * Borrowing status of the item.
+     */
     protected Status status;
-    /** Due date when the item should be returned. */
+    /**
+     * Due date when the item should be returned.
+     */
     protected LocalDate dueDate;
-    /** Category of the item (e.g., Book, CD). */
+    /**
+     * Category of the item (e.g., Book, CD).
+     */
     protected Category category;
-    /** ISBN identifier of the item. */
+    /**
+     * ISBN identifier of the item.
+     */
     private String isbn;
 
     /**
@@ -54,6 +68,7 @@ public abstract class Item {
     public String getIsbn() {
         return isbn;
     }
+
 
     /**
      * Sets the ISBN of the item.
@@ -88,6 +103,7 @@ public abstract class Item {
     public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
+
     /**
      * Marks the item as borrowed.
      *
@@ -96,6 +112,7 @@ public abstract class Item {
     public void setBorrowed(boolean borrowed) {
         this.status = Status.borrowed;
     }
+
     /**
      * Marks the item as returned and clears the due date.
      */
@@ -164,21 +181,6 @@ public abstract class Item {
      * @return the {@link Category} of the item
      */
     public Category getCategory() {
-        return category;
-    }
-
-    /**
-     * Returns the total number of days the item is due for.
-     *
-     * @return the number of due days
-     */
-    public abstract int getDueDays();
-
-    @Override
-    public String toString() {
-        return "Item{" +
-                "title='" + getTitle() + '\'' +
-                ", Category='" +  category+ '\'' +
-                '}';
+        return this.category;
     }
 }
