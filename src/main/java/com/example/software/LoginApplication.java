@@ -77,11 +77,9 @@ public class LoginApplication {
                 controller.setCurrentUser((User) p);
                 controller.setLoans();//
                 controller.setLabelMsgsgFine();
-                //***** Mohammed Dont Delete This******* لازم تعدلها اول ما يشغل البرنامج
-                //This For Sending Real Email
- /*               EmailNotifier notifier = new EmailNotifier();
+                EmailNotifier notifier = new EmailNotifier();
                 repo.librarian.addObserver(notifier);
-                repo.librarian.checkOverdue(repo.getLoans());*/
+                repo.librarian.checkOverdue(repo.getLoans());
             } else {
                 throw new IllegalStateException("Unknown user type: " + p.getType());
             }
