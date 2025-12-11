@@ -6,10 +6,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 
-public class LoanTest {
+ class LoanTest {
 
     @Test
-    public void testLoanInitialization() {
+     void testLoanInitialization() {
         User mockUser = mock(User.class);
         Item mockItem = mock(Item.class);
 
@@ -25,7 +25,7 @@ public class LoanTest {
     }
 
     @Test
-    public void testIsLateTrue() {
+     void testIsLateTrue() {
         User mockUser = mock(User.class);
         Item mockItem = mock(Item.class);
 
@@ -37,7 +37,7 @@ public class LoanTest {
     }
 
     @Test
-    public void testIsLateFalse() {
+     void testIsLateFalse() {
         User mockUser = mock(User.class);
         Item mockItem = mock(Item.class);
 
@@ -49,7 +49,7 @@ public class LoanTest {
     }
 
     @Test
-    public void testGetFineForBook() {
+     void testGetFineForBook() {
         User mockUser = mock(User.class);
         Book mockBook = mock(Book.class);
 
@@ -65,7 +65,7 @@ public class LoanTest {
     }
 
     @Test
-    public void testGetFineForCD() {
+     void testGetFineForCD() {
         User mockUser = mock(User.class);
         CD mockCD = mock(CD.class);
 
@@ -82,7 +82,7 @@ public class LoanTest {
 
 
     @Test
-    public void testGetRemiringLoan() {
+     void testGetRemiringLoan() {
         User mockUser = mock(User.class);
         Item mockItem = mock(Item.class);
 

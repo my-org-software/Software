@@ -4,13 +4,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class BookFineStrategyTest {
-
-    // --------------------------
-    // 1) Loan is NOT overdue
-    // --------------------------
+ class BookFineStrategyTest {
     @Test
-    public void testLoanNotOverdueReturnsZero() {
+     void testLoanNotOverdueReturnsZero() {
         Loan loan = mock(Loan.class);
         when(loan.getOverdue()).thenReturn(false);
 
@@ -22,12 +18,8 @@ public class BookFineStrategyTest {
         verify(loan).getOverdue();
         verify(loan, never()).getItem(); // لن يصل للحالة هذه
     }
-
-    // --------------------------
-    // 2) Loan is overdue AND Item is Book → return default 10
-    // --------------------------
     @Test
-    public void testOverdueLoanWithBookReturnsDefaultAmount() {
+     void testOverdueLoanWithBookReturnsDefaultAmount() {
         Loan loan = mock(Loan.class);
         Book book = mock(Book.class);
 
@@ -43,11 +35,8 @@ public class BookFineStrategyTest {
         verify(loan).getItem();
     }
 
-    // --------------------------
-    // 3) Loan is overdue AND Item is Book → return custom amount
-    // --------------------------
     @Test
-    public void testOverdueLoanWithBookReturnsCustomAmount() {
+    void testOverdueLoanWithBookReturnsCustomAmount() {
         Loan loan = mock(Loan.class);
         Book book = mock(Book.class);
 
@@ -61,11 +50,7 @@ public class BookFineStrategyTest {
         assertEquals(25.0, result);
     }
 
-    // --------------------------
-    // 4) Loan is overdue BUT Item is NOT a Book → return 0
-    // --------------------------
-    @Test
-    public void testOverdueLoanWithNonBookReturnsZero() {
+    @Test void testOverdueLoanWithNonBookReturnsZero() {
         Loan loan = mock(Loan.class);
         Item nonBook = mock(Item.class); // not instance of Book
 
@@ -84,7 +69,7 @@ public class BookFineStrategyTest {
     // (حالة إضافية ممتازة لجودة التست)
     // --------------------------
     @Test
-    public void testOverdueLoanWithNullItemReturnsZero() {
+    void testOverdueLoanWithNullItemReturnsZero() {
         Loan loan = mock(Loan.class);
 
         when(loan.getOverdue()).thenReturn(true);

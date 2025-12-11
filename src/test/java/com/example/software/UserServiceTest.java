@@ -11,7 +11,7 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class UserServiceTest {
+class UserServiceTest {
 
     private Repository repoMock;
     private UserService userService;
@@ -114,46 +114,6 @@ public class UserServiceTest {
 
         assertFalse(loan.getOverdue());
     }
-    /*
-    @Test
-    void checkAndUpdateOverdue_ShouldMarkLoan_WhenPastDue() {
-        Book overdueBook = new Book("1", "A", "X");
-        overdueBook.setDueDate(LocalDate.now().minusDays(1)); // overdue
-
-        Loan overdueLoan = new Loan(user, overdueBook);
-
-        // Return overdue loan
-        doReturn(new ArrayList<>(List.of(overdueLoan)))
-                .when(userService).getUserLoans(user);
-
-        // IMPORTANT: prevent applyFine() from calling updateUserStatus() incorrectly
-        doNothing().when(userService).applyFine(any());
-
-        userService.checkAndUpdateOverdue(user);
-
-        assertTrue(overdueLoan.getOverdue());
-    }
-    */
-    /*
-    @Test
-    void checkAndUpdateOverdue_ShouldCallUpdateUserStatus_WhenLoanOverdue() {
-        Book overdueBook = new Book("1", "A", "X");
-        overdueBook.setDueDate(LocalDate.now().minusDays(1));
-
-        Loan overdueLoan = new Loan(user, overdueBook);
-
-        doReturn(new ArrayList<>(List.of(overdueLoan)))
-                .when(userService).getUserLoans(user);
-
-        // BLOCK applyFine from calling updateUserStatus()
-        doNothing().when(userService).applyFine(any());
-
-        userService.checkAndUpdateOverdue(user);
-
-        verify(userService, times(1)).updateUserStatus(user);
-    }
-    */
-
 
     @Test
     void checkAndUpdateOverdue_ShouldNotCallUpdateUserStatus_WhenNoLoanOverdue() {

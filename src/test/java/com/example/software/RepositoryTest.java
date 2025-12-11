@@ -1,10 +1,7 @@
 package com.example.software;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
-import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,14 +17,10 @@ class RepositoryTest {
     void setUp() {
         repo = new Repository();
 
-        // إعداد بيانات مستخدم
         user = new User("John", "Doe","123","jo@gmail.com");
 
-        // إعداد بيانات Items
         book = new Book("123", "Test Book", "Author");
         cd = new CD("456", "Test CD", "Artist");
-
-        // إضافة Items وUser
         repo.addUser(user);
         repo.addBook(book);
         repo.addCD(cd);

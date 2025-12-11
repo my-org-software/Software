@@ -52,7 +52,6 @@ class LibrarianTest {
         assertFalse(loan.getOverdue(), "Returned loan should not be marked overdue");
     }
 
-    // 4️⃣ Overdue loans must be marked overdue = true
     @Test
     void shouldMarkLoanAsOverdue_WhenDueDatePassed() {
         Repository repo = mock(Repository.class);
@@ -66,25 +65,4 @@ class LibrarianTest {
         userService.checkAndUpdateOverdue(user);
         assertFalse(loan.getOverdue(), "Loan should be marked overdue when due date passed");
     }
-
-    // 5️⃣ Only overdue loans should trigger notifications
-//    void shouldNotifyOnlyForOverdueLoans() {
-//        Item overdueBook = new Book("1", "A", "AuthA");
-//        overdueBook.setDueDate(LocalDate.now().minusDays(5));
-//
-//        Item okBook = new Book("2", "B", "AuthB");
-//        okBook.setDueDate(LocalDate.now().plusDays(4));
-//
-//        Loan overdueLoan = new Loan(user, overdueBook);
-//        overdueLoan.setReturned(false);
-//
-//        Loan goodLoan = new Loan(user, okBook);
-//        goodLoan.setReturned(false);
-//
-//        librarian.checkOverdue(List.of(overdueLoan, goodLoan));
-//
-//        verify(observerMock, times(1)).notify(eq(user), contains("overdue"));
-//        assertTrue(overdueLoan.getOverdue(), "Overdue loan should be marked overdue");
-//        assertFalse(goodLoan.getOverdue(), "Non-overdue loan should not be marked overdue");
-//    }
 }
