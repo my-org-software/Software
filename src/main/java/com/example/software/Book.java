@@ -23,11 +23,13 @@ public class Book extends Item{
      * @param author the author of the book
      * @param isbn   the ISBN of the book
      */
-    public Book(String title , String author, String isbn) {
-        super(title,isbn);
+    public Book(String title, String author, String isbn) {
+        super(title, isbn);
         this.author = author;
-        category = Category.Book;
+        this.category = Category.Book;
     }
+
+
 
     /**
      * Returns the borrow duration in weeks for a book.
@@ -39,24 +41,19 @@ public class Book extends Item{
         return 28;
     }
 
-
     /**
      * Returns the author of the book.
      *
      * @return the book's author
      */
-    public String getAuthor() {
-        return author;
-    }
+    public String getAuthor() { return author; }
 
     /**
      * Sets the author of the book.
      *
      * @param author the new author name
      */
-    public void setAuthor(String author) {
-        this.author = author;
-    }
+    public void setAuthor(String author) { this.author = author; }
 
 
 /*    *//**
